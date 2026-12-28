@@ -1,9 +1,10 @@
 {
- "version": "2.0-beta.14",
- "sha256": "88a1758a1bc49344490b0cd9d71b5e5b9170e08763bb11ffccc72a4ab15b5470",
+ "version": "2.0-beta.15",
+ "sha256": "718d9aaed7391433e54e7fb3b76f9c177f25820ac5d1916d29b22fa91d2c5979",
  "addon": "1.6b3",
  "notes": [
-  "Edit a tab, or right-click an empty spot, to change the setup of that tab, with Undo",
-  "A click outside closes Edit tab, New tab and Profile"
+  "Raid reports: an All reports button, always on screen",
+  "Edit a raid that is online: take single fights out, or change its title",
+  "A new look for your report page: banner, clickable chart of every fight, icons and result bars"
  ]
 }
