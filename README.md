@@ -38,6 +38,8 @@ You need Windows 10 or 11 and [ArcDPS](https://www.deltaconnected.com/arcdps/) a
 3. Keep `SecondScreenMeter.exe` and `WebView2Loader.dll` together in one folder.
 4. Start the app, then the game.
 
+Windows may say "unrecognized app", because the app is new and not signed. You can compare your files with [CHECKSUMS.txt](CHECKSUMS.txt) before you decide to run them.
+
 If your antivirus blocks a file, leave it blocked and open an issue here. Do not turn your antivirus off.
 
 ## Good to know
