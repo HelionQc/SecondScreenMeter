@@ -1,10 +1,9 @@
 {
- "version": "2.0-beta.13",
- "sha256": "82da633a203511c63580d6143194cdebb23291f276f190c6203bb0f724bb854e",
+ "version": "2.0-beta.14",
+ "sha256": "88a1758a1bc49344490b0cd9d71b5e5b9170e08763bb11ffccc72a4ab15b5470",
  "addon": "1.6b3",
  "notes": [
-  "New tab shows a picture of every setup: click one and it is ready",
-  "Matchup KDR: kills, deaths and KDR of the whole matchup right now, each map and this skirmish",
-  "Licence and privacy page, linked in Settings"
+  "Edit a tab, or right-click an empty spot, to change the setup of that tab, with Undo",
+  "A click outside closes Edit tab, New tab and Profile"
  ]
 }
