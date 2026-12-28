@@ -1,0 +1,9 @@
+{
+ "version": "2.0-beta.6",
+ "sha256": "951323c50496420e67630f56cd48e0cca82840a07be56091473f5bb3273ce27e",
+ "addon": "1.6b3",
+ "notes": [
+  "Raid reports: the report window opens at once and says what it is doing, or what went wrong",
+  "The button is now called \"Preview and publish\""
+ ]
+}
