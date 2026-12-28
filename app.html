@@ -192,7 +192,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <h3>My setup</h3><button id="backup">Save my setup to a file</button><button id="restore">Load a setup file</button><input type="file" id="restorefile" accept=".json" hidden><p>Tabs, windows, colours and background. Never your API key, Discord link or GitHub key.</p>
 <h3>Updates</h3><label><input type="checkbox" id="upauto">Look for updates when the app starts</label><button id="upnow">Look now</button><p id="upstate"></p><button id="upgo" class="main" hidden></button>
 <h3>Connection</h3><p id="state">Connecting...</p><p id="addon"></p>
-<h3>About</h3><p><b style="color:var(--gold)">Second Screen Meter</b>, made by <a href="https://github.com/HelionQc" target="_blank" rel="noopener"><b>Helion</b></a>. <span id="aboutv"></span></p><p>© 2026 Helion. Free, unofficial fan tool. Not made, approved or supported by ArenaNet, NCSOFT or ArcDPS. Use at your own risk.</p>
+<h3>About</h3><p><b style="color:var(--gold)">Second Screen Meter</b>, made by <a href="https://github.com/HelionQc" target="_blank" rel="noopener"><b>Helion</b></a>. <span id="aboutv"></span></p><p>© 2026 Helion. Free, unofficial fan tool. Not made, approved or supported by ArenaNet, NCSOFT or ArcDPS. Use at your own risk.</p><p><a href="https://helionqc.github.io/SecondScreenMeter/legal.html" target="_blank" rel="noopener">Licence and privacy</a></p>
 <h3>Sources</h3><p><a href="https://wiki.guildwars2.com/wiki/Boon" target="_blank" rel="noopener">Guild Wars 2 Wiki</a> (icons and effects), <a href="https://wiki.guildwars2.com/wiki/World_versus_World" target="_blank" rel="noopener">WvW page</a>, <a href="https://wiki.guildwars2.com/wiki/Game_updates" target="_blank" rel="noopener">patch notes</a>.</p><h3>Thanks</h3><p>This meter could not exist without <a href="https://www.deltaconnected.com/arcdps/" target="_blank" rel="noopener">ArcDPS</a> by <b>deltaconnected</b>, which gives it the combat data, and <a href="https://github.com/Krappa322/arcdps_healing_stats" target="_blank" rel="noopener">ArcDPS Healing Stats</a> by <b>Kappa322</b>, which shares healing and barrier. They did not make this meter and do not support it.</p><p>Some WvW team numbers: WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, MIT licence. Font: Alegreya Sans, SIL Open Font License.</p><p style="font-size:13px">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p></section>
 <div id="overview" hidden></div><button id="menubtn" hidden></button><div id="menu" hidden></div>
 <div id="guide" class="sheet" hidden>
@@ -295,8 +295,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
-<h3>Beta 12 (closed test)</h3>
-<ul><li>New tab shows a picture of every setup, so you can pick one at a glance, start empty, or paste a friend's code</li><li>Skirmish history is now Matchup KDR: kills, deaths and KDR of the whole matchup, each map and this skirmish. Skirmishes without numbers are hidden</li></ul>
+<h3>Beta 12 and 13 (closed test)</h3>
+<ul><li>New tab shows a picture of every setup, so you can pick one at a glance, start empty, or paste a friend's code</li><li>Skirmish history is now Matchup KDR: kills, deaths and KDR of the whole matchup, each map and this skirmish. Skirmishes without numbers are hidden</li><li>Licence and privacy page, linked in Settings</li></ul>
 <h3>Beta 10 and 11 (closed test)</h3>
 <ul><li>18 ready-made WvW setups, from Minimalist to Ultra Savant, that fill your screen</li><li>Save a tab as your own setup, and share it with a short code</li><li>Right-click an empty spot to add a window there. Right-click a window to change it</li><li>Profile: the builds, fashion and gear of your characters, with links to paste in the game's chat. Needs a key with characters, builds and inventories</li></ul>
 <h3>Beta 9 (closed test)</h3>
@@ -1168,7 +1168,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.12',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.13',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
