@@ -1,12 +1,11 @@
 {
- "version": "2.0-beta.8",
- "sha256": "94bccdc773fbc4a2fbc71b821a138947448f394f6cc547e2476e24e545deaed3",
+ "version": "2.0-beta.9",
+ "sha256": "09ea7f0e76fc6a3ecd134bd5f3fc5659eab74a2e7031a63865c84d1a769bb8c8",
  "addon": "1.6b3",
  "notes": [
-  "Tabs have their own icon and colour: click the tab you are on",
-  "10 themes, or your own colour, in Look",
-  "Raid reports and Discord: choose a commander and only their fights are ticked",
-  "See-through sliders show their percentage",
-  "About page with credits (Settings)"
+  "Spike damage: who hit hardest, when, and their next spikes",
+  "Spike graph for the top 3, 5 or 10 players, squad spikes, and your own damage with skills",
+  "Spikes in raid reports and Discord posts",
+  "The spike windows need the new add-on file (1.6 beta 4)"
  ]
 }

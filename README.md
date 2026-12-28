@@ -15,10 +15,13 @@ Closed test. The public download opens with version 2.0, so there is no file to 
 ## What it does
 
 - **Live windows** for damage, down contribution, healing, barrier, boons, cleanses, strips, crowd control, interrupts, damage avoided, teams and more
+- **Spike damage**: the biggest moments of each player, the squad and yourself, with graphs
 - **Overlays** above the game, with a see-through background and a lock that lets clicks through
 - **Raid reports** as a web page on your own GitHub, for a session or for one commander
 - **Discord posts** for one fight, a whole raid, or every fight automatically
 - **Your own look**: 10 themes or your own colour, tab icons, background image
+
+![Spike damage windows](img/spikes.webp)
 
 | Raid report | Neon Pulse theme |
 | --- | --- |
@@ -26,7 +29,7 @@ Closed test. The public download opens with version 2.0, so there is no file to 
 
 ## Install (from version 2.0)
 
-You need Windows 10 or 11 and [ArcDPS](https://www.deltaconnected.com/arcdps/) already working in the game.
+You need Windows 10 or 11 and [ArcDPS](https://www.deltaconnected.com/arcdps/) already working in the game. For healing numbers, also install [ArcDPS Healing Stats](https://github.com/Krappa322/arcdps_healing_stats).
 
 1. Close the game and extract the zip.
 2. Copy `arcdps_secondscreen.dll` next to `Gw2-64.exe`.
@@ -45,6 +48,10 @@ If your antivirus blocks a file, leave it blocked and open an issue here. Do not
 
 ## Credits
 
-Made by Helion. Some WvW team numbers come from WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, MIT licence. See [THIRD-PARTY.txt](THIRD-PARTY.txt).
+Made by Helion.
+
+**Thank you** to [deltaconnected](https://www.deltaconnected.com/arcdps/) for ArcDPS, which gives the meter its combat data, and to [Kappa322](https://github.com/Krappa322/arcdps_healing_stats) for ArcDPS Healing Stats, which shares healing and barrier. This meter could not exist without them. They did not make it and do not support it.
+
+Some WvW team numbers come from WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, MIT licence. See [THIRD-PARTY.txt](THIRD-PARTY.txt).
 
 © ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.
