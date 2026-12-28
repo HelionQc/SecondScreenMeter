@@ -50,7 +50,7 @@ button.main{background:#3a3115;border-color:#8a6d1f;color:var(--gold);font-weigh
 #kd{display:grid;grid-template-columns:repeat(3,auto);gap:0 18px;justify-content:end;text-align:right}#kd b{display:block;font-size:30px;line-height:32px;font-weight:800}#kd small{color:var(--dim);font-size:13px}#kd span{grid-column:1/-1;color:var(--dim);font-size:13px}
 #strip{flex:none;display:flex;align-items:center;gap:18px;min-height:30px;padding:0 18px;background:var(--p1);border-bottom:1px solid var(--line);font-size:16px;overflow:hidden}
 #summary{display:flex;gap:20px;white-space:nowrap}#summary>span:first-child{display:none}#strip .note{margin-left:auto;color:#8c98ab;font-size:13px;white-space:nowrap}
-#update{color:#17120a;background:var(--gold);border:0;border-radius:20px;padding:2px 12px;font-weight:700;text-shadow:none}
+#update{white-space:nowrap;flex:none;color:#17120a;background:var(--gold);border:0;border-radius:20px;padding:2px 12px;font-weight:700;text-shadow:none}
 @media (max-width:1080px){#head{grid-template-columns:1fr 1fr;row-gap:10px}#duel{grid-column:1/-1;order:3}}@media (max-width:760px){#strip .note{display:none}}
 /* ---- windows */
 #area{flex:1;position:relative;overflow:auto;background-size:cover;background-position:center}
@@ -138,7 +138,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <label>See-through <input type="range" id="clear" min="0" max="90"></label><label>Darken image <input type="range" id="dim" min="0" max="85"></label></section>
 <section class="panel" id="p-discord" hidden><h2>Discord</h2><div id="dcset"></div>
 <h3>Share fights</h3><p>Tick one fight to share it, or several for a raid summary.</p>
-<div class="row quick"><button>Session</button><button>Last 4 h</button><button>None</button></div>
+<div class="row quick"><button>Last session</button><button>Last 4 h</button><button>All</button><button>None</button></div>
 <div id="flist" class="pick"></div><button class="main" id="dcshare" disabled>Preview and share</button>
 <h3>What to include</h3><div class="pick" id="dcparts"></div>
 <label>Players per list <select id="dctop"><option>3</option><option>5</option><option>10</option></select></label>
@@ -146,7 +146,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <label>Skip fights under <select id="dcmin"><option value="15">15 s</option><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option></select></label>
 <p>Posts show your squad's names. Tell your guild before you turn this on. Fights without enemies are never sent.</p></section>
 <section class="panel" id="p-reports" hidden><h2>Raid reports</h2><p>Turn a raid into a web page with totals, every fight and every player.</p>
-<div class="row quick"><button>Session</button><button>Last 4 h</button><button>None</button></div>
+<div class="row quick"><button>Last session</button><button>Last 4 h</button><button>All</button><button>None</button></div>
 <div id="rlist" class="pick"></div><button class="main" id="repgo" disabled>Preview and publish</button>
 <h3>Your GitHub page</h3><div id="repset" class="pick" style="gap:8px"></div>
 <label>Page name <input type="text" id="repsite" maxlength="60" style="flex:1;min-width:0"></label><div id="reponline" class="pick"></div></section>
@@ -154,7 +154,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <section class="panel" id="p-settings" hidden><h2>Settings</h2>
 <label class="apponly" title="The game must be in Windowed Fullscreen"><input type="checkbox" id="apptop">Always on top</label><button id="appfull">Full screen (F11)</button>
 <h3>My setup</h3><button id="backup">Save my setup to a file</button><button id="restore">Load a setup file</button><input type="file" id="restorefile" accept=".json" hidden><p>Tabs, windows, colours and background. Never your API key, Discord link or GitHub key.</p>
-<h3>Updates</h3><label><input type="checkbox" id="upauto">Look for updates when the app starts</label><button id="upnow">Look now</button><p id="upstate"></p>
+<h3>Updates</h3><label><input type="checkbox" id="upauto">Look for updates when the app starts</label><button id="upnow">Look now</button><p id="upstate"></p><button id="upgo" class="main" hidden></button>
 <h3>Connection</h3><p id="state">Connecting...</p><p id="addon"></p>
 <h3>Sources</h3><p><a href="https://wiki.guildwars2.com/wiki/Boon" target="_blank" rel="noopener">Guild Wars 2 Wiki</a> (icons and effects), <a href="https://wiki.guildwars2.com/wiki/World_versus_World" target="_blank" rel="noopener">WvW page</a>, <a href="https://wiki.guildwars2.com/wiki/Game_updates" target="_blank" rel="noopener">patch notes</a>.</p><p>Guild Wars 2 art belongs to ArenaNet. Unofficial fan tool, not made or approved by ArenaNet.</p></section>
 <div id="overview" hidden></div><button id="menubtn" hidden></button><div id="menu" hidden></div>
@@ -238,7 +238,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </ol>
 <h4>Step 5: publish a raid</h4>
 <ol>
-<li>Tick your fights (or press <b>Session</b>), then <b>Preview and publish</b>.</li>
+<li>Tick your fights (or press <b>Last session</b>), then <b>Preview and publish</b>.</li>
 <li>Give it a title and press <b>Publish</b>. The first time, the page can take a few minutes to appear.</li>
 <li>Share the link. Your list of raids is at <code>https://yourname.github.io/My-Raid-Reports/</code></li>
 </ol>
@@ -253,6 +253,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 7 (closed test)</h3>
+<ul><li>Fixed: raid reports could not be made when the app was started with the game closed</li><li>Choosing fights: Last session works after the game was closed or restarted, and there is a new All button. Fights without enemies are left out</li><li>The Update button is now also in Settings, under Look now</li></ul>
 <h3>Beta 6 (closed test)</h3>
 <ul><li>Raid reports: the report window opens at once and says what it is doing, or what went wrong</li><li>The button is now called Preview and publish</li></ul>
 <h3>Beta 5 (closed test)</h3>
@@ -338,7 +340,7 @@ const worldIn=(m,c)=>{const k=c.toLowerCase(),id=((m.all_worlds||{})[k]||[]).fin
 function homeName(c){const h=gw2.home,view=$('view').value;if(!h||!c)return'';
  if(view&&view<stamp(Date.parse(h.start)))return'';return h.names[c]||''}
 const stamp=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())};
-function colorName(id){const live=data.wvw.indexOf(id);
+function colorName(id,wvw){const live=(wvw||(data&&data.wvw)||[]).indexOf(id);
  return(store.teams&&store.teams[id])||(live>=0&&id?NAMES[live]:'')||NAMES.find(n=>TEAM_IDS[n].includes(id))||''}
 function nextColor(id){                           // click a team name: next of Red, Blue, Green
  if(!id)return;store.teams=store.teams||{};
@@ -1109,7 +1111,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.6',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.7',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1264,7 +1266,10 @@ $('dctop').onchange=()=>{dcOpt.top=+$('dctop').value;keep('meterDiscord',dcOpt)}
 $('dcauto').onchange=()=>{if($('dcauto').checked&&!dc.linked){$('dcauto').checked=false;toast('Link your Discord channel first.');return}dcOpt.auto=$('dcauto').checked;keep('meterDiscord',dcOpt)};
 // raid choices use the same rule as the headline: logs when there are any, so a fight is not counted twice
 const choose=from=>{const got=fightRows.filter(f=>f.sum&&f.sum[1]&&f.id>=from).slice(0,80),logs=got.filter(f=>f.log);dc.picked=new Set((logs.length?logs:got).map(f=>f.id));if(!dc.picked.size)toast('No fights with enemies in that time.');refreshPanels()};
-for(const row of document.querySelectorAll('.quick')){const [s,h,n]=row.children;s.onclick=()=>choose(gw.live&&gw.live.session?stamp(gw.live.session*1000):stamp(Date.now()-432e5));h.onclick=()=>choose(stamp(Date.now()-144e5));n.onclick=()=>{dc.picked.clear();refreshPanels()}}
+// the last time you played: from the newest fight back to the first break of 3 hours, whether the game was restarted or not
+const timeOf=id=>+new Date(+id.slice(0,4),id.slice(4,6)-1,+id.slice(6,8),+id.slice(9,11),+id.slice(11,13),+id.slice(13,15));
+const lastSession=()=>{const l=fightRows.filter(f=>f.sum&&f.sum[1]).map(f=>f.id).sort().reverse();let i=0;while(i+1<l.length&&timeOf(l[i])-timeOf(l[i+1])<108e5)i++;return l[i]||'9'};
+for(const row of document.querySelectorAll('.quick')){const [s,h,a,n]=row.children;s.onclick=()=>choose(lastSession());a.onclick=()=>choose('0');h.onclick=()=>choose(stamp(Date.now()-144e5));n.onclick=()=>{dc.picked.clear();refreshPanels()}}
 const plain=t=>String(t).replace(/[\\*_~`|>#[\]()]/g,'\\$&').replace(/@/g,'@\u200b').slice(0,60);
 // one post from one or more fights
 function report(list,link){ // [{row,data}] newest first
@@ -1322,7 +1327,7 @@ function raidData(list,title){const L=[...list].reverse(),who={},order=[],tags={
   const teams={},seen={};for(const f of d.fighters||[]){const t=teams[f[0]]||(teams[f[0]]={n:0,done:0});t.n++;t.done+=f[3];if(f[0]&&f[0]!==d.myTeam){const c=ELITE[f[2]]||PROF[f[1]]||'?';seen[c]=seen[c]||[f[1],0];seen[c][1]++}}
   const met=Object.entries(seen).map(([c,x])=>[c,x[0],x[1]]).sort((a,b)=>b[2]-a[2]);for(const c in seen){cls[c]=cls[c]||[seen[c][0],0];cls[c][1]+=seen[c][1]}
   const known=gw2.home&&row.id>=stamp(Date.parse(gw2.home.start)),own=(d.fighters||[]).filter(f=>f[0]===d.myTeam);
-  fights.push({tag:d.tag||'',classes:met,id:row.id,ms:row.ms,sum:s,pugs:own.filter(f=>f.length>7&&!f[7]).length,teams:Object.entries(teams).sort((a,b)=>b[1].done-a[1].done).map(([id,t])=>{const c=colorName(+id);return[(known&&gw2.home.names[c])||c||(+id?'Team '+id:'Unknown'),c,t.n,t.done]}),players:rows})}
+  fights.push({tag:d.tag||'',classes:met,id:row.id,ms:row.ms,sum:s,pugs:own.filter(f=>f.length>7&&!f[7]).length,teams:Object.entries(teams).sort((a,b)=>b[1].done-a[1].done).map(([id,t])=>{const c=colorName(+id,d.wvw);return[(known&&gw2.home.names[c])||c||(+id?'Team '+id:'Unknown'),c,t.n,t.done]}),players:rows})}
  const n=L.length,avg=v=>Math.round(v/n),r2=v=>Math.round(v*1000)/1000,lead=Object.entries(tags).sort((a,b)=>b[1]-a[1])[0];
  return{v:2,id:L[0].row.id,site:reps.site,title,start:L[0].row.id,end:L[n-1].row.id,commander:lead?lead[0]:'',total:{...T,squad:avg(T.squad),enemy:avg(T.enemy)},
   players:order.map(o=>{const s=Object.entries(o.specs).sort((a,b)=>b[1].n-a[1].n);return{name:o.name,prof:s[0][1].prof,cls:s.slice(0,3).map(x=>x[0]).join(', '),ms:o.ms,fights:o.fights,s:o.s,up:o.up.map(x=>r2(x/Math.max(o.upMs,1))),gen:o.gen.map(x=>r2(x/Math.max(o.upMs,1))),far:o.seen?Math.round(o.far/o.seen):null,on:o.seen?Math.round(o.on/o.seen):null}}),
@@ -1396,6 +1401,8 @@ function askUpdate(){const u=found,old=$('keypanel');if(old)old.remove();const x
   catch(e){st.textContent=e===1?'The update could not be saved. Nothing was changed.':'The update could not be downloaded. Nothing was changed.';go.disabled=false}};
  x.append(el('b','Update to '+u.version),l,go,no,st);document.body.append(x)}
 $('upnow').onclick=lookForUpdate;
+// the same button inside Settings, right under the text that says a new version is there
+new MutationObserver(()=>{const a=$('update'),b=$('upgo');b.hidden=a.hidden;b.textContent=a.textContent}).observe($('update'),{attributes:true,childList:true,characterData:true,subtree:true});$('upgo').onclick=()=>$('update').click();
 // the app may have opened with the page it kept from last time: take the add-on's newer one as soon as the game runs
 let pageSeen=false;setInterval(async()=>{if(pageSeen||offline||!data||document.body.classList.contains('web'))return;pageSeen=true;
  try{const m=(await(await fetch('/app',{cache:'no-store'})).text()).match(/APP_VERSION='([^']+)'/);if(m&&newer(m[1],APP_VERSION)&&sessionStorage.getItem('meterReload')!==m[1]){sessionStorage.setItem('meterReload',m[1]);location.reload()}}catch(e){pageSeen=false}},3000);

@@ -1,9 +1,11 @@
 {
- "version": "2.0-beta.6",
- "sha256": "951323c50496420e67630f56cd48e0cca82840a07be56091473f5bb3273ce27e",
+ "version": "2.0-beta.7",
+ "sha256": "9683251b170cd727d0d2ea249b52bd0e87c9f76f62bd6bd5a755147c4b747e34",
  "addon": "1.6b3",
  "notes": [
-  "Raid reports: the report window opens at once and says what it is doing, or what went wrong",
-  "The button is now called \"Preview and publish\""
+  "Fixed: raid reports now work with the game closed",
+  "Last session ticks your latest play session, even after a restart",
+  "New All button. Fights without enemies are left out",
+  "The Update button is now also in Settings, under Look now"
  ]
 }
