@@ -1,0 +1,33 @@
+SECOND SCREEN METER - LICENCE
+Copyright (c) 2026 Helion (https://github.com/HelionQc). All rights reserved, except as said below.
+
+1. What you may do
+   You may download and use Second Screen Meter for free, on as many of your own computers as you like,
+   for personal and non-commercial use. You may share links to the official page and repository.
+   You may share screenshots, videos, raid reports, Discord posts and setup codes made with it.
+
+2. What you may not do without written permission from Helion
+   - Sell it, rent it, or ask money for it or for access to it.
+   - Upload copies of it elsewhere, or share changed versions of it.
+   - Present it as your own work, or remove the credits and notices.
+   - Use it to cheat, to automate the game, or to harass other players.
+   Nothing here limits rights that the law gives you and that a licence cannot take away, or what GitHub's
+   terms let its users do with a public repository, such as viewing it.
+
+3. Parts made by others
+   Some parts belong to other people and keep their own licences, listed in THIRD-PARTY.txt.
+   Guild Wars 2 names, icons and data belong to ArenaNet and NCSOFT. This licence gives no rights to them.
+
+4. No warranty
+   The software is provided "as is", without warranty of any kind, express or implied. Its numbers can be wrong.
+
+5. Liability
+   As far as the law allows, Helion is not liable for any damage or loss that comes from using it or from not
+   being able to use it, including any action taken on a game account. ArenaNet does not review or approve
+   third-party programs: you use this one at your own risk.
+
+6. Ending
+   You may stop at any time by deleting the files. If you break this licence, your permission to use the software ends.
+
+7. Contact
+   Questions and permission requests: open an issue at https://github.com/HelionQc/SecondScreenMeter/issues
