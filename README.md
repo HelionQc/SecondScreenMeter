@@ -50,10 +50,14 @@ If your antivirus blocks a file, leave it blocked and open an issue here. Do not
 
 ## Credits
 
-Made by Helion.
+Made by [Helion](https://github.com/HelionQc).
 
 **Thank you** to [deltaconnected](https://www.deltaconnected.com/arcdps/) for ArcDPS, which gives the meter its combat data, and to [Kappa322](https://github.com/Krappa322/arcdps_healing_stats) for ArcDPS Healing Stats, which shares healing and barrier. This meter could not exist without them. They did not make it and do not support it.
 
 Some WvW team numbers come from WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, MIT licence. See [THIRD-PARTY.txt](THIRD-PARTY.txt).
+
+## Licence and privacy
+
+Copyright (c) 2026 Helion. Free for personal, non-commercial use. Please share the link, not copies or changed versions. See [LICENSE.txt](LICENSE.txt) and the [privacy notes](https://helionqc.github.io/SecondScreenMeter/legal.html#privacy).
 
 © ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.
