@@ -291,8 +291,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
-<h3>Beta 10 (closed test)</h3>
-<ul><li>16 ready-made WvW setups, from Minimalist to Savant, that fill your screen</li><li>Save a tab as your own setup, and share it with a short code</li><li>Right-click an empty spot to add a window there. Right-click a window to change it</li><li>Profile: the builds, fashion and gear of your characters, with links to paste in the game's chat. Needs a key with characters, builds and inventories</li></ul>
+<h3>Beta 10 and 11 (closed test)</h3>
+<ul><li>18 ready-made WvW setups, from Minimalist to Ultra Savant, that fill your screen</li><li>Save a tab as your own setup, and share it with a short code</li><li>Right-click an empty spot to add a window there. Right-click a window to change it</li><li>Profile: the builds, fashion and gear of your characters, with links to paste in the game's chat. Needs a key with characters, builds and inventories</li></ul>
 <h3>Beta 9 (closed test)</h3>
 <ul><li>Spike damage: the most damage each player did within 1, 3, 5 or 10 seconds, when it happened, and their next spikes</li><li>Spike graph: one line for each of the top 3, 5 or 10 players</li><li>Squad spikes: the moments your whole squad hit hardest, and who did the most</li><li>My damage: your own graph and your skills, like clicking your name in ArcDPS</li><li>Raid reports have spike graphs for each fight, and Discord posts list the biggest spikes</li><li>Thanks to deltaconnected (ArcDPS) and Kappa322 (ArcDPS Healing Stats) added in Settings and on every report</li><li>Needs the add-on file 1.6 beta 4. The new windows are in the left menu, under Windows</li></ul>
 <h3>Beta 8 (closed test)</h3>
@@ -1168,7 +1168,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.10',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.11',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1588,10 +1588,11 @@ function appStart(){if(document.body.classList.contains('web')){$('keyplace').te
 for(const l of document.querySelectorAll('#guide a[href^="#"]'))l.onclick=e=>{e.preventDefault();$(l.hash.slice(1)).scrollIntoView()};
 // ---- ready-made setups, your own, and sharing one as a short text
 const SETUPS={ // name: [group, icon, what it is for, windows]
- Minimalist:['Simple','target','Your DPS and the enemy count, very large',['big','enemy']],
+ Minimalist:['Simple','target','Damage, healing, cleanses, strips and CC. Nothing else',['table','heal','clean','cc']],
+ 'Two numbers':['Simple','eye','Your DPS and the enemy count, very large',['big','enemy']],
  'Just damage':['Simple','swords','One big damage list and nothing else',['table']],
  'Damage and healing':['Simple','heart','The two lists everyone asks for',['table','heal']],
- Essentials:['Simple','star','Damage, healing, boons and cleanses',['table','heal','up','clean']],
+ Essentials:['Simple','star','The minimalist four, plus spike damage and boons',['table','heal','spike','clean','cc','up']],
  DPS:['For your role','blade','Your DPS, spikes, down contribution and boons',['big','table','mine','spike','down','up']],
  Healer:['For your role','cross','Healing, cleanses, boons kept up and given',['heal','clean','up','gen']],
  Boons:['For your role','sun','Who keeps boons up, and who gives them',['up','gen','sup','sgen']],
@@ -1603,7 +1604,8 @@ const SETUPS={ // name: [group, icon, what it is for, windows]
  'Raid leader':['Deep dive','flag','The whole squad on one screen',['teams','table','heal','squadsp','up','clean','cc','dist']],
  Analyst:['Deep dive','chart','Damage and defence side by side',['table','spikeg','down','mit','teams','squadsp','cc','clean']],
  'War map':['Deep dive','tower','Matchup, skirmishes, session and achievements',['match','skirm','session','track']],
- Savant:['Deep dive','eye','Every window there is. Good luck!',null]};
+ Savant:['Deep dive','gem','12 windows: damage, spikes, boons, support and defence',['table','heal','spike','spikeg','clean','cc','up','gen','down','mit','squadsp','dist']],
+ 'Ultra Savant':['Deep dive','trophy','Every window there is. Good luck!',null]};
 const windowsOf=n=>SETUPS[n][3]||['big','enemy',...Object.keys(BLOCKS).filter(k=>k!=='big'&&k!=='enemy')];
 // a setup fills the screen you have: up to three rows without scrolling, and more rows below when there are many windows
 function tile(L,ids){const a=$('area'),W=a.clientWidth-GAP,H=Math.max(320,a.clientHeight-GAP),most=Math.max(1,Math.floor(W/430)),n=ids.length,cols=Math.min(most,n<=3?n:Math.ceil(n/2)),rows=Math.ceil(n/cols),h=rows<=Math.max(1,Math.floor(H/235))?Math.floor(H/rows)-GAP:300;

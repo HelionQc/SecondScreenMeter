@@ -1,9 +1,9 @@
 {
- "version": "2.0-beta.10",
- "sha256": "02659bf5153cd968f1ce92f0169e9ebaabb0afc6ee1fc34b14598befbcfb1ff6",
+ "version": "2.0-beta.11",
+ "sha256": "d756b3d2ba129606eabbd04c436c7c3ac24a53f219518dd637b2e80855cf3bab",
  "addon": "1.6b3",
  "notes": [
-  "16 ready-made WvW setups, from Minimalist to Savant",
+  "18 ready-made WvW setups, from Minimalist to Ultra Savant",
   "Save a tab as your own setup and share it with a short code",
   "Right-click an empty spot to add a window, or a window to change it",
   "Profile: builds, fashion and gear, with links for the game chat (needs a key with characters, builds and inventories)"
