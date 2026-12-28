@@ -1,11 +1,12 @@
 {
- "version": "2.0-beta.7",
- "sha256": "9683251b170cd727d0d2ea249b52bd0e87c9f76f62bd6bd5a755147c4b747e34",
+ "version": "2.0-beta.8",
+ "sha256": "94bccdc773fbc4a2fbc71b821a138947448f394f6cc547e2476e24e545deaed3",
  "addon": "1.6b3",
  "notes": [
-  "Fixed: raid reports now work with the game closed",
-  "Last session ticks your latest play session, even after a restart",
-  "New All button. Fights without enemies are left out",
-  "The Update button is now also in Settings, under Look now"
+  "Tabs have their own icon and colour: click the tab you are on",
+  "10 themes, or your own colour, in Look",
+  "Raid reports and Discord: choose a commander and only their fights are ticked",
+  "See-through sliders show their percentage",
+  "About page with credits (Settings)"
  ]
 }
