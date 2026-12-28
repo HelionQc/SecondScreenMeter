@@ -19,6 +19,8 @@ Closed test. The public download opens with version 2.0, so there is no file to 
 - **Overlays** above the game, with a see-through background and a lock that lets clicks through
 - **Raid reports** as a web page on your own GitHub, for a session or for one commander
 - **Discord posts** for one fight, a whole raid, or every fight automatically
+- **Setups**: 16 ready-made ones, or save and share your own with a short code
+- **Profile**: builds, fashion and gear from the official API, with links to paste in the game's chat
 - **Your own look**: 10 themes or your own colour, tab icons, background image
 
 ![Spike damage windows](img/spikes.webp)

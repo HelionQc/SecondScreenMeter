@@ -1,11 +1,11 @@
 {
- "version": "2.0-beta.9",
- "sha256": "09ea7f0e76fc6a3ecd134bd5f3fc5659eab74a2e7031a63865c84d1a769bb8c8",
+ "version": "2.0-beta.10",
+ "sha256": "02659bf5153cd968f1ce92f0169e9ebaabb0afc6ee1fc34b14598befbcfb1ff6",
  "addon": "1.6b3",
  "notes": [
-  "Spike damage: who hit hardest, when, and their next spikes",
-  "Spike graph for the top 3, 5 or 10 players, squad spikes, and your own damage with skills",
-  "Spikes in raid reports and Discord posts",
-  "The spike windows need the new add-on file (1.6 beta 4)"
+  "16 ready-made WvW setups, from Minimalist to Savant",
+  "Save a tab as your own setup and share it with a short code",
+  "Right-click an empty spot to add a window, or a window to change it",
+  "Profile: builds, fashion and gear, with links for the game chat (needs a key with characters, builds and inventories)"
  ]
 }

@@ -29,6 +29,19 @@ button.main{background:var(--g2);border-color:var(--g4);color:var(--gold);font-w
 .graph{position:relative;touch-action:pan-y}.graph text{font-family:inherit;text-shadow:none;stroke:none}.gtip{position:absolute;top:6px;z-index:5;pointer-events:none;background:#07090dee;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.35;color:var(--ink);white-space:nowrap}.gtip>div{display:flex;align-items:center;gap:7px}.gtip .gt{color:var(--dim)}.gtip i,.gkey i{flex:none;width:14px;height:3px;border-radius:2px}.gtip b{min-width:58px;text-align:right}.gtip span{color:var(--dim)}
 .gkeys{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 6px}.gkeys .gkey{display:inline-flex;align-items:center;gap:7px;padding:1px 9px;font-size:14px;background:none;border:1px solid transparent;border-radius:14px;color:var(--ink)}.gkeys .gkey[aria-pressed=true]{border-color:var(--gold);background:var(--p3)}.gkey small{color:var(--dim)}.gnote{color:var(--dim);font-size:14px;line-height:1.35;margin:4px 0}
 
+/* ---- right-click menu, setups, profile */
+#ctx{position:fixed;z-index:80;min-width:230px;max-width:320px;max-height:calc(100vh - 12px);overflow:auto;box-sizing:border-box;padding:6px;background:var(--p2);border:1px solid var(--edge);border-radius:12px;box-shadow:0 16px 46px #000c;font-size:15px}#ctx button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:5px 10px}#ctx button:hover,#ctx button:focus-visible{background:var(--p3);outline:0;box-shadow:inset 3px 0 0 var(--gold)}#ctx .tick_{width:13px;color:var(--gold)}.ctx2{display:grid;grid-template-columns:1fr 1fr;width:min(480px,86vw)}#ctx:has(.ctx2){max-width:none}#ctx hr{border:0;border-top:1px solid var(--line);margin:5px 6px}.ctxh{padding:4px 10px 6px;font-weight:700;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctxs{padding:3px 10px;color:var(--dim);font-size:13px}
+.block.fresh{outline:2px solid var(--gold)}#area.bare::before{content:'Right-click anywhere here to add windows, or open Windows in the menu for ready-made setups.';position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-size:20px;color:var(--dim)}
+#ready{display:grid;gap:6px}#ready .grp{margin-top:6px;color:var(--gold);font-weight:700}#ready button{display:flex;gap:11px;align-items:center;text-align:left;padding:7px 10px}#ready b,#ready small{display:block}#ready small{color:var(--dim);font-size:13px;line-height:1.25}#ready .tile{width:34px;height:34px;margin:0}#ready .tile svg{width:21px;height:21px}#mine .use{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+textarea{font:inherit;font-size:14px;background:var(--p3);color:var(--ink);border:1px solid var(--edge);border-radius:7px;padding:8px 10px;resize:vertical;overflow-wrap:anywhere}
+#profile{position:fixed;z-index:61;inset:4vh 0;margin:0 auto;width:min(1120px,95vw);box-sizing:border-box;display:flex;flex-direction:column;background:var(--p1);border:1px solid var(--edge);border-radius:16px;box-shadow:0 20px 70px #000d;overflow:hidden}#profile .shutp{position:absolute;top:14px;right:14px}#profile header{flex:none;padding:18px 24px 14px;background:linear-gradient(var(--h1),var(--p1));border-bottom:1px solid var(--line);display:grid;gap:10px}#profile h2{margin:0;font-size:26px;color:var(--gold)}#profile h3{margin:18px 0 8px;font-size:18px;color:var(--soft)}
+.pfid{display:flex;gap:14px;align-items:baseline;font-size:19px}.dim_{color:var(--dim);font-size:15px}.chips_{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chip_{font-size:14px;padding:1px 10px;border-radius:12px;border:1px solid var(--line);color:var(--dim)}.chip_.yes{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.pfbar,.pft{display:flex;flex-wrap:wrap;gap:8px}.pfbar select{min-width:200px;font-weight:700}.pfbar .far{margin-left:auto}#profile button.on{background:var(--g2);border-color:var(--g4);color:var(--gold);font-weight:700}.pfb{flex:1;overflow:auto;padding:16px 24px 26px}.pfn{color:var(--dim);font-size:17px;max-width:60ch}
+.pfl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-top:14px;padding:12px 14px;background:var(--p2);border:1px solid var(--line);border-radius:11px}.pfl input{font-size:14px;min-width:0}.pfl small{grid-column:1/-1;color:var(--dim);font-size:14px}
+.specs{display:grid;gap:8px}.specs section{display:grid;grid-template-columns:46px 150px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px;background:var(--p2);border-radius:11px;border:1px solid var(--line)}.specs img{width:46px;height:46px;border-radius:9px}.specs section>div,.skl>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.trait{display:flex;gap:9px;align-items:center;min-width:0;font-size:15px;line-height:1.2}.trait img:not([src]),.gears img:not([src]){visibility:hidden}.trait img{flex:none;width:34px;height:34px;border-radius:7px}
+.gears{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:9px;margin-top:14px}.gears section{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--p2);border:1px solid var(--line);border-radius:11px}.gears img{flex:none;width:50px;height:50px;border-radius:9px;border:2px solid var(--q,var(--edge));background:var(--p3)}.gears section>div{flex:1;min-width:0;display:grid;gap:1px;line-height:1.25;font-size:15px}.gears small,.gears .up_{color:var(--dim);font-size:13px}.gears button{flex:none;font-size:13px;padding:2px 8px}.dyes{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--dim)}.dyes span{display:inline-flex;align-items:center;gap:5px}.dyes i{width:13px;height:13px;border-radius:50%;border:1px solid #fff4}
+@media (max-width:760px){.specs section{grid-template-columns:46px 1fr}.specs section>div{grid-column:1/-1}.pfl{grid-template-columns:1fr auto}.pfl b{grid-column:1/-1}}
+#profile,#ctx,#profile *,#ctx *{text-shadow:none}
 /* ---- tab editor and themes */
 #tabedit{position:fixed;z-index:62;top:58px;left:220px;width:372px;max-width:92vw;max-height:86vh;overflow:auto;box-sizing:border-box;padding:16px 18px 18px;display:flex;flex-direction:column;gap:11px;background:var(--p2);border:1px solid var(--edge);border-radius:14px;box-shadow:0 18px 60px #000c}#tabedit h2{margin:0;font-size:22px;color:var(--gold)}#tabedit h3{margin:4px 0 0;font-size:15px;color:var(--soft)}#tabedit input[type=text]{width:100%;box-sizing:border-box;font-size:17px}
 .icons{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.icons button{padding:0;height:42px;display:grid;place-items:center;background:none;border:1px solid transparent;border-radius:11px}.icons .tile{width:34px;height:34px;margin:0}.icons .tile svg{width:21px;height:21px}.icons button:hover{background:var(--p3)}.icons button.on{border-color:var(--gold);background:var(--g1)}
@@ -107,6 +120,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <button data-p="look"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.6 0 2-1 1.6-2.2-.5-1.4.3-2.6 1.9-2.6H18a3 3 0 003-3C21 7 17 3 12 3z"/><path d="M7.5 11.5h.01M10 7.5h.01M15 7.8h.01"/></svg>Look</button>
 <button data-p="discord"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10.5h8"/></svg>Discord</button>
 <button data-p="reports"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-4M12 17V8M16 17v-6"/></svg>Raid reports</button>
+<button id="profilebtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4.200 3.700-6.300 7.500-6.300s6.700 2.100 7.500 6.300"/></svg>Profile</button>
 <button data-p="account"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>API and phone</button>
 <button data-p="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
 <div class="railgap"></div>
@@ -134,9 +148,9 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <button id="clearlog" title="Empty the fight history in this app. Your ArcDPS logs stay on your PC.">Clear fights</button>
 <p>Clearing never deletes your ArcDPS logs, so you can import the fights again.</p></section>
 <section class="panel" id="p-windows" hidden><h2>Windows</h2>
-<p>Tick what you want on this tab.</p><div class="pick" id="winlist"></div><select id="add" hidden></select>
+<h3>Ready-made setups</h3><p>Each one opens as a new tab.</p><div id="ready"></div><h3>My setups</h3><div id="mine" class="pick"></div><button id="saveset">Save this tab as a setup</button><button id="shareset">Copy a code to share this tab</button><button id="pasteset">Add a shared setup</button><h3>On this tab</h3><p>Tip: right-click an empty spot to add a window there, or right-click a window to change it.</p><div class="pick" id="winlist"></div><select id="add" hidden></select>
 <h3>Arrange</h3><button id="arrange">Fit windows to my screen</button><button id="lock">Lock</button>
-<select id="preset" title="Add a tab already set up for a role"><option value="">Ready-made tab...</option><option>Commander</option><option>Healer</option><option>DPS</option></select></section>
+<select id="preset" hidden><option value=""></option></select></section>
 <section class="panel" id="p-overlay" hidden><h2>Overlay</h2>
 <p id="ovtext">Each window you tick opens as its own small window above the game. Drag it where you want it. The game must be in Windowed Fullscreen.</p>
 <div class="pick" id="ovlist"></div>
@@ -179,7 +193,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <div id="overview" hidden></div><button id="menubtn" hidden></button><div id="menu" hidden></div>
 <div id="guide" class="sheet" hidden>
 <div class="shut"><button id="guideshut">Close</button></div>
-<h2 style="margin:0;color:var(--gold)">Guide</h2><p><a href="#g-api">Game API key</a> &middot; <a href="#g-phone">Phone or tablet</a> &middot; <a href="#g-reports">Raid reports on GitHub</a></p>
+<h2 style="margin:0;color:var(--gold)">Guide</h2><p><a href="#g-api">Game API key</a> &middot; <a href="#g-phone">Phone or tablet</a> &middot; <a href="#g-setups">Setups</a> &middot; <a href="#g-profile">Profile</a> &middot; <a href="#g-reports">Raid reports on GitHub</a></p>
 <h3 id="g-api">1. Link your Guild Wars 2 API key (on the PC)</h3>
 <p>The key lets the meter show your world names, count kills as the game does, and fill the Matchup, Skirmish history, Session summary and WvW achievements windows.</p>
 <ol>
@@ -190,7 +204,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
  <li><b>progression</b>: your WvW achievements and kill total</li>
  <li><b>wvw</b>: your team, for the world names</li>
  <li><b>wallet</b>: badges of honor and skirmish tickets (optional)</li>
- <li><b>characters</b> and <b>inventories</b>: to count heavy loot bags (optional)</li></ul>
+ <li><b>characters</b> and <b>inventories</b>: to count heavy loot bags, and for your gear in Profile (optional)</li>
+ <li><b>builds</b>: for your builds in Profile (optional)</li></ul>
  The other boxes are not needed.</li>
 <li>Create the key and copy it.</li>
 <li>In the meter, open <b>API and phone</b> in the left menu, press <b>Game API key</b>, paste it, and press <b>Save</b>.</li>
@@ -224,7 +239,11 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </ul>
 <p><b>Keep in mind:</b> the game must be running on the PC. Keep the meter open on the PC too if you want the phone to have world names and the fuller counts from logs.</p>
 <p>Anyone on your Wi-Fi who has the address can see the meter, including other players' names. Turn it on only at home. <b>Turn off</b> stops it, and turning it on again makes a new code.</p>
-<h3 id="g-reports">4. Your own raid report page on GitHub (optional)</h3>
+<h3 id="g-setups">4. Setups: ready-made, your own, and sharing</h3>
+<ul><li><b>Windows &gt; Ready-made setups</b> opens a full tab for a role, such as Commander or Healer.</li><li><b>Save this tab as a setup</b> keeps your own tab, so you can open it again later.</li><li><b>Copy a code to share this tab</b> copies a short text that starts with <code>SSM1.</code> Your friend opens <b>Windows &gt; Add a shared setup</b> and pastes it. The code holds only your windows and colours: no names, keys or fights.</li><li><b>Right-click</b> an empty spot to add a window there, or right-click a window to change it.</li></ul>
+<h3 id="g-profile">5. Profile: builds, fashion and gear</h3>
+<ul><li>Your game API key needs <b>characters</b>, <b>builds</b> and <b>inventories</b>. A key cannot be changed: make a new one with those boxes ticked.</li><li>Choose a character, then copy the <b>build link</b> or <b>fashion link</b> and paste it in the game's chat.</li><li>The game has no link for a whole set of gear. You can copy the list, or the link of one piece.</li><li>The game API does not show your outfit, hidden pieces or saved fashion templates, so the link shows the skins on your equipment.</li></ul>
+<h3 id="g-reports">6. Your own raid report page on GitHub (optional)</h3>
 <p>Anyone can have their own page. It is free, takes about 5 minutes, and you do it once. You need a GitHub account: make one at <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">github.com/signup</a>.</p>
 <h4>Step 1: make the repository (the place where your reports live)</h4>
 <ol>
@@ -272,6 +291,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 10 (closed test)</h3>
+<ul><li>16 ready-made WvW setups, from Minimalist to Savant, that fill your screen</li><li>Save a tab as your own setup, and share it with a short code</li><li>Right-click an empty spot to add a window there. Right-click a window to change it</li><li>Profile: the builds, fashion and gear of your characters, with links to paste in the game's chat. Needs a key with characters, builds and inventories</li></ul>
 <h3>Beta 9 (closed test)</h3>
 <ul><li>Spike damage: the most damage each player did within 1, 3, 5 or 10 seconds, when it happened, and their next spikes</li><li>Spike graph: one line for each of the top 3, 5 or 10 players</li><li>Squad spikes: the moments your whole squad hit hardest, and who did the most</li><li>My damage: your own graph and your skills, like clicking your name in ArcDPS</li><li>Raid reports have spike graphs for each fight, and Discord posts list the biggest spikes</li><li>Thanks to deltaconnected (ArcDPS) and Kappa322 (ArcDPS Healing Stats) added in Settings and on every report</li><li>Needs the add-on file 1.6 beta 4. The new windows are in the left menu, under Windows</li></ul>
 <h3>Beta 8 (closed test)</h3>
@@ -970,7 +991,7 @@ function keyPanel(){
  const link=el('a','account.arena.net/applications');link.href='https://account.arena.net/applications';link.target='_blank';link.rel='noopener noreferrer';
  const input=el('input');input.type='password';input.placeholder='Paste your API key here';input.autocomplete='off';
  const state=el('div',gw2.key?'A key is saved.':'No key saved.');
- const p=el('p','Make a key at ');p.append(link,' with these boxes ticked: account, progression, wvw (for your team) wallet (for badges and tickets), plus characters and inventories (to count heavy loot bags). The key is kept on this PC and is sent only to the game\'s API.');
+ const p=el('p','Make a key at ');p.append(link,' with these boxes ticked: account, progression, wvw (for your team), wallet (for badges and tickets), characters and inventories (for loot bags and gear), and builds (for your profile). The key is kept on this PC and is sent only to the game\'s API.');
  const save_=el('button','Save'),remove=el('button','Remove key'),shut=el('button','Close');
  save_.onclick=async()=>{const k=input.value.trim();if(!/^[0-9A-Fa-f-]{60,80}$/.test(k)){state.textContent='That does not look like a Guild Wars 2 API key.';return}
   const before=gw2.key;gw2.key=k;state.textContent='Checking...';
@@ -1147,7 +1168,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.9',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.10',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1163,7 +1184,7 @@ function panel(id){openPanel=openPanel===id?'':id;
 for(const b of document.querySelectorAll('#railin [data-p]'))b.onclick=()=>panel(b.dataset.p);
 for(const p of document.querySelectorAll('.panel')){const x=el('button','\u00d7','shutp');x.setAttribute('aria-label','Close');x.onclick=()=>panel('');p.append(x)}
 $('stage').addEventListener('pointerdown',()=>{if(openPanel)panel('')},true);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=$('repbox')||$('dcbox'),k=$('keypanel');if(d)d.remove();else if(k)k.remove();else if(!$('guide').hidden)$('guide').hidden=true;else if(!$('news').hidden)$('news').hidden=true;else if(openPanel)panel('')});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=$('repbox')||$('dcbox')||$('profile'),k=$('keypanel');if(d)d.remove();else if(k)k.remove();else if(!$('guide').hidden)$('guide').hidden=true;else if(!$('news').hidden)$('news').hidden=true;else if(openPanel)panel('')});
 const ui=saved('meterUi',{pinned:false,bars:true,move:true,theme:'gold',accent:'#ffd166',burst:3,lines:5});
 // ---- spike windows. The add-on keeps the damage of every second (1.6 beta 4)
 const parsed=new WeakMap(),secs=p=>{let v=parsed.get(p);if(!v){v=secsOf(p.sec);parsed.set(p,v)}return v};if(![1,3,5,10].includes(ui.burst))ui.burst=3;if(![3,5,10].includes(ui.lines))ui.lines=5;
@@ -1266,8 +1287,10 @@ function dressApp(){document.body.classList.toggle('pinned',ui.pinned);document.
 $('pinrail').onclick=()=>{ui.pinned=!ui.pinned;keep('meterUi',ui);dressApp()};
 $('fxon').onchange=()=>{ui.bars=$('fxon').checked;keep('meterUi',ui);render()};$('moveon').onchange=()=>{ui.move=$('moveon').checked;keep('meterUi',ui);dressApp()};
 function refreshPanels(){
+ $('area').classList.toggle('bare',!Object.keys(nodes).length);
  if(openPanel==='windows')$('winlist').replaceChildren(...Object.keys(BLOCKS).map(id=>{const c=cur().blocks[id];return box(BLOCKS[id].title,!c.hidden,on=>{
    if(on){Object.assign(c,freeSpot(c));c.hidden=false;c.closed=false}else{c.hidden=true;c.closed=true}save();build();if(on)pollMatch()})}));
+ if(openPanel==='windows')setupPanel();
  if(openPanel==='overlay')$('ovlist').replaceChildren(...Object.keys(nodes).map(id=>{const c=cur().blocks[id];return box(BLOCKS[id].title,!!c.overlay,on=>{c.overlay=on;save();build()})}));
  if(openPanel==='fights'||openPanel==='settings')$('addon').textContent=!data?'':data.v?'Beta add-on '+data.v.replace('b',' beta ')+'.':'Add-on 1.5. The beta add-on (1.6) counts enemies, pugs and healing better.';
  if(openPanel==='discord')discordPanel();if(openPanel==='reports')reportsPanel()}
@@ -1563,5 +1586,123 @@ function appStart(){if(document.body.classList.contains('web')){$('keyplace').te
  for(const L of Object.values(store.layouts)){const d=L.blocks.dist;if(d&&d.x===1720&&d.y===480)d.x=1830}
  if(firstRun)arrange();else save()}
 for(const l of document.querySelectorAll('#guide a[href^="#"]'))l.onclick=e=>{e.preventDefault();$(l.hash.slice(1)).scrollIntoView()};
+// ---- ready-made setups, your own, and sharing one as a short text
+const SETUPS={ // name: [group, icon, what it is for, windows]
+ Minimalist:['Simple','target','Your DPS and the enemy count, very large',['big','enemy']],
+ 'Just damage':['Simple','swords','One big damage list and nothing else',['table']],
+ 'Damage and healing':['Simple','heart','The two lists everyone asks for',['table','heal']],
+ Essentials:['Simple','star','Damage, healing, boons and cleanses',['table','heal','up','clean']],
+ DPS:['For your role','blade','Your DPS, spikes, down contribution and boons',['big','table','mine','spike','down','up']],
+ Healer:['For your role','cross','Healing, cleanses, boons kept up and given',['heal','clean','up','gen']],
+ Boons:['For your role','sun','Who keeps boons up, and who gives them',['up','gen','sup','sgen']],
+ Frontline:['For your role','shield','Damage avoided, control, boons and the tag',['mit','cc','up','dist']],
+ 'Strips and control':['For your role','skull','Strips, crowd control and interrupts',['clean','cc','feed','down']],
+ Commander:['For your role','crown','Teams, distance, healing, control and strips',['teams','dist','heal','enemy','cc','clean']],
+ Roamer:['For your role','paw','You, the enemy and your session',['big','enemy','mine','mit','session']],
+ Bombs:['Deep dive','flame','Every spike window, for timing the squad',['spikeg','squadsp','spike','mine']],
+ 'Raid leader':['Deep dive','flag','The whole squad on one screen',['teams','table','heal','squadsp','up','clean','cc','dist']],
+ Analyst:['Deep dive','chart','Damage and defence side by side',['table','spikeg','down','mit','teams','squadsp','cc','clean']],
+ 'War map':['Deep dive','tower','Matchup, skirmishes, session and achievements',['match','skirm','session','track']],
+ Savant:['Deep dive','eye','Every window there is. Good luck!',null]};
+const windowsOf=n=>SETUPS[n][3]||['big','enemy',...Object.keys(BLOCKS).filter(k=>k!=='big'&&k!=='enemy')];
+// a setup fills the screen you have: up to three rows without scrolling, and more rows below when there are many windows
+function tile(L,ids){const a=$('area'),W=a.clientWidth-GAP,H=Math.max(320,a.clientHeight-GAP),most=Math.max(1,Math.floor(W/430)),n=ids.length,cols=Math.min(most,n<=3?n:Math.ceil(n/2)),rows=Math.ceil(n/cols),h=rows<=Math.max(1,Math.floor(H/235))?Math.floor(H/rows)-GAP:300;
+ for(let r=0,k=0;r<rows;r++){const left=n-k,row=ids.slice(k,k+Math.min(cols,Math.ceil(left/(rows-r)))),w=Math.floor(W/row.length);row.forEach((id,i)=>Object.assign(L.blocks[id],{x:GAP+i*w,y:GAP+r*(h+GAP),w:w-GAP,h,rows:0}));k+=row.length}
+ for(const id of ids){const c=L.blocks[id],b=BLOCKS[id];c.size=Math.max(12,Math.min(b.size,Math.round(b.size*Math.sqrt(c.w/b.w))))}
+ for(const id of ['big','enemy'])if(ids.includes(id)){const c=L.blocks[id];c.size=Math.max(48,Math.min(260,Math.round(Math.min(c.h*.42,c.w*.2))))}}
+const freeName=n=>{n=(String(n).trim()||'Setup').slice(0,34);if(n==='__proto__')n='Setup';let k=n,i=2;while(Object.hasOwn(store.layouts,k))k=n+' '+i++;return k};
+function addTab(name,L){const n=freeName(name);store.layouts[n]=L;store.current=n;save();build();return n}
+function useSetup(name){const icon=SETUPS[name][1],ids=windowsOf(name),L=fresh();L.cards=true;L.icon=icon;for(const [id,c] of Object.entries(L.blocks)){c.hidden=!ids.includes(id);if(c.hidden)c.closed=true}panel('');tile(L,ids);addTab(name,L);$('area').scrollTo(0,0);toast('"'+store.current+'" is ready. Move things around as you like.')}
+// only what is on screen goes into a shared setup: no names, no keys, no fights
+function packSetup(name,L){const b={};for(const [id,c] of Object.entries(L.blocks))if(!c.hidden&&BLOCKS[id]){const k=b[id]={};for(const f of ['x','y','w','h','size','rows','color','by','view','items'])if(c[f]!==undefined&&JSON.stringify(c[f])!==JSON.stringify(BLOCKS[id][f]))k[f]=typeof c[f]==='number'?Math.round(c[f]):c[f]}
+ return{n:name,w:$('area').clientWidth,s:L.scope,k:L.breakbar?1:0,i:L.icon,t:L.tint,b}}
+const pipe=async(bytes,s,max)=>{const r=new Blob([bytes]).stream().pipeThrough(s).getReader(),out=[];let n=0;for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>max){r.cancel();throw Error('too big')}out.push(value)}const a=new Uint8Array(n);let at=0;for(const x of out){a.set(x,at);at+=x.length}return a};
+async function setupCode(name,L){const a=await pipe(new TextEncoder().encode(JSON.stringify(packSetup(name,L))),new CompressionStream('deflate-raw'),1e6);let s='';for(const c of a)s+=String.fromCharCode(c);return'SSM1.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function readSetup(text){const m=String(text).match(/SSM1\.([A-Za-z0-9_-]{10,12000})/);if(!m)throw Error('no code');const raw=Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=JSON.parse(new TextDecoder().decode(await pipe(raw,new DecompressionStream('deflate-raw'),2e5)));
+ if(!d||typeof d.b!=='object'||!d.b)throw Error('no windows');const blocks={};for(const id of Object.keys(BLOCKS)){const c=Object.hasOwn(d.b,id)?d.b[id]:null;blocks[id]=c&&typeof c==='object'?{...BLOCKS[id],...c,hidden:false}:{...BLOCKS[id],hidden:true,closed:true}}
+ // the same check as for a setup file, so only known settings of the right kind get in
+ const s=cleanStore({current:'x',layouts:{x:{scope:d.s,breakbar:!!d.k,cards:true,icon:d.i,tint:d.t,blocks}}});if(!s)throw Error('bad');const L=s.layouts.x;if(!Object.values(L.blocks).some(c=>!c.hidden))throw Error('empty');return{name:typeof d.n==='string'?d.n:'Shared setup',L,width:+d.w||0}}
+const mySetups=()=>{const m=saved('meterMine',{list:[]});return Array.isArray(m.list)?m.list.filter(x=>x&&typeof x.name==='string'&&typeof x.code==='string').slice(0,40):[]},keepMine=l=>keep('meterMine',{list:l});
+const copy=(t,say)=>navigator.clipboard.writeText(t).then(()=>{toast(say);return true},()=>{showText(t);return false});
+function showText(t){const old=$('keypanel');if(old)old.remove();const x=el('div'),i=el('textarea'),b=el('button','Close');x.id='keypanel';i.value=t;i.readOnly=true;i.rows=5;i.style.cssText='width:100%;box-sizing:border-box;margin:8px 0';b.onclick=()=>x.remove();x.append(el('b','Copy this text'),i,b);document.body.append(x);i.select()}
+async function takeSetup(text){let s;try{s=await readSetup(text)}catch(e){toast('That is not a setup code. It starts with SSM1.');return false}addTab(s.name,s.L);if(s.width&&s.width>$('area').clientWidth+40)arrange();toast('Added as the tab "'+store.current+'".');return true}
+function pasteBox(){const old=$('keypanel');if(old)old.remove();const x=el('div'),i=el('textarea'),go=el('button','Add this setup','main'),no=el('button','Cancel');x.id='keypanel';x.setAttribute('role','dialog');i.rows=4;i.placeholder='Paste the code here. It starts with SSM1.';i.setAttribute('aria-label','Setup code');i.style.cssText='width:100%;box-sizing:border-box;margin:10px 0';no.onclick=()=>x.remove();go.onclick=async()=>{if(await takeSetup(i.value)){x.remove();panel('')}};x.append(el('b','Add a shared setup'),el('div','It opens as a new tab. Your other tabs stay as they are.'),i,go,no);document.body.append(x);i.focus()}
+function setupPanel(){const g=$('ready');if(!g.childElementCount)g.replaceChildren(...Object.entries(SETUPS).flatMap(([n,[group,icon,what]],i,all)=>{const b=el('button'),t=el('span');t.append(el('b',n),el('small',what));b.append(mark(icon,n,'','tile'),t);b.onclick=()=>useSetup(n);return i&&all[i-1][1][0]===group?[b]:[el('div',group,'grp'),b]}));
+ const l=mySetups();$('mine').replaceChildren(...(l.length?l.map((s,i)=>{const r=el('div',undefined,'row on'),u=el('button',s.name),h=el('button','Share'),d=el('button','\u00d7');u.className='use';u.title='Open as a new tab';u.onclick=async()=>{if(await takeSetup(s.code))panel('')};h.onclick=()=>copy(s.code,'Code copied. Paste it to a friend.');d.setAttribute('aria-label','Delete '+s.name);d.onclick=()=>{if(confirm('Delete the saved setup "'+s.name+'"?')){const n=mySetups();n.splice(i,1);keepMine(n);setupPanel()}};r.append(u,h,d);return r}):[el('p','Nothing saved yet.')]))}
+$('saveset').onclick=async()=>{const n=store.current,l=mySetups(),code=await setupCode(n,cur()),i=l.findIndex(x=>x.name===n);if(i>=0){if(!confirm('Replace the saved setup "'+n+'"?'))return;l[i]={name:n,code}}else l.unshift({name:n,code});keepMine(l);setupPanel();toast('Saved "'+n+'".')};
+$('shareset').onclick=async()=>copy(await setupCode(store.current,cur()),'Code copied. Paste it to a friend: they use "Add a shared setup".');$('pasteset').onclick=pasteBox;
+// ---- right-click: add windows where you clicked, or change the one under the mouse
+function ctx(x,y,head,items){const old=$('ctx');if(old)old.remove();const m=el('div'),shut=()=>{m.remove();removeEventListener('pointerdown',out,true);removeEventListener('keydown',key,true);removeEventListener('blur',shut)},out=e=>{if(!m.contains(e.target))shut()};m.id='ctx';m.setAttribute('role','menu');m.append(el('div',head,'ctxh'));let two=null;
+ for(const it of items){if(it==='-'){m.append(el('hr'));continue}if(it.head){m.append(el('div',it.head,'ctxs'));continue}if(it.t&&it.two&&!two){two=el('div',undefined,'ctx2');m.append(two)}const b=el('button');b.setAttribute('role',it.on===undefined?'menuitem':'menuitemcheckbox');if(it.on!==undefined)b.setAttribute('aria-checked',!!it.on);b.append(el('span',it.on===undefined?'':it.on?'\u2713':'','tick_'),el('span',it.t));if(it.stay)b.dataset.stay=1;b.onclick=()=>{if(!it.stay)shut();it.go()};(it.two?two:m).append(b)}
+ const key=e=>{const l=[...m.querySelectorAll('button')],i=l.indexOf(document.activeElement);if(e.key==='Escape'){e.stopPropagation();shut()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();l[(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length].focus()}};
+ document.body.append(m);const r=m.getBoundingClientRect();m.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-r.height-6))+'px';addEventListener('pointerdown',out,true);addEventListener('keydown',key,true);addEventListener('blur',shut);m.querySelector('button').focus({preventScroll:true})}
+function putHere(id,x,y){const c=cur().blocks[id],W=$('area').clientWidth,o=others(id),hit=(x,y)=>o.some(b=>x<b.x+b.w&&x+c.w>b.x&&y<b.y+b.h&&y+c.h>b.y);c.w=Math.min(c.w,Math.max(260,W-2*GAP));const px=Math.max(GAP,Math.min(x-40,W-c.w-GAP)),py=Math.max(GAP,y-16);
+ // where you clicked if it fits, a little beside it if that works, otherwise the first free place
+ let best=null;for(let dy=-260;dy<=260;dy+=20)for(let dx=-420;dx<=420;dx+=20){const nx=px+dx,ny=py+dy;if(nx<GAP||ny<GAP||nx+c.w>W-GAP||hit(nx,ny))continue;const d=dx*dx+dy*dy;if(!best||d<best[0])best=[d,nx,ny]}
+ if(best){c.x=Math.round(best[1]);c.y=Math.round(best[2])}else Object.assign(c,freeSpot(c));c.hidden=false;c.closed=false;save();build();pollMatch();nodes[id].box.scrollIntoView({block:'nearest'});nodes[id].box.classList.add('fresh');setTimeout(()=>nodes[id]&&nodes[id].box.classList.remove('fresh'),900)}
+function areaMenu(e){const a=$('area'),r=a.getBoundingClientRect(),x=e.clientX-r.left+a.scrollLeft,y=e.clientY-r.top+a.scrollTop,L=cur(),gone=Object.keys(BLOCKS).filter(id=>L.blocks[id]&&L.blocks[id].hidden);
+ ctx(e.clientX,e.clientY,'Tab: '+store.current,[...(gone.length?[{head:'Add a window here'},...gone.map(id=>({t:BLOCKS[id].title,two:gone.length>9,go:()=>putHere(id,x,y)}))]:[{head:'All windows are shown'}]),'-',{t:'Ready-made setups (new tab)',go:()=>{if(openPanel!=='windows')panel('windows')}},{t:'Fit windows to my screen',go:arrange},{t:'Lock windows',on:L.locked,go:()=>{L.locked=!L.locked;save();build()}},{t:'Edit this tab',go:()=>editTab()},{t:'Themes and background',go:()=>{if(openPanel!=='look')panel('look')}}])}
+function blockMenu(id,e){const c=cur().blocks[id],size=d=>{c.size=Math.max(10,c.size+d);nodes[id].body.style.fontSize=c.size+'px';save();render()};
+ ctx(e.clientX,e.clientY,BLOCKS[id].title,[...(remote?[]:[{t:'Show as an overlay',on:c.overlay,go:()=>{c.overlay=!c.overlay;save();build()}}]),{t:'Bigger text',stay:1,go:()=>size(id==='big'?8:2)},{t:'Smaller text',stay:1,go:()=>size(id==='big'?-8:-2)},{t:'Usual size and colour',go:()=>{const b=BLOCKS[id];Object.assign(c,{w:b.w,h:b.h,size:b.size,color:b.color,rows:0});save();build()}},{t:'Lock all windows',on:cur().locked,go:()=>{cur().locked=!cur().locked;save();build()}},'-',{t:'Close this window',go:()=>{c.hidden=true;c.closed=true;save();build()}}])}
+$('area').addEventListener('contextmenu',e=>{if(e.target.closest('th[data-page],input,select'))return;const n=Object.entries(nodes).find(([,n])=>n.box.contains(e.target));e.preventDefault();n?blockMenu(n[0],e):areaMenu(e)});
+// ---- your game profile: build, look and gear of each character, with links to paste in the game's chat
+const seen_={};   // things the game API describes, asked for once
+async function facts(kind,ids,extra){const box=seen_[kind]=seen_[kind]||new Map(),want=[...new Set(ids.filter(i=>i&&!box.has(i)))];for(let i=0;i<want.length;i+=150)try{for(const x of await call(kind+'?ids='+want.slice(i,i+150).join()+'&lang=en'+(extra||'')))box.set(x.id,x)}catch(e){if(e.status!==404)throw e}return box}
+const chat=b=>{let s='';for(const c of b)s+=String.fromCharCode(c);return'[&'+btoa(s)+']'},u16=n=>[n&255,n>>8&255],u24=n=>[n&255,n>>8&255,n>>16&255],u32=n=>[...u24(n),n>>>24&255];
+const PROFS=['','Guardian','Warrior','Engineer','Ranger','Thief','Elementalist','Mesmer','Necromancer','Revenant'],REV=[4572,4614,4651,4564,4554];
+// the build as the game writes it (type 0x0D)
+function buildLink(b,prof,specs,legends){const missing=[],pal=new Map((prof.skills_by_palette||[]).map(([p,s])=>[s,p])),rev=b.profession==='Revenant',S=k=>k||{},t=S(b.skills),a=S(b.aquatic_skills),list=k=>[k.heal,...(k.utilities||[]).concat([null,null,null]).slice(0,3),k.elite],
+ code=(s,i)=>{if(!s)return 0;if(rev)return pal.get(s)||REV[i];const p=pal.get(s);if(!p)missing.push(s);return p||0},T=list(t).map(code),A=list(a).map(code),out=[13,PROFS.indexOf(b.profession)];
+ for(let i=0;i<3;i++){const s=(b.specializations||[])[i],d=s&&s.id&&specs.get(s.id);let bits=0;if(d)(s.traits||[]).slice(0,3).forEach((x,k)=>{const at=(d.major_traits||[]).indexOf(x);if(at>=0)bits|=(at%3+1)<<(2*k)});out.push(d?s.id:0,bits)}
+ for(let i=0;i<5;i++)out.push(...u16(T[i]),...u16(A[i]));
+ if(b.profession==='Ranger'){const p=b.pets||{};out.push(...[...(p.terrestrial||[]).concat(0,0).slice(0,2),...(p.aquatic||[]).concat(0,0).slice(0,2)].map(x=>x||0),...Array(12).fill(0))}
+ else if(rev){const g=x=>x?(legends.get(x)||{}).code||0:0;out.push(...[...(b.legends||[]).concat(0,0).slice(0,2),...(b.aquatic_legends||[]).concat(0,0).slice(0,2)].map(g),...Array(12).fill(0))}
+ else out.push(...Array(16).fill(0));out.push(0,0);return{link:chat(out),missing}}
+// the look as the game writes it (type 0x0F). Unused dyes are 1, and every "show" box is ticked
+const WEAR=['Backpack','Coat','Boots','Gloves','Helm','Leggings','Shoulders'];
+function lookLink(gear,skinOf){const by=s=>gear.find(g=>g.slot===s),skin=s=>{const g=by(s);return g?skinOf(g)||0:0},out=[15,...u16(skin('HelmAquatic'))];
+ for(const s of WEAR){const g=by(s);out.push(...u16(skin(s)));for(let i=0;i<4;i++)out.push(...u16(g&&skin(s)&&g.dyes&&g.dyes[i]||1))}
+ out.push(0,0,1,0,1,0,1,0,1,0);for(const s of ['WeaponAquaticA','WeaponAquaticB','WeaponA1','WeaponA2','WeaponB1','WeaponB2'])out.push(...u16(skin(s)));out.push(255,127);return chat(out)}
+const itemLink=(g)=>{const u=(g.upgrades||[]).slice(0,2);return chat([2,1,...u24(g.id),(g.skin?128:0)|(u[0]?64:0)|(u[1]?32:0),...(g.skin?u32(g.skin):[]),...u.flatMap(u32)])};
+const SLOT={Helm:'Head',Shoulders:'Shoulders',Coat:'Chest',Gloves:'Hands',Leggings:'Legs',Boots:'Feet',WeaponA1:'Weapon set 1, main hand',WeaponA2:'Weapon set 1, off hand',WeaponB1:'Weapon set 2, main hand',WeaponB2:'Weapon set 2, off hand',Backpack:'Back',Accessory1:'Accessory 1',Accessory2:'Accessory 2',Amulet:'Amulet',Ring1:'Ring 1',Ring2:'Ring 2',Relic:'Relic',HelmAquatic:'Breather',WeaponAquaticA:'Underwater weapon 1',WeaponAquaticB:'Underwater weapon 2'};
+const pf={who:'',tab:'build',b:-1,g:-1,acc:null,names:null,perm:null,data:{},busy:0};
+const face=(u,alt)=>{const i=el('img');if(/^https:\/\/render\.guildwars2\.com\//.test(u||''))i.src=u;i.alt='';i.loading='lazy';if(alt)i.title=alt;return i};
+function openProfile(){panel('');let b=$('profile');if(b){b.remove();return}b=el('div');b.id='profile';b.setAttribute('role','dialog');b.setAttribute('aria-label','Profile');document.body.append(b);drawProfile()}
+$('profilebtn').onclick=openProfile;
+async function drawProfile(again){const b=$('profile');if(!b)return;const run=++pf.busy,ok_=()=>run===pf.busy&&b.isConnected,shut=el('button','\u00d7','shutp');shut.setAttribute('aria-label','Close');shut.onclick=()=>b.remove();
+ const head=el('header'),body=el('div',undefined,'pfb'),say=t=>body.replaceChildren(el('p',t,'pfn'));head.append(el('h2','Profile'));b.replaceChildren(head,body,shut);
+ if(!gw2.key){const go=el('button','Add my game API key','main');go.onclick=()=>{b.remove();keyPanel()};body.append(el('p','Your profile comes from the official game API. Add a key with these boxes ticked: account, characters, builds, inventories.','pfn'),go);return}
+ try{if(again||pf.key!==gw2.key){Object.assign(pf,{key:gw2.key,acc:null,names:null,perm:null,data:{},who:''})}
+  if(!pf.perm){say('Asking the game...');const t=await call('tokeninfo',true);pf.perm=Array.isArray(t.permissions)?t.permissions:[];const a=await call('account',true);pf.acc=a;if(pf.perm.includes('characters'))pf.names=await call('characters',true)}
+  if(!ok_())return;const chips=el('div',undefined,'chips_');chips.append(el('span','Your key allows:','dim_'));for(const p of ['account','characters','builds','inventories','wvw','progression','wallet']){const h=pf.perm.includes(p),c=el('span',(h?'\u2713 ':'\u2013 ')+p,'chip_'+(h?' yes':''));c.title=h?'Allowed':'Not ticked on this key';chips.append(c)}
+  const id=el('div',undefined,'pfid');id.append(el('b',pf.acc.name||'Your account'),el('span','WvW rank '+num((pf.acc.wvw&&pf.acc.wvw.rank)||pf.acc.wvw_rank||0),'dim_'));head.append(id,chips);
+  const need=['characters','builds'].filter(p=>!pf.perm.includes(p));if(need.length){const go=el('button','Change my key','main');go.onclick=()=>{b.remove();keyPanel()};body.replaceChildren(el('p','To show builds and gear, make a new key with these boxes ticked too: '+need.join(', ')+'.','pfn'),go);return}
+  const names=(Array.isArray(pf.names)?pf.names:[]).map(n=>typeof n==='string'?n:n.name).filter(n=>typeof n==='string').sort();if(!names.length){say('No characters found.');return}
+  const me=data&&data.players.find(p=>p.self);if(!names.includes(pf.who))pf.who=me&&names.includes(me.name)?me.name:names[0];
+  const bar=el('div',undefined,'pfbar'),pick=el('select');pick.setAttribute('aria-label','Character');pick.append(...names.map(n=>new Option(n,n)));pick.value=pf.who;pick.onchange=()=>{pf.who=pick.value;pf.b=pf.g=-1;drawProfile()};bar.append(pick);
+  for(const [k,t] of [['build','Build'],['look','Fashion'],['gear','Gear']]){const x=el('button',t,pf.tab===k?'on':'');x.setAttribute('aria-pressed',pf.tab===k);x.onclick=()=>{pf.tab=k;drawProfile()};bar.append(x)}const re=el('button','Refresh');re.onclick=()=>drawProfile(true);re.className='far';bar.append(re);head.append(bar);
+  let d=pf.data[pf.who];if(!d){say('Reading '+pf.who+'...');const c='characters/'+encodeURIComponent(pf.who),[core,builds,gear]=await Promise.all([call(c+'/core',true),call(c+'/buildtabs?tabs=all&v=latest',true),call(c+'/equipmenttabs?tabs=all&v=latest',true)]);d=pf.data[pf.who]={core,builds:builds||[],gear:gear||[]}}
+  if(!ok_())return;if(pf.tab==='build')await profileBuild(d,body,ok_);else await profileGear(d,body,ok_,pf.tab==='look')}
+ catch(e){if(ok_())say(e.status===401||e.status===403?'The game refused the key, or a box is missing on it.':e.status===429?'Too many questions for the game API. Try again in a minute.':e.status===404?'The game API does not know this character yet. Try again after you have logged in with it.':'The game API could not be reached. Try again in a minute.')}}
+function tabRow(list,on,name,go){const r=el('div',undefined,'pft');list.forEach((t,i)=>{const b=el('button',(name(t)||'Tab '+t.tab)+(t.is_active?' (in use)':''),i===on?'on':'');b.setAttribute('aria-pressed',i===on);b.onclick=()=>go(i);r.append(b)});return r}
+const share=(label,link,note)=>{const r=el('div',undefined,'pfl'),i=el('input'),b=el('button','Copy','main');i.type='text';i.readOnly=true;i.value=link;i.setAttribute('aria-label',label);i.onfocus=()=>i.select();b.onclick=()=>copy(link,'Copied. Paste it in the game\'s chat.');r.append(el('b',label),i,b);if(note)r.append(el('small',note));return r};
+async function profileBuild(d,body,ok_){const L=d.builds.filter(t=>t&&t.build);if(!L.length){body.replaceChildren(el('p','This character has no saved build.','pfn'));return}
+ if(!(pf.b>=0&&pf.b<L.length))pf.b=Math.max(0,L.findIndex(t=>t.is_active));const b=L[pf.b].build;b.profession=b.profession||d.core.profession;
+ const sp=(b.specializations||[]).filter(s=>s&&s.id),K=k=>k?[k.heal,...(k.utilities||[]),k.elite]:[],ids=[...K(b.skills),...K(b.aquatic_skills)];
+ const [specs,skills,prof,legends]=await Promise.all([facts('specializations',sp.map(s=>s.id)),facts('skills',ids),facts('professions',[b.profession],'&v=latest'),b.profession==='Revenant'?facts('legends',[...(b.legends||[]),...(b.aquatic_legends||[])],'&v=latest'):new Map()]),traits=await facts('traits',sp.flatMap(s=>[...(s.traits||[])]));if(!ok_())return;
+ const {link,missing}=buildLink(b,prof.get(b.profession)||{},specs,legends),out=[tabRow(L,pf.b,t=>t.build.name,i=>{pf.b=i;drawProfile()}),share('Build link',link,missing.length?missing.length+' skill could not be put in the link. Check it in the game.':'Paste it in chat, or in the build storage of the game.')],lines=el('div',undefined,'specs');
+ for(const s of sp){const x=specs.get(s.id)||{},row=el('section'),t=el('div');row.append(face(x.icon,x.name),el('b',x.name||'Specialization'));for(const id of s.traits||[]){const f=traits.get(id),e=el('span',undefined,'trait');e.append(face(f&&f.icon),el('span',f?f.name:'No trait'));t.append(e)}row.append(t);lines.append(row)}
+ const bar=(name,k)=>{const l=K(k);if(!l.some(Boolean))return null;const w=el('section',undefined,'skl');w.append(el('h3',name));const g=el('div');for(const id of l){const f=skills.get(id),e=el('span',undefined,'trait');e.append(face(f&&f.icon),el('span',f?f.name:'Empty'));g.append(e)}w.append(g);return w};
+ out.push(el('h3','Specializations'),lines,bar('Skills',b.skills),bar('Underwater skills',b.aquatic_skills));body.replaceChildren(...out.filter(Boolean))}
+async function profileGear(d,body,ok_,look){const L=d.gear.filter(t=>t&&t.equipment);if(!L.length){body.replaceChildren(el('p','This character has no equipment to show.','pfn'));return}
+ if(!(pf.g>=0&&pf.g<L.length))pf.g=Math.max(0,L.findIndex(t=>t.is_active));const all=L[pf.g].equipment,gear=Object.keys(SLOT).map(s=>all.find(g=>g.slot===s)).filter(Boolean);
+ const items=await facts('items',gear.flatMap(g=>look?[g.id]:[g.id,...(g.upgrades||[]),...(g.infusions||[])])),skinOf=g=>g.skin||(items.get(g.id)||{}).default_skin,skins=await facts('skins',gear.map(skinOf)),dyes=look?await facts('colors',gear.flatMap(g=>g.dyes||[])):new Map(),stats=look?new Map():await facts('itemstats',gear.map(g=>g.stats&&g.stats.id));if(!ok_())return;
+ const out=[tabRow(L,pf.g,t=>t.name,i=>{pf.g=i;drawProfile()})],grid=el('div',undefined,'gears');
+ if(look)out.push(share('Fashion link',lookLink(gear,skinOf),'Paste it in chat, or in a fashion template. The game API does not tell which outfit you wear or which pieces you hide.'));
+ else{const text=gear.map(g=>SLOT[g.slot]+': '+((items.get(g.id)||{}).name||'Item '+g.id)+(g.stats&&stats.get(g.stats.id)?' ('+stats.get(g.stats.id).name+')':'')+[...(g.upgrades||[]),...(g.infusions||[])].map(u=>', '+((items.get(u)||{}).name||'upgrade '+u)).join('')).join('\n'),r=el('div',undefined,'pfl'),c=el('button','Copy the gear list','main');c.onclick=()=>copy(pf.who+' - '+(L[pf.g].name||'Equipment tab '+L[pf.g].tab)+'\n'+text,'Gear list copied.');r.append(c,el('small','The game has no link for a whole set of gear, so this copies a list. Each piece has its own link.'));out.push(r)}
+ for(const g of gear){if(look&&!skinOf(g))continue;const it=items.get(g.id)||{},s=skins.get(skinOf(g)),c=el('section'),t=el('div');c.append(face(look?s&&s.icon:(s&&s.icon)||it.icon),t);t.append(el('small',SLOT[g.slot]),el('b',look?(s&&s.name)||it.name||'Unknown':it.name||'Unknown'));
+  if(look){const w=el('div',undefined,'dyes');(g.dyes||[]).forEach(id=>{const f=id&&dyes.get(id);if(!f)return;const k=el('span'),rgb=(f.cloth||{}).rgb||f.base_rgb||[90,90,90],q=el('i');q.style.background='rgb('+rgb.map(Number).join()+')';k.append(q,f.name);w.append(k)});t.append(w)}
+  else{const st=g.stats&&stats.get(g.stats.id);t.append(el('span',[it.rarity,st&&st.name].filter(Boolean).join(', ')));for(const u of [...(g.upgrades||[]),...(g.infusions||[])])t.append(el('span',(items.get(u)||{}).name||'Upgrade','up_'));const k=el('button','Copy link');k.onclick=()=>copy(itemLink(g),'Item link copied. Paste it in the game\'s chat.');c.append(k);if(it.rarity)c.style.setProperty('--q',{Legendary:'#b088ff',Ascended:'#ff6fa3',Exotic:'#ffb13d',Rare:'#ffe05c'}[it.rarity]||'#7d8aa0')}grid.append(c)}
+ out.push(grid);body.replaceChildren(...out)}
 dress();theme();build();appStart();tick();autoLoop();loadIcons();apiLoop();matchLoop();syncNames()
 </script>
