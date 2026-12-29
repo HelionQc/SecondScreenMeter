@@ -1,11 +1,10 @@
 {
- "version": "2.0-beta.27",
- "sha256": "d0bc34a3b3223c3335439c792d50654249a45eccf86686833b8b30e3a7c4fe31",
- "addon": "1.6b9",
+ "version": "2.0-beta.28",
+ "sha256": "f2c5f12a62bc8c6950c53501a90ac6b86e09a5f25315010b9b6f9e21ffbc90aa",
+ "addon": "1.6b10",
+ "addonSha256": "b3582df8d14f48633fa4034e858cc24fc56918e37843e766d78fb4d1f142ed9d",
  "notes": [
-  "Fixed: after a map change you could be listed twice",
-  "Right-click the line on top: ready-made lines, and stats for each team, your squad and you",
-  "Track an achievement: WvW kills, camps, towers and more, ready to pick",
-  "Clear steps when the add-on file has a new version"
+  "The add-on file updates with one click too, even while you play",
+  "Fixed: with an old fight open, the meter could say that your add-on was old"
  ]
 }

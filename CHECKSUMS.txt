@@ -1,18 +1,18 @@
 SECOND SCREEN METER - OFFICIAL FILE FINGERPRINTS (SHA-256)
-Beta test, package of December 29, 2026, with add-on 1.6 beta 9
+Beta test, package of December 29, 2026, with add-on 1.6 beta 10
 
 THE ZIP YOU DOWNLOADED (there are two, you only need one)
 
 SecondScreenMeterBrowser.zip
-  e77181e9af0698efef32e31006cf5ac16e7bb7656a687723723a3883af9fda5a
+  b0e59885a7e51c0f6a2e6f4e5ce5f92b63be74b4d7c91640fc03f01483aafeab
 
 SecondScreenMeterApp.zip
-  7fea98934ecf22ce9dc2c5a1b85d128986d9b0ca669f4efde6fa260976e7a44c
+  bff32d0bb3f18b4f199dfa7afaba3941f5aaa3ba77d9da7d8eed12eb7902c81e
 
 THE FILES INSIDE (each file has its own code, different from the zip)
 
 arcdps_secondscreen.dll (in both zips)
-  2d86b1ad7508ec4776174f7a1670f2906aac27537b2646cc8e52f97f43ce5f08
+  b3582df8d14f48633fa4034e858cc24fc56918e37843e766d78fb4d1f142ed9d
 
 SecondScreenMeter.exe (Windows app only)
   64b830050243a8ae6b55f691297064209494a80379a2e96e9604d956a9ab48b2
@@ -22,6 +22,12 @@ WebView2Loader.dll (Windows app only)
 
 EARLIER PACKAGES (also real, but older: please download the new one)
 
+SecondScreenMeterBrowser.zip, add-on 1.6 beta 9
+  e77181e9af0698efef32e31006cf5ac16e7bb7656a687723723a3883af9fda5a
+SecondScreenMeterApp.zip, add-on 1.6 beta 9
+  7fea98934ecf22ce9dc2c5a1b85d128986d9b0ca669f4efde6fa260976e7a44c
+arcdps_secondscreen.dll, 1.6 beta 9
+  2d86b1ad7508ec4776174f7a1670f2906aac27537b2646cc8e52f97f43ce5f08
 SecondScreenMeterBrowser.zip, add-on 1.6 beta 8
   9a88ee3283969cce3f41c5739d97c4c44022161716e7e0c1eb05c05c5872a624
 SecondScreenMeterApp.zip, add-on 1.6 beta 8

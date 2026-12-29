@@ -384,6 +384,8 @@ a.btn{display:inline-block;padding:6px 14px;border:1px solid var(--edge);border-
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
 <h2>Patch notes</h2>
+<h3>Beta 28 (closed test)</h3>
+<ul><li>The add-on file updates with one click too, even while you play. The game uses it the next time it starts. Replace the file by hand one last time, with 1.6 beta 10, and never again after that</li><li>Fixed: with an old fight open, the meter could say that your add-on was old</li></ul>
 <h3>Beta 27 (closed test)</h3>
 <ul><li>Right-click the line on top: ready-made lines, and many more stats for each team, your squad and you, like kills, KDR, DPS, damage and healing</li><li>Track an achievement, with your API key: WvW kills, camps, towers, keeps and more are ready to pick, or search any other. Show it in a window, on the line on top, or both</li><li>Fixed: after a map change you could be listed twice, with the rows sliding over each other. It also joins the two halves of a squadmate who logged in again. Best with the add-on file 1.6 beta 9</li><li>The button for a new add-on file now shows the steps, with the download and your game folder</li></ul>
 <h3>Beta 26 (closed test)</h3>
@@ -1301,7 +1303,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.27',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.28',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1431,7 +1433,7 @@ function refreshPanels(){
    if(on){Object.assign(c,freeSpot(c));c.hidden=false;c.closed=false}else{c.hidden=true;c.closed=true}save();build();if(on)pollMatch()})}));
  if(openPanel==='windows')setupPanel();
  if(openPanel==='overlay')$('ovlist').replaceChildren(...Object.keys(nodes).map(id=>{const c=cur().blocks[id];return box(BLOCKS[id].title,!!c.overlay,on=>{c.overlay=on;save();build()})}));
- if(openPanel==='fights'||openPanel==='settings')$('addon').textContent=!data?'':data.v?'Beta add-on '+data.v.replace('b',' beta ')+'.':'Add-on 1.5. The beta add-on (1.6) counts enemies, pugs and healing better.';
+ if(openPanel==='fights'||openPanel==='settings')$('addon').textContent=!data?'':(liveV||data.v)?'Beta add-on '+(liveV||data.v).replace('b',' beta ')+'.':'Add-on 1.5. The beta add-on (1.6) counts enemies, pugs and healing better.';
  if(openPanel==='discord')discordPanel();if(openPanel==='reports')reportsPanel()}
 // ---- headline
 let duelKey='';
@@ -1507,7 +1509,10 @@ function onePerson(d){if(!d||!Array.isArray(d.players))return d;const at=new Map
   for(const k of ['mit','up','gen'])if(o[k]&&p[k])o[k]=add(o[k],p[k]);if(o.sec&&p.sec)o.sec=add(o.sec.split(','),p.sec.split(',')).map(v=>v||'').join();else if(p.sec)o.sec=p.sec;
   if(p.casts){const m=new Map((o.casts||[]).map(c=>[c[0],[...c]]));for(const c of p.casts){const q=m.get(c[0]);if(q){q[1]+=c[1];q[2]+=c[2];q[3]=Math.max(q[3],c[3])}else m.set(c[0],[...c])}o.casts=[...m.values()].sort((a,b)=>b[1]-a[1])}}
  if(twice)d.players=out;return d}
-async function get(u){const d=await get_(u);return u==='/data'||u.startsWith('/fight/')?onePerson(d):d}
+// the version of the add-on in the game now. A saved fight holds the version it was made with, which says nothing about today
+let liveV='';const addNo=v=>+(String(v||'').match(/^1\.6b(\d{1,3})$/)||[])[1]||0;
+async function liveAddon(){try{const r=await fetch('/addon',{cache:'no-store'}),t=await r.text();if(t.startsWith('{')){const a=JSON.parse(t);if(addNo(a.v)){liveV=a.v;return a}}}catch(e){}if(!liveV)try{await get('/data')}catch(e){}return liveV&&!offline?{v:liveV,state:0,next:''}:null}
+async function get(u){const d=await get_(u);if(u==='/data'&&d&&d.v)liveV=d.v;return u==='/data'||u.startsWith('/fight/')?onePerson(d):d}
 async function get_(u){
  if(remote){try{const r=await fromPC(u);if(!r.ok)throw 0;const j=await r.json();offline=false;return j}catch(e){offline=true;throw e}}
  // a saved fight never waits on the game: known to be closed, or no answer in 5 seconds, and the app's own copy is used
@@ -1720,16 +1725,17 @@ async function lookForUpdate(){const say_=t=>$('upstate').textContent='You have 
  try{const r=await fetch(RAW+'update.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});if(r.status===404){say_('There is no update page yet.');return}if(!r.ok)throw 0;
   const u=await r.json();if(!parts(u.version)||!/^[0-9a-f]{64}$/.test(u.sha256))throw 0;
   if(newer(u.version,APP_VERSION)){found=u;b.hidden=false;b.disabled=false;b.textContent='Update to '+u.version;b.onclick=askUpdate;say_('Version '+u.version+' is available.')}
-  else if(u.addon&&data&&data.v&&+u.addon.split('b')[1]>+data.v.split('b')[1]){found=u;b.hidden=false;b.textContent='Update the add-on';b.onclick=addonSteps;say_('A new add-on file is available. Click Update the add-on for the steps.')}
-  else say_('That is the newest one.')}
+  else{const a=await liveAddon();
+   if(a&&u.addon&&addNo(u.addon)>addNo(a.v)&&!(a.state===2&&addNo(a.next)>=addNo(u.addon))){found=u;b.hidden=false;b.disabled=false;b.textContent='Update the add-on';b.onclick=()=>addonUpdate();say_('The add-on in your game folder has a new version.')}
+   else{b.hidden=true;say_(a&&a.state===2?'The new add-on is ready. The game uses it the next time it starts.':'That is the newest one.')}}}
  catch(e){say_('GitHub could not be reached.')}}
 function askUpdate(){const u=found,old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ul'),go=el('button','Update now','main'),no=el('button','Later'),st=el('div');x.id='keypanel';x.setAttribute('role','dialog');
  for(const n of (Array.isArray(u.notes)?u.notes:[]).slice(0,12))l.append(el('li',String(n).slice(0,200)));no.onclick=()=>x.remove();
- st.textContent='Takes a few seconds. Your windows, settings and fights stay as they are.';
+ let addToo=false;st.textContent='Takes a few seconds. Your windows, settings and fights stay as they are.';liveAddon().then(a=>{if(a&&addNo(a.v)>=10&&u.addon&&addNo(u.addon)>addNo(a.v)&&a.state!==2){addToo=true;st.textContent+=' It also updates the add-on file in your game folder, for the next game start.'}});
  go.onclick=async()=>{go.disabled=true;st.textContent='Downloading...';
   try{const r=await fetch(RAW+'app.html?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});if(!r.ok)throw 0;const t=await r.text();
    if(await hex(t)!==u.sha256){st.textContent='The download does not match what was announced, so nothing was changed. Try again in a few minutes.';go.disabled=false;return}
-   const ok_=await new Promise(k=>{placed=k;send('newpage|'+t);setTimeout(()=>k(false),15000)});if(!ok_)throw 1;st.textContent='Done. Restarting the page...';setTimeout(()=>location.reload(),600)}
+   const ok_=await new Promise(k=>{placed=k;send('newpage|'+t);setTimeout(()=>k(false),15000)});if(!ok_)throw 1;if(addToo)try{localStorage.setItem('meterAddonToo','1')}catch(e){}st.textContent='Done. Restarting the page...';setTimeout(()=>location.reload(),600)}
   catch(e){st.textContent=e===1?(web?'The update could not be saved. Is the game running? Nothing was changed.':'The update could not be saved. Nothing was changed.'):'The update could not be downloaded. Nothing was changed.';go.disabled=false}};
  x.append(el('b','Update to '+u.version),l,go,no,st);document.body.append(x)}
 $('upnow').onclick=lookForUpdate;
@@ -1745,7 +1751,7 @@ new MutationObserver(()=>{const a=$('update'),b=$('upgo');b.hidden=a.hidden;b.te
 let pageSeen=false;setInterval(async()=>{if(pageSeen||offline||!data||document.body.classList.contains('web'))return;pageSeen=true;
  try{const m=(await(await fetch('/app',{cache:'no-store'})).text()).match(/APP_VERSION='([^']+)'/);if(m&&newer(m[1],APP_VERSION)&&sessionStorage.getItem('meterReload')!==m[1]){sessionStorage.setItem('meterReload',m[1]);location.reload()}}catch(e){pageSeen=false}},3000);
 function appStart(){if(document.body.classList.contains('web')){$('keyplace').textContent='The key is kept in this browser on this PC';$('ovtext').textContent='Tick the windows you want. They open together in one small window that stays above the game. The game must be in Windowed Fullscreen.'}
- dressApp();ovSettings();if(up.auto)setTimeout(lookForUpdate,4000);setTimeout(shareUpdate,6000);send('ready')
+ dressApp();ovSettings();if(up.auto)setTimeout(lookForUpdate,4000);setTimeout(addonToo,2500);setTimeout(shareUpdate,6000);send('ready')
  // the old default put "Distance from tag" on top of "Boon production"
  for(const L of Object.values(store.layouts)){const d=L.blocks.dist;if(d&&d.x===1720&&d.y===480)d.x=1830}
  // the line at the bottom took 25 px: windows that ended just there are made that much shorter, once
@@ -1986,7 +1992,7 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);return tru
 async function problemText(){const u=navigator.userAgent,b=(u.match(/Edg\/([\d]+)/)||[])[1],c=(u.match(/Chrome\/([\d]+)/)||[])[1],L=cur(),yes=v=>v?'yes':'no';let os=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':'other';
  try{if(os==='Windows'){const v=await navigator.userAgentData.getHighEntropyValues(['platformVersion']);os+=+v.platformVersion.split('.')[0]>=13?' 11':' 10'}}catch(e){}
  const shown=Object.entries(L.blocks).filter(([k,x])=>!x.hidden),logs=fightRows.filter(f=>f.log).length;
- return['Version '+APP_VERSION+', add-on '+((data&&data.v)||'unknown')+', '+(remote?'smartphone or tablet':web?'browser':'Windows app'),os+', '+(b?'Edge '+b:c?'Chrome '+c:'other browser')+', screen '+screen.width+'x'+screen.height+' at '+Math.round(devicePixelRatio*100)+'%, window '+innerWidth+'x'+innerHeight,
+ return['Version '+APP_VERSION+', add-on '+(liveV||(data&&data.v)||'unknown')+', '+(remote?'smartphone or tablet':web?'browser':'Windows app'),os+', '+(b?'Edge '+b:c?'Chrome '+c:'other browser')+', screen '+screen.width+'x'+screen.height+' at '+Math.round(devicePixelRatio*100)+'%, window '+innerWidth+'x'+innerHeight,
   'Game: '+(offline?'closed or no answer':'connected')+(watch.armed?', in a fight':'')+'. Refresh takes '+Math.round(loopMs)+' ms','Saved fights: '+fightRows.length+' ('+logs+' from logs). Full counts from logs: '+yes($('auto').checked),
   'Tabs: '+Object.keys(store.layouts).length+'. Windows in this tab: '+(shown.map(x=>x[0]).join(', ')||'none')+'. Overlays: '+shown.filter(x=>x[1].overlay).length,'Theme '+ui.theme+', font '+fontOf(ui.font)+', effects '+(document.body.classList.contains('fx')?'on':'off'),
   ...(addState?['Healing Stats '+(addState.heal===1?addState.healver||'loaded':'not loaded')+', live sharing '+(addState.share===1?'on':addState.share===0?'off':'unknown')+', ArcDPS '+addState.arc]:[]),...(remote?[]:['Linked: Discord '+yes(dc.linked)+', GitHub '+yes(gh.repo)+', API key '+yes(gw2.key)]),'Last errors: '+(trouble.length?'':'none'),...trouble.map(x=>'  '+x)].join('\n')}
@@ -2029,7 +2035,7 @@ async function checkAddons(online_){let a=await readAddons();if(a&&online_){try{
  addState=a;drawAddons();return a}
 const healOld=a=>!!(a&&a.heal===1&&healLatest&&num3(a.healver)&&over(healLatest,num3(a.healver)));
 function addRows(a){const R=[],row=(good,name,text,label,act)=>R.push([good,name,text,label,act]);
- if(!a){if(data&&data.v&&!offline)row(1,'ArcDPS','Detected. The rest of this check needs the newest add-on file.','Get it',()=>window.open(INSTALL,'_blank','noopener'));else row(0,'Not checked','Start the game first. If it is running and this does not change, ArcDPS is missing or does not load.','Install ArcDPS',()=>addHelp('arc'));return R}
+ if(!a){if(data&&data.v&&!offline)row(1,'ArcDPS','Detected. The rest of this check needs the newest add-on file.','Update',()=>addonUpdate());else row(0,'Not checked','Start the game first. If it is running and this does not change, ArcDPS is missing or does not load.','Install ArcDPS',()=>addHelp('arc'));return R}
  const d=arcDate(a.arc);row(a.arcnew===1?0:1,'ArcDPS','Detected'+(d?', version of '+d:'')+'. '+(a.arcnew===1?'A newer version is available.':a.arcnew===0?'Up to date.':a.arcnew===2?'Checking...':a.arcnew===3?'It could not be compared with the newest one.':''),a.arcnew===1?'Update':a.arcnew===3?'Official page':'',()=>a.arcnew===3?window.open(ARC,'_blank','noopener'):addHelp('arc',true));
  if(a.heal===1){row(healOld(a)?0:1,'Healing Stats','Detected'+(a.healver?', version '+a.healver:'')+'. '+(healOld(a)?'Version '+healLatest.join('.')+' is available.'+(a.auto===1?' It can update itself when the game starts.':''):healLatest?'Up to date.':''),healOld(a)?'Update':'',()=>addHelp('heal',true));
   row(a.share===1?1:0,'Live stats sharing',a.share===1?'On. You see the healing of players who share too, and they see yours.':a.share===0?'Off. Without it, you only see your own healing.':'Not known yet. Make sure it is on.',a.share===1?'':'Show me how',()=>addHelp('share'));
@@ -2128,12 +2134,24 @@ function achBox(){if(!gw2.key){keyFirst();return}const old=$('keypanel');if(old)
   fast.replaceChildren(...(R.length?[el('h4','Ready to track'),...R.map(([t,d])=>row(d,t))]:[]));list.replaceChildren(...(!gw.defs?[el('p',gw.error||'Loading the list from the game...')]:[el('h4',w?rest.length+' found':'All WvW achievements'),...rest.slice(0,w?60:200).map(d=>row(d))]));list.scrollTop=y};
  find.oninput=draw;x.append(el('b','Track an achievement'),el('p','Window shows it with a bar in this tab. Top line shows it next to the player count. The game API can be a few minutes behind.'),find,fast,list,no);document.body.append(x);draw();find.focus();
  if(!gw.defs||!gw.ach){const t=setInterval(()=>{if(!x.isConnected){clearInterval(t);return}if(gw.defs&&gw.ach){clearInterval(t);draw()}else if(gw.error)draw()},700)}}
-// ---- a new add-on file: what it is and what to do, here, instead of only a web page
-function addonSteps(){const old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ol'),li=(...n)=>{const i=el('li');i.append(...n);l.append(i)},btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b},no=el('button','Later'),name='arcdps_secondscreen.dll',has=data&&+String(data.v||'').split('b')[1]>=7&&!offline;x.id='keypanel';x.className='addhelp';x.setAttribute('role','dialog');x.setAttribute('aria-label','Update the add-on');no.onclick=()=>x.remove();
- li(btn('Download the file',()=>window.open('https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterBrowser.zip','_blank','noopener'),'main'),' It is a small zip.');
- li(...(has?[btn('Open my game folder',async()=>{let ok=false;try{ok=(await(await fetch('/addons/folder',{method:'POST',headers:{'X-Meter':'1'}})).text())==='ok'}catch(e){}if(!ok)toast('It could not be opened. Look for the folder that holds Gw2-64.exe.')}),' Keep it open.']:['Open your game folder, the one that holds Gw2-64.exe. Usually C:\\Program Files\\Guild Wars 2. On Steam: right-click the game > Manage > Browse local files.']));
- li('Close the game completely.');li('Right-click the zip, choose Extract All, and copy '+name+' into the game folder. Windows asks if you want to replace the old one: say yes.');li('Start the game. This button goes away by itself.');
- x.append(el('b','Update the add-on'),el('p','The meter has two parts: this page, which you update with one click, and a small file in your game folder that reads the fight. That file has a new version'+(data&&data.v&&found&&found.addon?' (you have '+data.v.replace('b',' beta ')+', the new one is '+found.addon.replace('b',' beta ')+')':'')+'. It changes rarely, and takes about two minutes.'),l,el('p','Until then everything else keeps working. Only new parts that need it, like Damage taken, stay empty.'),no);document.body.append(x);x.querySelector('button').focus()}
+// ---- the add-on updates with one click. It fetches its own new file from the official page and checks it; the page only asks
+const WHY={net:'GitHub could not be reached. Try again in a minute.',announce:'GitHub did not answer as expected. Try again in a few minutes.',fingerprint:'The file does not match its official fingerprint, so nothing was changed. Try again in a few minutes.',folder:'Windows does not let the add-on write in your game folder. Nothing was changed.'};
+async function addonRun(say){const later=ms=>new Promise(k=>setTimeout(k,ms));try{if((await(await fetch('/addon/update',{method:'POST',headers:{'X-Meter':'1'}})).text())!=='ok')throw 0;
+  for(let i=0;i<240;i++){await later(500);const a=await liveAddon();if(!a||a.state===undefined)continue;if(a.state===2)return'';if(a.state===3)return a.why==='newest'?'':a.why||'net';say&&say('Downloading and checking...')}}catch(e){}return'net'}
+// part of the big Update button: the page has just restarted, now the add-on follows
+async function addonToo(){let want=null;try{want=localStorage.getItem('meterAddonToo');localStorage.removeItem('meterAddonToo')}catch(e){}if(!want||remote)return;const why=await addonRun();toast(why?'The page is updated. The add-on is not: '+WHY[why]:'Everything is updated. The add-on starts working with the next game start.');lookForUpdate()}
+async function addonUpdate(){const old=$('keypanel');if(old)old.remove();const a=await liveAddon(),x=el('div'),go=el('button','Update now','main'),no=el('button','Later'),st=el('p');x.id='keypanel';x.className='addhelp';x.setAttribute('role','dialog');x.setAttribute('aria-label','Update the add-on');st.setAttribute('role','status');no.onclick=()=>x.remove();
+ if(!a){x.append(el('b','Update the add-on'),el('p','Start the game first, then press this button again.'),no);no.textContent='Close';document.body.append(x);no.focus();return}
+ if(addNo(a.v)<10){addonSteps();return}
+ go.onclick=async()=>{go.disabled=true;st.textContent='Downloading and checking...';const why=await addonRun(t=>st.textContent=t);if(!why){st.textContent='';x.replaceChildren(el('b','Done'),el('p','You can keep playing. The new add-on starts working the next time you start the game.'),no);no.textContent='Close';no.focus();lookForUpdate();return}
+  st.textContent=WHY[why]||WHY.net;go.disabled=false;go.textContent='Try again';if(why==='folder'&&!x.querySelector('.byhand')){const h=el('button','Do it by hand','byhand');h.onclick=()=>addonSteps();x.append(h)}};
+ x.append(el('b','Update the add-on'),el('p','This is the small file in your game folder that reads the fight. It takes a few seconds, and you do not have to close the game.'),go,no,st);document.body.append(x);go.focus()}
+// add-ons before 1.6 beta 10 cannot do it by themselves yet: one last time by hand, in three steps
+function addonSteps(){const old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ol'),li=(...n)=>{const i=el('li');i.append(...n);l.append(i)},btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b},no=el('button','Later'),n=addNo(liveV);x.id='keypanel';x.className='addhelp';x.setAttribute('role','dialog');x.setAttribute('aria-label','Update the add-on');no.onclick=()=>x.remove();
+ li(btn('Download',()=>window.open('https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterBrowser.zip','_blank','noopener'),'main'),' and open the zip.');
+ li(...(n>=7&&!offline?[btn('Open my game folder',async()=>{let ok=false;try{ok=(await(await fetch('/addons/folder',{method:'POST',headers:{'X-Meter':'1'}})).text())==='ok'}catch(e){}if(!ok)toast('It could not be opened. Look for the folder that holds Gw2-64.exe.')}),', then close the game.']:['Close the game, and open the folder that holds Gw2-64.exe.']));
+ li('Drag arcdps_secondscreen.dll from the zip into that folder, and say yes to replace. Start the game: done.');
+ x.append(el('b','Update the add-on'),el('p',n>=10?'By hand, in three steps:':'One last time by hand. After this, it updates with one click like everything else.'),l,no);document.body.append(x);x.querySelector('button').focus()}
 $('strip').addEventListener('contextmenu',e=>{if(remote||e.target.closest('button'))return;e.preventDefault();stripMenu(e.clientX,e.clientY)});
 // ---- a contour around the windows. Off until somebody ticks it
 const CONTOURS={helion:'Helion frame',metal:'Metal edge',corner:'Corners',light:'Running light',glow:'Soft glow',twin:'Twin lights',ember:'Ember',pulse:'Heartbeat',studs:'Studs',engraved:'Engraved'},ctStyle=()=>Object.hasOwn(CONTOURS,ui.ctStyle)?ui.ctStyle:'helion',ctCol=()=>ui.ctCol&&Object.hasOwn(TITLES,ui.ctCol)?ui.ctCol:'';
