@@ -6,7 +6,7 @@
 
 > Outil de fans non officiel. Ni créé, ni approuvé, ni soutenu par ArenaNet, NCSOFT ou ArcDPS. À utiliser à vos propres risques.
 
-![Le compteur avec les dégâts, les soins, les avantages, les purges et les retraits](img/fr/app-gold.webp)
+![Le compteur avec les dégâts, les soins, les avantages, les purifications et les suppressions d'avantages](img/fr/app-gold.webp)
 
 [**▶ Lire la vidéo de 41 secondes**](https://helionqc.github.io/SecondScreenMeter/fr.html#video)
 
@@ -25,8 +25,8 @@ Version de test bêta. Elle marche, mais vous pouvez trouver des problèmes. Il 
 
 - **Navigateur ou appli** : le compteur s'ouvre dans Edge ou Chrome sur `localhost:8317`, ou dans une appli Windows, avec des mises à jour en un clic
 - **Vue smartphone et tablette** sur votre Wi-Fi, en lecture seule, avec vos onglets du PC
-- **Fenêtres en direct** pour les dégâts, la contribution aux mises à terre, les soins, la barrière, les avantages, les purges, les retraits, le contrôle, les interruptions, les dégâts évités, les équipes et plus
-- **Pics de dégâts** : les plus gros moments de chaque joueur, de l'escouade et de vous-même, avec des graphiques
+- **Fenêtres en direct** pour les dégâts, la contribution aux mises à terre, les soins, la barrière, les avantages, les purifications, les suppressions d'avantages, le contrôle, les interruptions, les dégâts évités, les équipes et plus
+- **Spikes de dégâts** : les plus gros moments de chaque joueur, de l'escouade et de vous-même, avec des graphiques
 - **Overlays** au-dessus du jeu, avec un fond transparent et un verrou qui laisse passer les clics
 - **Rapports de raid** en page web sur votre propre GitHub, pour une session ou pour un commandant
 - **Messages Discord** pour un combat, un raid entier, ou chaque combat automatiquement, en anglais ou en français
@@ -34,7 +34,7 @@ Version de test bêta. Elle marche, mais vous pouvez trouver des problèmes. Il 
 - **Profil** : builds, garde-robe et équipement depuis l'API officielle, avec des liens à coller dans le chat du jeu
 - **Votre propre style** : 10 thèmes, 10 polices, 10 couleurs de titre ou la vôtre, icônes d'onglets, image d'arrière-plan
 
-![Fenêtres des pics de dégâts](img/fr/spikes.webp)
+![Fenêtres des spikes de dégâts](img/fr/spikes.webp)
 
 ## Installer
 
@@ -63,7 +63,7 @@ Créé par [Helion](https://github.com/HelionQc).
 
 **Merci** à [deltaconnected](https://www.deltaconnected.com/arcdps/) pour ArcDPS, qui donne au compteur ses données de combat, et à [Krappa322](https://github.com/Krappa322/arcdps_healing_stats) pour ArcDPS Healing Stats, qui partage les soins et la barrière. Ce compteur n'existerait pas sans eux. Ils ne l'ont pas créé et n'en assurent pas le support.
 
-Certains chiffres d'équipes McM viennent de WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, licence MIT. Voir [THIRD-PARTY.txt](THIRD-PARTY.txt).
+Certains chiffres d'équipes McM viennent de WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, licence MIT. Les termes français du jeu ont été vérifiés avec le [Guild Wars 2 Wiki Français](https://wiki-fr.guildwars2.com/wiki/Accueil). Voir [THIRD-PARTY.txt](THIRD-PARTY.txt).
 
 ## Licence et confidentialité
 

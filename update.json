@@ -1,17 +1,19 @@
 {
- "version": "2.0-beta.30",
- "sha256": "b2130555e95616180123da77b5fbd4311e2fd411e98403fe0c0cb958a47ec278",
- "addon": "1.6b11",
- "addonSha256": "320f7594369f3a9cc56cb5c6680bcbe09401854c36e49e19643701b52bd67540",
+ "version": "2.0-beta.31",
+ "sha256": "72a2a8f5a8182bea00281e921323e51e8520e6d6103b4c20c0c8c4ec45a9d52d",
+ "addon": "1.6b12",
+ "addonSha256": "ce2466eff708b5fbf78a79a7438bf29f0c27bf1dd5936fccd43682a1de4e9b0b",
  "notes": [
-  "The whole meter is also in French. English stays the default, French only on a PC set to French",
-  "Change the language any time: bottom of the left menu, or Settings",
-  "Discord: choose the language of the posts",
-  "Raid reports: each visitor picks English or French"
+  "Skill icons and tooltips in My damage and Interrupts",
+  "Only my interrupts filter",
+  "Spike damage is easier to read",
+  "Enemy count shows each team"
  ],
  "notes_fr": [
-  "Tout le compteur existe en fran\u00e7ais (l'anglais reste la langue par d\u00e9faut)",
-  "Discord : choisissez la langue des messages",
-  "Rapports de raid : chaque visiteur choisit sa langue"
+  "Ic\u00f4nes et info-bulles des comp\u00e9tences dans Mes d\u00e9g\u00e2ts et Interruptions",
+  "Filtre \u00ab Seulement mes interruptions \u00bb",
+  "Spikes plus faciles \u00e0 lire",
+  "Nombre d\u2019ennemis par \u00e9quipe",
+  "Nouveaux mots : Spike, Purification et Suppression d\u2019avantages"
  ]
 }
