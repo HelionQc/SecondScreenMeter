@@ -10,7 +10,7 @@
 
 ## Status
 
-Closed test. The public download opens with version 2.0, so there is no file to install yet.
+Closed test. The public download opens with version 2.0, so there is no file to download here yet. Testers: Helion sends you SecondScreenMeterApp.zip directly on Discord.
 
 ## What it does
 

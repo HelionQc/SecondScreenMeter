@@ -1,6 +1,13 @@
 SECOND SCREEN METER - OFFICIAL FILE FINGERPRINTS (SHA-256)
 Closed beta test, December 28, 2026
 
+THE ZIP YOU RECEIVED
+
+SecondScreenMeterApp.zip
+  57221f50096e5804d8090b8009fbedcadd7f7e82058f90c2d3790c035dbe6f2b
+
+THE FILES INSIDE THE ZIP (each file has its own code, different from the zip)
+
 SecondScreenMeter.exe
   64b830050243a8ae6b55f691297064209494a80379a2e96e9604d956a9ab48b2
 
@@ -10,9 +17,9 @@ WebView2Loader.dll
 arcdps_secondscreen.dll
   1aa25b16049951e0626d5c06d3ae2904258b0970324383037e1a151d026dcf0e
 
-HOW TO CHECK A FILE
+HOW TO CHECK A FILE (always compare with the code under the same file name)
 1. Open the folder that holds the file.
 2. Click the address bar at the top, type  powershell  and press Enter.
 3. Type this and press Enter:  Get-FileHash .\SecondScreenMeter.exe
 4. The long code must be the same as above (capital letters do not matter).
-If it is different, do not run the file.
+If it is different, do not run the file. You may have an older package: ask Helion for the newest one.
