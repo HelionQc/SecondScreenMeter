@@ -1,13 +1,9 @@
 {
- "version": "2.0-beta.23",
- "sha256": "2df31d394fba0412da345dc9a56d64b4979cbf22987584ef7a724d0c8c15d5ab",
+ "version": "2.0-beta.24",
+ "sha256": "e94b25361edb0921cea571b1bef48afd28fe91e9218ff15faca6fa10d2250549",
  "addon": "1.6b7",
  "notes": [
-  "Anonymous option for raid reports and Discord posts: only class and specialization, no names",
-  "Settings: check ArcDPS and Healing Stats, with help to install or update them",
-  "Look: choose between 10 fonts",
-  "A house marks your own world, with your current server when you point at it",
-  "Window names have an effect, and Name is white in every window",
-  "What's new is now called Patch notes"
+  "Window names are bigger, softer and shimmer in silver",
+  "Look: choose the colour of the window names: silver, gold, theme colours, rose gold, bronze, ice, emerald, ruby, amethyst or your own"
  ]
 }

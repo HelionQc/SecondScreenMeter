@@ -26,7 +26,7 @@ Beta test version. It works, but you may find problems. There are two downloads 
 - **Discord posts** for one fight, a whole raid, or every fight automatically
 - **Setups**: 24 ready-made ones, six of them for smartphones and tablets, or save and share your own with a short code
 - **Profile**: builds, fashion and gear from the official API, with links to paste in the game's chat
-- **Your own look**: 10 themes, 10 fonts or your own colour, tab icons, background image
+- **Your own look**: 10 themes, 10 fonts, 10 title colours or your own colour, tab icons, background image
 
 ![Spike damage windows](img/spikes.webp)
 

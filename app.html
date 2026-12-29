@@ -86,7 +86,7 @@ textarea{font:inherit;font-size:14px;background:var(--p3);color:var(--ink);borde
 .block{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;min-width:180px;min-height:90px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:var(--win)}
 .fx .block{box-shadow:0 8px 22px #0007,inset 0 1px 0 #ffffff12}.fx.hasbg .block{backdrop-filter:blur(calc((1 - var(--a))*9px))}
 .bar{display:flex;gap:6px;align-items:center;min-height:32px;padding:0 8px 0 12px;background:var(--winbar);border-bottom:1px solid #ffffff0f;cursor:move;user-select:none;touch-action:none;font-size:14px}
-.bar b{flex:1;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar button,.bar select{padding:1px 7px;font-size:13px;border-radius:6px}.bar select{padding:1px 3px;max-width:150px}
+.bar b{flex:1;color:var(--t1);font-size:18px;line-height:1.3;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar button,.bar select{padding:1px 7px;font-size:13px;border-radius:6px}.bar select{padding:1px 3px;max-width:150px}
 .bar input[type=color]{width:24px;height:20px;border:0;background:none;padding:0}.bar label{display:flex;align-items:center;gap:4px;font-size:13px}.bar input[type=checkbox]{width:14px;height:14px}
 .bar>:not(b){opacity:.32;transition:opacity .15s}.block:hover .bar>*,.bar>:focus-within,.bar>:focus{opacity:1}
 .locked .bar{cursor:default}.locked .bar>:not(b){display:none}.locked .grip{display:none}
@@ -157,13 +157,14 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 .addhelp ol{margin:0 0 10px;padding-left:22px}.addhelp li{margin:9px 0;line-height:1.4}.addhelp li button{margin-left:4px}.addhelp p{color:var(--dim)}
 
 /* window names: theme colours, a soft glow, and a light that passes when a fight starts or the mouse comes by. It never runs all the time */
-.fx .bar{position:relative}.fx .bar::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(var(--gold),var(--gold2));box-shadow:0 0 9px color-mix(in srgb,var(--gold) 65%,transparent);opacity:1!important}
-.fx .bar b{flex:0 1 auto;margin-right:auto;padding:1px 0;letter-spacing:.35px;text-shadow:none;color:transparent;background:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%) 130% 0/250% 100% no-repeat,linear-gradient(95deg,color-mix(in srgb,var(--gold) 45%,#fff),var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 48%,transparent))}
+.fx .bar{position:relative}.fx .bar::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(var(--t1),var(--t3));box-shadow:0 0 7px color-mix(in srgb,var(--t2) 38%,transparent);opacity:1!important}
+.fx .bar b{flex:0 1 auto;margin-right:auto;padding:1px 0;letter-spacing:.35px;text-shadow:none;color:transparent;background:linear-gradient(105deg,transparent 42%,#ffffffd0 50%,transparent 58%) 130% 0/250% 100% no-repeat,linear-gradient(100deg,var(--t1),var(--t2) 32%,var(--t1) 54%,var(--t3) 80%,var(--t2));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 4px color-mix(in srgb,var(--t2) 26%,transparent))}
 .fx.battle .bar b{animation:shine 1.5s ease-out}.fx .block:hover .bar b{animation:shine2 1.1s ease-out}
 @keyframes shine{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}@keyframes shine2{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.fx .bar b{animation:none!important}}@media (forced-colors:active){.fx .bar b{color:CanvasText;background:none;filter:none}}
 .myworld{white-space:nowrap;cursor:help}.house{width:1.08em;height:1.08em;margin-left:.32em;vertical-align:-.16em;fill:currentColor;stroke:#000;stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}.fx .house{filter:drop-shadow(0 0 4px currentColor)}
 .anon{align-items:center;gap:10px;margin:10px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px}.anon:has(:checked){border-color:var(--gold)}.anon small{display:block;color:var(--dim);line-height:1.3}
+.bar>select{flex:0 9999 auto;min-width:44px}.fx .bar b{padding-right:1px}#titles{display:grid;grid-template-columns:1fr 1fr;gap:7px}#titles button{height:auto;padding:7px 11px;min-width:0;text-align:left}#titles b{font-size:17px;text-shadow:none;white-space:nowrap;color:transparent;background:linear-gradient(100deg,var(--a),var(--b) 32%,var(--a) 54%,var(--c) 80%,var(--b));-webkit-background-clip:text;background-clip:text}#titles .on{border-color:var(--gold)}@media (forced-colors:active){#titles b{color:CanvasText;background:none}}
 </style>
 <div id="rail"><nav id="railin" aria-label="Menu">
 <div class="railhead">TABS</div><div id="tabs"></div>
@@ -217,6 +218,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <h3 style="margin-top:0">Theme</h3><div id="themes"></div>
 <label id="mycolor">My own colour <input type="color" id="accent" value="#ffd166" style="width:44px;height:28px;padding:0;border:0;background:none"></label>
 <p>Class, team, win and loss colours stay the same in every theme.</p>
+<h3>Window name colour</h3><div id="titles"></div><label id="titlemy" hidden>My colour <input type="color" id="titleown" value="#8fd3f0" style="width:44px;height:28px;padding:0;border:0;background:none"></label>
 <h3>Font</h3><div id="fonts"></div>
 <h3>Effects</h3><label><input type="checkbox" id="fxon">Class-coloured bars</label><label><input type="checkbox" id="moveon">Movement and glow effects</label>
 <p>Turn the effects off if the PC struggles during big fights.</p>
@@ -358,6 +360,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
 <h2>Patch notes</h2>
+<h3>Beta 24 (closed test)</h3>
+<ul><li>Window names are a bit bigger, softer, and shimmer in silver. In Look you can choose their colour: silver, gold, theme colours, rose gold, bronze, ice, emerald, ruby, amethyst or your own</li></ul>
 <h3>Beta 23 (closed test)</h3>
 <ul><li>Look: choose between ten fonts. Overlays, smartphones and tablets follow</li><li>Settings: checks if ArcDPS and Healing Stats are there, up to date, and if live stats sharing is on. If something is missing, it shows the steps and the official pages. It needs the add-on file 1.6 beta 7 once</li><li>Window names glow in the colours of your theme, and a light passes over them when a fight starts. Turn it off in Look, with the movement and glow effects</li><li>A house marks your own world, instead of "(yours)". Hold the mouse over it to see your current server</li><li>The "Name" heading is white in every window, unless you choose another colour yourself</li><li>Anonymous: one checkbox in Discord and in Raid reports. Nobody's name is shared, only the class and specialization. It can also remove the names from raids that are already online</li><li>This page is now called Patch notes</li></ul>
 <h3>Beta 22 (closed test)</h3>
@@ -1265,7 +1269,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.23',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.24',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1328,7 +1332,7 @@ function theme(){const t=themeOf(ui.theme),s=document.documentElement.style;['--
  $('themes').replaceChildren(...[...Object.keys(THEMES),'own'].map(k=>{const t=themeOf(k),b=el('button',undefined,k===ui.theme?'on':'');b.setAttribute('aria-pressed',k===ui.theme);for(const [v,i] of [['--ta',1],['--ta2',2],['--tb',3],['--tr',4],['--tk',12],['--tl',8]])b.style.setProperty(v,t[i]);for(const c of ['r','d','x','y'])b.append(el('i',undefined,c));b.append(el('span',t[0]));b.onclick=()=>{ui.theme=k;keep('meterUi',ui);theme();tabs();if(k==='own')$('accent').focus()};return b}));
  $('accent').value=ui.accent;$('mycolor').hidden=ui.theme!=='own'}
 $('accent').oninput=()=>{ui.accent=$('accent').value;ui.theme='own';keep('meterUi',ui);const t=ownTheme(ui.accent);theme();tabs()};
-function takeTheme(g){if(!g)return;if(g.theme==='own'||Object.hasOwn(THEMES,g.theme))ui.theme=g.theme;if(HEXC.test(g.accent))ui.accent=g.accent;if(g.font)ui.font=fontOf(g.font);theme();useFont()}
+function takeTheme(g){if(!g)return;if(g.theme==='own'||Object.hasOwn(THEMES,g.theme))ui.theme=g.theme;if(HEXC.test(g.accent))ui.accent=g.accent;if(g.font)ui.font=fontOf(g.font);if(g.title)ui.title=titleOf(g.title);if(HEXC.test(g.titleOwn))ui.titleOwn=g.titleOwn;theme();useFont()}
 if(!(ui.theme==='own'||Object.hasOwn(THEMES,ui.theme)))ui.theme='gold';if(!HEXC.test(ui.accent))ui.accent='#ffd166';
 // ---- tabs: each has its own icon and colour
 const ICONS={
@@ -1484,7 +1488,7 @@ function overlays(){if(!host)return;const want=Object.keys(nodes).filter(id=>cur
  for(const id of want)if(!ovOpen.has(id)){const c=cur().blocks[id];ovOpen.add(id);send('ovopen|'+id+'|'+Math.round(Math.min(c.w,900))+'|'+Math.round(Math.min(c.h,700))+'|'+BLOCKS[id].title)}}
 // overlays follow the theme too
 const skin=id=>{const t=themeOf(ui.theme),g=glassy(),a=g?1-ov.clear/100:1;return'<style>:root{--gold:'+t[1]+';--bg:'+t[3]+';--p1:'+t[4]+';--p2:'+t[5]+';--p3:'+t[6]+';--line:'+t[7]+';--k:'+t[11]+';--kb:'+t[12]+';--a:'+a.toFixed(2)+'}'+
- (g?'html,body{background:transparent!important}body{color:var(--ink)}body>.body,body>#b{box-sizing:border-box;background:var(--win);border:1px solid rgba(255,255,255,.1);border-radius:'+(ov.lock?12:0)+'px}.obar{display:flex;align-items:center;margin:-6px -9px 6px;padding:3px 12px;font-size:16px;font-weight:700;color:var(--ink);background:var(--winbar);border-bottom:1px solid #ffffff0f;border-radius:12px 12px 0 0}'+(ui.move?'.obar b{text-shadow:none;color:transparent;background:linear-gradient(95deg,'+mixc(t[1],'#ffffff',.45)+','+t[1]+' 45%,'+t[2]+');-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 1px #000)}':''):'body{background:'+t[3]+'}')+'</style>'+(g&&ov.lock?'<div class="obar"><b>'+BLOCKS[id].title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b></div>':'')};
+ (g?'html,body{background:transparent!important}body{color:var(--ink)}body>.body,body>#b{box-sizing:border-box;background:var(--win);border:1px solid rgba(255,255,255,.1);border-radius:'+(ov.lock?12:0)+'px}.obar{display:flex;align-items:center;margin:-6px -9px 6px;padding:3px 12px;font-size:18px;line-height:1.3;font-weight:700;color:'+titleCols()[0]+';background:var(--winbar);border-bottom:1px solid #ffffff0f;border-radius:12px 12px 0 0}'+(ui.move?'.obar b{text-shadow:none;color:transparent;background:linear-gradient(100deg,'+(([a,b,c])=>a+','+b+' 32%,'+a+' 54%,'+c+' 80%,'+b)(titleCols())+');-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 1px #000)}':''):'body{background:'+t[3]+'}')+'</style>'+(g&&ov.lock?'<div class="obar"><b>'+BLOCKS[id].title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b></div>':'')};
 function feedOverlays(){for(const id of ovReady){const n=nodes[id],c=cur().blocks[id];if(!n)continue;const copy=n.body.cloneNode(true);
   for(const x of copy.querySelectorAll('button,select,input'))x.remove();
   const m=JSON.stringify({color:c.color,size:c.size,html:skin(id)+fontFor(id)+copy.innerHTML});if(ovSent[id]!==m){ovSent[id]=m;send('ovdata|'+id+'|'+m)}}}
@@ -2003,9 +2007,18 @@ function homes(){for(const root of [$('summary'),...['teams','match','skirm'].ma
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())if(w.currentNode.data.includes(HOME))L.push(w.currentNode);
   for(const t of L){const x=t.data.split(HOME),out=[x[0]];for(const rest of x.slice(1)){const world=out.pop(),cut=world.lastIndexOf(': ')+1||world.lastIndexOf('\u00b7')+1,s=el('span',undefined,'myworld'),name=world.slice(cut).trim(),i=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');
     i.setAttribute('viewBox','0 0 24 24');i.setAttribute('class','house');i.setAttribute('role','img');i.setAttribute('aria-label','your world');p.setAttribute('d','M12 2.500L1.800 11.300l1.700 2L5 12v9.500h5.200v-6h3.600v6H19V12l1.500 1.300 1.700-2L18 7.700V3.800h-2.800v1.500z');i.append(p);s.append(name,i);s.dataset.tip='Current server: '+name;s.title='';out.push(world.slice(0,cut)+(cut?' ':''),s,rest)}t.replaceWith(...out)}}}
+// ---- colour of the window names: light, middle and dark of a metal, so the shading stays
+const TITLES={silver:['Silver','#f1f4f9','#b3bcc9','#8d97a6'],gold:['Gold','#ffe3a6','#f5bd55','#cf8d32'],theme:['Theme colours'],rosegold:['Rose gold','#ffe0d6','#e3a596','#bb796e'],bronze:['Bronze','#f0cfa6','#cb935c','#a8713f'],ice:['Ice','#e4f6ff','#8dcfec','#559fc6'],emerald:['Emerald','#d3f5e1','#68cb96','#3b9a6f'],ruby:['Ruby','#ffd3d3','#ea7676','#c9525e'],amethyst:['Amethyst','#e9deff','#b397ea','#8f70d2'],own:['My colour']};
+const titleOf=k=>Object.hasOwn(TITLES,k)?k:'silver',shades=c=>[mixc(c,'#ffffff',.62),c,mixc(c,'#000000',.24)];
+function titleCols(k=titleOf(ui.title)){if(k==='own')return shades(ownTheme(HEXC.test(ui.titleOwn)?ui.titleOwn:'#8fd3f0')[1]);if(k==='theme'){const t=themeOf(ui.theme);return[mixc(t[1],'#ffffff',.5),t[1],t[2]]}return TITLES[k].slice(1)}
+function useTitle(){const s=document.documentElement.style;titleCols().forEach((c,i)=>s.setProperty('--t'+(i+1),c));const box=$('titles'),now=titleOf(ui.title);if(!box)return;
+ box.replaceChildren(...Object.keys(TITLES).map(k=>{const b=el('button',undefined,k===now?'on':''),t=el('b',TITLES[k][0]);b.dataset.k=k;b.setAttribute('aria-pressed',k===now);titleCols(k).forEach((c,i)=>t.style.setProperty('--'+'abc'[i],c));b.append(t);b.onclick=()=>{ui.title=k;keep('meterUi',ui);useTitle();render()};return b}));
+ $('titlemy').hidden=now!=='own';$('titleown').value=HEXC.test(ui.titleOwn)?ui.titleOwn:'#8fd3f0'}
+if($('titleown'))$('titleown').oninput=()=>{ui.titleOwn=$('titleown').value;ui.title='own';keep('meterUi',ui);useTitle();render()};
+{const paint_=theme;theme=()=>{paint_();useTitle()}}useTitle();
 // ---- smartphone and tablet: the same page, sent by the add-on over the home Wi-Fi. It can only look.
 // The PC hands over its tabs and theme (never a key), and a newer version loads by itself.
-const forPhone=()=>JSON.stringify({store:cleanStore(store),theme:ui.theme,accent:ui.accent,bars:ui.bars,font:fontOf(ui.font)});
+const forPhone=()=>JSON.stringify({store:cleanStore(store),theme:ui.theme,accent:ui.accent,bars:ui.bars,font:fontOf(ui.font),title:titleOf(ui.title),titleOwn:ui.titleOwn});
 let phoneSent=null;
 async function phoneFeed(){let wait=5000;try{const r=await(await fetch('/phone-setup/id',{cache:'no-store'})).text();
  if(!r.startsWith('id:'))wait=60000;                  // an older add-on file, or the game is closed
@@ -2037,7 +2050,7 @@ function phoneBuild(){for(const [id,c] of Object.entries(cur().blocks)){c.rows=0
 async function phoneSync(){try{const [v,id]=(await(await fromPC('/phone')).text()).split('\n');
  if(/^\d+\.\d+/.test(v||'')&&v!==APP_VERSION){if(sessionStorage.getItem('meterReload')!==v){sessionStorage.setItem('meterReload',v);location.reload();return}}
  else if(id&&id!==mob.id&&!$('pick')){const s=JSON.parse(await(await fromPC('/setup')).text());if(s&&adopt(s.store,true)){mob.id=id;keepMob();
-   if(Object.hasOwn(THEMES,s.theme)||s.theme==='own')ui.theme=s.theme;if(/^#[0-9a-f]{6}$/i.test(s.accent))ui.accent=s.accent;ui.bars=s.bars!==false;ui.font=fontOf(s.font);useFont();keep('meterUi',ui);save();theme();phoneBuild();render()}}}catch(e){}
+   if(Object.hasOwn(THEMES,s.theme)||s.theme==='own')ui.theme=s.theme;if(/^#[0-9a-f]{6}$/i.test(s.accent))ui.accent=s.accent;ui.bars=s.bars!==false;ui.font=fontOf(s.font);ui.title=titleOf(s.title);if(HEXC.test(s.titleOwn))ui.titleOwn=s.titleOwn;useFont();keep('meterUi',ui);save();theme();phoneBuild();render()}}}catch(e){}
  setTimeout(phoneSync,8000)}
 // a newer version waits on GitHub: it is installed on the PC, this device can only look
 async function phoneNews(){try{const u=await(await fetch(RAW+'update.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'})).json(),n=$('pup');n.hidden=!(parts(u.version)&&newer(u.version,APP_VERSION));if(!n.hidden)n.textContent='Version '+String(u.version).slice(0,30)+' is ready. Click Update on the PC, and this device follows by itself.'}catch(e){}
