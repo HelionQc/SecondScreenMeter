@@ -1,19 +1,18 @@
 {
- "version": "2.0-beta.31",
- "sha256": "72a2a8f5a8182bea00281e921323e51e8520e6d6103b4c20c0c8c4ec45a9d52d",
+ "version": "2.0-beta.32",
+ "sha256": "32241abbcca107d1c7b18236c74ce8f9f3e29082f89c9628d1225170cfe16e59",
  "addon": "1.6b12",
- "addonSha256": "ce2466eff708b5fbf78a79a7438bf29f0c27bf1dd5936fccd43682a1de4e9b0b",
+ "addonSha256": "3d71583d9a2ff6138640a6300327f11d9257390ca35baf0b1a2b9ed78bdd19a5",
  "notes": [
-  "Skill icons and tooltips in My damage and Interrupts",
-  "Only my interrupts filter",
-  "Spike damage is easier to read",
-  "Enemy count shows each team"
+  "Your fight list in the Fights menu",
+  "Setups fit your screen",
+  "Thinner scrolling bar",
+  "Copying logs for AxiBridge removed"
  ],
  "notes_fr": [
-  "Ic\u00f4nes et info-bulles des comp\u00e9tences dans Mes d\u00e9g\u00e2ts et Interruptions",
-  "Filtre \u00ab Seulement mes interruptions \u00bb",
-  "Spikes plus faciles \u00e0 lire",
-  "Nombre d\u2019ennemis par \u00e9quipe",
-  "Nouveaux mots : Spike, Purification et Suppression d\u2019avantages"
+  "La liste de vos combats dans le menu Combats",
+  "Les mod\u00e8les s\u2019adaptent \u00e0 votre \u00e9cran",
+  "Barre de d\u00e9filement plus fine",
+  "Copie des logs pour AxiBridge retir\u00e9e"
  ]
 }
