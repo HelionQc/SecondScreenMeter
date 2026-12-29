@@ -1,24 +1,31 @@
 SECOND SCREEN METER - OFFICIAL FILE FINGERPRINTS (SHA-256)
-Beta test, package of December 28, 2026 (evening), with add-on 1.6 beta 5
+Beta test, package of December 29, 2026, with add-on 1.6 beta 6
 
-THE ZIP YOU DOWNLOADED
+THE ZIP YOU DOWNLOADED (there are two, you only need one)
+
+SecondScreenMeterBrowser.zip
+  803a5bb0fdb802fa4c0bcb915bffad12eb340a879077208e3067e65065ac25ed
 
 SecondScreenMeterApp.zip
-  9dd2f41966a82f77a971cb0cf359b5c55a651a6ae0cdc1c6ebc928128c7bdbe9
+  a63f82283d01b566b92759e20648b534fe6dc002e0d4c3b86a6997b5da7a5404
 
-THE FILES INSIDE THE ZIP (each file has its own code, different from the zip)
+THE FILES INSIDE (each file has its own code, different from the zip)
 
-SecondScreenMeter.exe
+arcdps_secondscreen.dll (in both zips)
+  d643e310888abf794d88d24036079180c8c48c99760fded104fb90c98eb113de
+
+SecondScreenMeter.exe (Windows app only)
   64b830050243a8ae6b55f691297064209494a80379a2e96e9604d956a9ab48b2
 
-WebView2Loader.dll
+WebView2Loader.dll (Windows app only)
   1f278c2c6796ce1a08f8cc5fc90efbcc87c6136179287c9edf19946991ea429b
 
-arcdps_secondscreen.dll
+EARLIER PACKAGES (also real, but older: please download the new one)
+
+SecondScreenMeterApp.zip, add-on 1.6 beta 5
+  9dd2f41966a82f77a971cb0cf359b5c55a651a6ae0cdc1c6ebc928128c7bdbe9
+arcdps_secondscreen.dll, 1.6 beta 5
   4b29435052a2bdee1110e40daaaaa2a727b5f26ec6471f34a8d64819b5384afd
-
-EARLIER PACKAGE (also real, but older: please download the new one)
-
 SecondScreenMeterApp.zip, add-on 1.6 beta 4
   57221f50096e5804d8090b8009fbedcadd7f7e82058f90c2d3790c035dbe6f2b
 arcdps_secondscreen.dll, 1.6 beta 4
@@ -27,7 +34,8 @@ arcdps_secondscreen.dll, 1.6 beta 4
 HOW TO CHECK A FILE (always compare with the code under the same file name)
 1. Open the folder that holds the file.
 2. Click the address bar at the top, type  powershell  and press Enter.
-3. Type this and press Enter:  Get-FileHash .\SecondScreenMeter.exe
+3. Type this and press Enter:  Get-FileHash .\arcdps_secondscreen.dll
+   For another file, write its name instead.
 4. The long code must be the same as above (capital letters do not matter).
-If it is different, do not run the file. You may have an older package. The newest one is always here:
+If it is different, do not use the file. You may have an older package. The newest one is always here:
 https://helionqc.github.io/SecondScreenMeter/#install

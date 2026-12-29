@@ -120,6 +120,31 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 @media (max-width:900px){.edmid{flex-direction:column}.edlist{flex:0 0 38%}}
 
 #foot{flex:none;display:flex;align-items:center;gap:8px;height:24px;padding:0 18px;background:var(--p1);border-top:1px solid var(--line);color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden}#foot b{color:var(--gold)}#foot svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (max-width:760px){#foot .more{display:none}}
+
+/* smartphone and tablet */
+.phone{height:100dvh;flex-direction:column}.phone #rail,.phone #strip,.phone .grip,.phone #kd small br,.phone .panel{display:none!important}
+.phone #stage{flex:1;min-height:0;overflow:hidden auto;display:block;overscroll-behavior:contain}
+.phone #head{grid-template-columns:1fr auto;gap:8px 12px;padding:10px 12px}.phone #head .now{display:contents}.phone #head .t{grid-column:1;grid-row:1}.phone #kd{grid-column:2;grid-row:1;gap:0 14px}.phone #kd b{font-size:24px;line-height:26px}.phone #head .row{grid-column:1/-1;grid-row:2;display:flex;gap:8px}.phone #head .row select{flex:1 1 0;min-width:0;width:auto;height:44px;font-size:16px}.phone #duel{grid-column:1/-1;grid-row:3;order:0;gap:4px 8px}
+.psize{display:flex;gap:6px}.psize button{width:46px;height:44px;font-size:17px;font-weight:700}
+.phone #area{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:9px;padding:9px;overflow:visible;align-items:start;background-image:none}
+.phone .block{position:static!important;width:auto!important;height:auto!important;min-width:0;min-height:0}.phone .block .body{height:auto!important;overflow:auto hidden;flex:none;padding:6px 8px 8px}.phone .bar{cursor:default;touch-action:auto;min-height:36px}.phone .bar>select:not(.rowpick){display:block;height:32px;font-size:15px}
+.phone .k-spikeg .body,.phone .k-squadsp .body,.phone .k-mine .body{height:320px!important;overflow:auto}.phone .k-big .body,.phone .k-enemy .body{text-align:center}
+.phone .allrows{display:none;height:42px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--gold);font-size:16px}.phone .block:has(tr:nth-child(12)) .allrows{display:block}.phone .short tr:nth-child(n+12):not(.self){display:none}
+.phone #area.bare::before{content:'This tab has no windows. Add some on the PC.'}.phone #foot{height:auto;padding:8px 12px 12px;white-space:normal;border:0;background:none}.phone #foot .more{display:none}
+#ptabs{flex:none;display:flex;gap:4px;overflow:auto hidden;scrollbar-width:none;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--p1);border-top:1px solid var(--line)}#ptabs button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;max-width:260px;padding:0 14px;background:none;border:0;border-radius:11px;color:var(--dim);font-size:16px;font-weight:600}#ptabs button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ptabs .on{background:var(--g1);color:var(--gold)}
+#ptabs .badge{--t:var(--gold);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:color-mix(in srgb,var(--t) 82%,#fff);font-size:13px;font-weight:700}#ptabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pno{margin:0;padding:11px 14px;background:#43220f;color:#ffd9b8;font-size:16px}
+
+.phone #kd small{white-space:nowrap}.phone #verdict select{height:34px;font-size:15px;padding:1px 8px}
+.phone :is(.k-up,.k-gen,.k-aup,.k-agen,.k-sup,.k-sgen) :is(td,th):first-child{position:sticky;left:0;z-index:2;background:color-mix(in srgb,var(--p2) 94%,transparent)}
+@media (max-width:600px){.phone #head{grid-template-columns:minmax(0,1fr) auto}.phone #clock{font-size:29px;line-height:32px}.phone #head .t{gap:8px;min-width:0;white-space:nowrap}.phone #live{font-size:12px}.phone #kd{gap:0 12px}.phone #kd b{font-size:20px;line-height:22px}.phone #kd small{font-size:12px}
+.phone #duel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 10px}.phone #verdict{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}.phone #verdict small{font-size:14px}.phone #verdict select{margin:0}.phone .team{gap:9px}.phone .team .n{font-size:32px}.phone .team .who{font-size:15px}.phone .team dl{gap:9px;font-size:14px}.phone .team dt{font-size:12px}.phone .psize{gap:4px}.phone .psize button{width:40px;padding:0}
+.phone .team dl div{flex-direction:column;gap:0;align-items:flex-start;line-height:16px}.phone .team.them dl div{align-items:flex-end}}
+.phone .bar>*{opacity:1!important}
+
+#ptabs .plus{flex:none;width:52px;padding:0;font-size:26px;color:var(--gold);border:1px dashed var(--edge)}
+#pick{position:fixed;z-index:70;inset:auto 0 0 0;margin:0 auto;max-width:640px;max-height:88dvh;overflow:auto;box-sizing:border-box;padding:18px 16px calc(16px + env(safe-area-inset-bottom));background:var(--p2);border:1px solid var(--edge);border-radius:18px 18px 0 0;box-shadow:0 -14px 50px #000d}#pick h2{margin:0;font-size:22px}#pick p{margin:4px 0 12px;color:var(--dim)}#pick>div{display:grid;gap:8px}#pick>div button{display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;border-radius:12px;background:var(--p3);border:1px solid var(--line)}#pick .on{border-color:var(--gold)}#pick span:not(.tile){flex:1;min-width:0}#pick b,#pick small{display:block}#pick small{color:var(--dim);font-size:14px;line-height:1.3}#pick em{font-style:normal;color:var(--gold);font-weight:700}#pick .main{width:100%;height:46px;margin-top:12px;font-size:17px}#pick button:disabled{opacity:.6}
+#pup{margin:0;padding:10px 14px;background:var(--g1);color:var(--gold);font-size:15px}
 </style>
 <div id="rail"><nav id="railin" aria-label="Menu">
 <div class="railhead">TABS</div><div id="tabs"></div>
@@ -131,7 +156,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <button data-p="discord"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10.5h8"/></svg>Discord</button>
 <button data-p="reports"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-4M12 17V8M16 17v-6"/></svg>Raid reports</button>
 <button id="profilebtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4.200 3.700-6.300 7.500-6.300s6.700 2.100 7.500 6.300"/></svg>Profile</button>
-<button data-p="account"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>API and phone</button>
+<button data-p="account"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>API and smartphone</button>
 <button data-p="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
 <div class="railgap"></div>
 <button id="guidelink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .3c0 1.7-2.5 2-2.5 3.7M12 17h.01"/></svg>Guide</button>
@@ -193,7 +218,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <div id="rlist" class="pick"></div><button class="main" id="repgo" disabled>Preview and publish</button>
 <h3>Your GitHub page</h3><div id="repset" class="pick" style="gap:8px"></div>
 <label>Page name <input type="text" id="repsite" maxlength="60" style="flex:1;min-width:0"></label><div id="reponline" class="pick"></div></section>
-<section class="panel" id="p-account" hidden><h2>API and phone</h2><button id="apikey">Game API key</button><p>For your kill total, world names, matchup and loot bags. The key stays on this PC.</p><button id="phone">Phone access</button><p>See the meter on a phone or tablet on your Wi-Fi.</p></section>
+<section class="panel" id="p-account" hidden><h2>API and smartphone</h2><button id="apikey">Game API key</button><p>For your kill total, world names, matchup and loot bags. The key stays on this PC.</p><button id="phone">Smartphone and tablet access</button><p>See the meter on a smartphone or tablet on your Wi-Fi.</p></section>
 <section class="panel" id="p-settings" hidden><h2>Settings</h2>
 <label class="apponly" title="The game must be in Windowed Fullscreen"><input type="checkbox" id="apptop">Always on top</label><button id="appfull">Full screen (F11)</button>
 <h3>My setup</h3><button id="backup">Save my setup to a file</button><button id="restore">Load a setup file</button><input type="file" id="restorefile" accept=".json" hidden><p>Tabs, windows, colours and background. Never your API key, Discord link or GitHub key.</p>
@@ -204,7 +229,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <div id="overview" hidden></div><button id="menubtn" hidden></button><div id="menu" hidden></div>
 <div id="guide" class="sheet" hidden>
 <div class="shut"><button id="guideshut">Close</button></div>
-<h2 style="margin:0;color:var(--gold)">Guide</h2><p><a href="#g-api">Game API key</a> &middot; <a href="#g-phone">Phone or tablet</a> &middot; <a href="#g-setups">Setups</a> &middot; <a href="#g-profile">Profile</a> &middot; <a href="#g-reports">Raid reports on GitHub</a></p>
+<h2 style="margin:0;color:var(--gold)">Guide</h2><p><a href="#g-api">Game API key</a> &middot; <a href="#g-phone">Smartphone or tablet</a> &middot; <a href="#g-setups">Setups</a> &middot; <a href="#g-profile">Profile</a> &middot; <a href="#g-reports">Raid reports on GitHub</a></p>
 <h3 id="g-api">1. Link your Guild Wars 2 API key (on the PC)</h3>
 <p>The key lets the meter show your world names, count kills as the game does, and fill the Matchup, Skirmish history, Session summary and WvW achievements windows.</p>
 <ol>
@@ -219,15 +244,15 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
  <li><b>builds</b>: for your builds in Profile (optional)</li></ul>
  The other boxes are not needed.</li>
 <li>Create the key and copy it.</li>
-<li>In the meter, open <b>API and phone</b> in the left menu, press <b>Game API key</b>, paste it, and press <b>Save</b>.</li>
+<li>In the meter, open <b>API and smartphone</b> in the left menu, press <b>Game API key</b>, paste it, and press <b>Save</b>.</li>
 </ol>
 <p>Treat the key like a private code: do not post it or show it in screenshots. It stays on this PC and is sent only to the game's official API. <b>Remove key</b> erases it from the meter; you can also delete it on the ArenaNet page.</p>
-<h3 id="g-phone">2. Connect a phone or tablet</h3>
+<h3 id="g-phone">2. Connect a smartphone or tablet</h3>
 <ol>
 <li>Start Guild Wars 2 on the PC.</li>
-<li>Connect the phone to the same Wi-Fi as the PC (not mobile data or a guest network).</li>
-<li>On the PC, open <b>API and phone</b> in the left menu, press <b>Phone access</b>, then <b>Turn on</b>.</li>
-<li>Type the address shown into the phone's browser. It looks like <code>http://192.168.1.25:8318/?code=abcd2345</code> (yours is different).</li>
+<li>Connect the smartphone or tablet to the same Wi-Fi as the PC (not mobile data or a guest network).</li>
+<li>On the PC, open <b>API and smartphone</b> in the left menu, press <b>Smartphone and tablet access</b>, then <b>Turn on</b>.</li>
+<li>Type the address shown into the browser of your smartphone or tablet. It has this shape: <code>http://192.168.x.x:8318/?code=xxxxxxxx</code>. <b>This is only an example:</b> the x's are different for everyone, and your own address is only shown in that box.</li>
 <li>Bookmark it.</li>
 </ol>
 <p><b>If it does not load:</b></p>
@@ -235,20 +260,21 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <li>Use <code>http://</code>, not <code>https://</code>, and keep the <code>:8318</code>.</li>
 <li>In Windows, search for "Allow an app through Windows Firewall" and tick <b>Private</b> for Guild Wars 2 (Gw2-64.exe).</li>
 <li>In Windows network settings, set your home network to <b>Private</b>.</li>
-<li>Your PC's address can change (after a router restart, for example). Check the Phone access box for the new one.</li>
+<li>Your PC's address can change (after a router restart, for example). Check the Smartphone and tablet access box for the new one.</li>
 </ul>
-<h3>3. What the phone view can and cannot do</h3>
-<p><b>It can:</b> show the live fight and saved fights, choose "Only me", "My squad" or "Everyone around me", add or close windows, change text size and rows, sort columns, and show the overview. Its window choices are its own and do not change the PC.</p>
+<h3>3. What the smartphone and tablet view can and cannot do</h3>
+<p><b>It can:</b> show the live fight and saved fights, switch between your tabs, choose "Only me", "My squad" or "Everyone around me", change the text size, and sort columns.</p>
+<p>Your tabs, windows and theme come from the PC. Change them there and they change here a few seconds later. Press <b>+</b> at the bottom of the device to add tabs made for its screen. New versions load by themselves too.</p>
 <p><b>It cannot:</b></p>
 <ul>
 <li>Clear, import or export fights, or end a fight</li>
-<li>Use the API key, or fill the Matchup, Skirmish history, Session summary and WvW achievements windows</li>
+<li>Use the API key, so the Session summary and WvW achievements windows stay empty, and the matchup windows may too</li>
 <li>Count kills from the API: "My kills" is the meter's live count</li>
-<li>Use the overlay, a background image, or move and resize windows</li>
-<li>Turn phone access on or off</li>
+<li>Change your windows, or show the overlay or a background image</li>
+<li>Turn smartphone and tablet access on or off</li>
 <li>Connect from outside your home Wi-Fi</li>
 </ul>
-<p><b>Keep in mind:</b> the game must be running on the PC. Keep the meter open on the PC too if you want the phone to have world names and the fuller counts from logs.</p>
+<p><b>Keep in mind:</b> the game must be running on the PC. Keep the meter open on the PC too if you want the smartphone or tablet to have world names and the fuller counts from logs.</p>
 <p>Anyone on your Wi-Fi who has the address can see the meter, including other players' names. Turn it on only at home. <b>Turn off</b> stops it, and turning it on again makes a new code.</p>
 <h3 id="g-setups">4. Setups: ready-made, your own, and sharing</h3>
 <ul><li>Press <b>New tab</b> in the left menu and pick a setup from the pictures, such as Minimalist, Commander or Healer.</li><li><b>Save this tab as a setup</b> keeps your own tab, so you can open it again later.</li><li><b>Copy a code to share this tab</b> copies a short text that starts with <code>SSM1.</code> Your friend opens <b>Windows &gt; Add a shared setup</b> and pastes it. The code holds only your windows and colours: no names, keys or fights.</li><li><b>Right-click</b> an empty spot to add a window there, or right-click a window to change it.</li></ul>
@@ -309,6 +335,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 19 (closed test)</h3>
+<ul><li>Smartphone and tablet view: the new design, made for a small screen, with your tabs and theme from the PC. It follows new versions by itself. Six ready-made setups are made for these screens: pick them on the PC, or press + on the device. It needs the add-on file 1.6 beta 6 once</li><li>One click updates everything: click Update in the app or in the browser, and the other views on this PC, smartphones and tablets follow</li></ul>
 <h3>Beta 18 (closed test)</h3>
 <ul><li>When you pick a setup, the meter asks if the tab should take its name. Choose Yes, or No to write your own</li></ul>
 <h3>Beta 17 (closed test)</h3>
@@ -328,7 +356,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <h3>Beta 8 (closed test)</h3>
 <ul><li>Tabs have their own icon and colour: click the tab you are on to choose from 26 icons, change its name or delete it</li><li>Themes in Look: Helion Gold, Crimson Night, Frostbite, Emerald Grove, Violet Storm, Neon Pulse, Sunset Ridge, Deep Ocean, Rose Quartz, Carbon, or your own colour. Overlays follow the theme</li><li>Overlays look like the windows in the app: the background is see-through and the text stays solid (needs the new SecondScreenMeter.exe)</li><li>Raid reports and Discord: choose a commander, and only the fights they led are ticked</li><li>The see-through sliders show their percentage and go up to 100%</li><li>New About part in Settings, with who made the app, credits and the ArenaNet notice</li><li>Raid reports say more clearly that they are an unofficial fan site</li></ul>
 <h3>Coming</h3>
-<ul><li>Choosing fights by guild name or guild tag</li><li>Phone app (APK) after 2.0</li></ul>
+<ul><li>Choosing fights by guild name or guild tag</li><li>Smartphone and tablet app (APK) after 2.0</li></ul>
 <h3>Beta 7 (closed test)</h3>
 <ul><li>Fixed: raid reports could not be made when the app was started with the game closed</li><li>Choosing fights: Last session works after the game was closed or restarted, and there is a new All button. Fights without enemies are left out</li><li>The Update button is now also in Settings, under Look now</li></ul>
 <h3>Beta 6 (closed test)</h3>
@@ -360,8 +388,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <li>Session summary: choose which lines to show, with heavy loot bags added</li>
 <li>Damage mitigated window: blocked, evaded and invulnerable hits</li></ul>
 <h3>Version 1.4: screens and comfort</h3>
-<h4>Other screens</h4><ul><li>Overlay window that stays on top, with the windows you choose</li><li>Phone and tablet view on your home Wi-Fi, view only and off until you turn it on</li></ul>
-<h4>Easier to use</h4><ul><li>Menu button for a tidier top bar</li><li>Ready-made Commander, Healer and DPS tabs</li><li>"Fit windows to my screen"</li><li>Save and load your setup as a file</li><li>Guide for the API key and phone setup</li><li>Bigger bottom bar, and this change history</li></ul>
+<h4>Other screens</h4><ul><li>Overlay window that stays on top, with the windows you choose</li><li>Smartphone and tablet view on your home Wi-Fi, view only and off until you turn it on</li></ul>
+<h4>Easier to use</h4><ul><li>Menu button for a tidier top bar</li><li>Ready-made Commander, Healer and DPS tabs</li><li>"Fit windows to my screen"</li><li>Save and load your setup as a file</li><li>Guide for the API key, smartphone and tablet setup</li><li>Bigger bottom bar, and this change history</li></ul>
 <h4>Fights</h4><ul><li>End-of-fight card with the result, top players and your numbers</li><li>"Clear fights" empties the app without deleting your logs</li><li>2, 4 and 8 hour choices for logs and the overview</li></ul>
 <h3>Version 1.3: game API and overview</h3>
 <h4>With your API key (optional)</h4><ul><li>Kill count as the game counts it</li><li>World names instead of Red, Blue and Green</li><li>Matchup, Skirmish history, Session summary and WvW achievements windows</li></ul>
@@ -718,12 +746,12 @@ $('impfile').onchange=()=>{const files=[...$('impfile').files];$('impfile').valu
  if(files.length)importLogs(files.map(f=>({name:f.name,get:async()=>f})))};
 $('lock').onclick=()=>{cur().locked=!cur().locked;save();build()};
 $('reset').onclick=()=>fetch('/reset',{cache:'no-store'});
-// on a phone or tablet the page comes from the PC over Wi-Fi: it can only look, and sends its code
-const remote=!['localhost','127.0.0.1'].includes(location.hostname),code=new URLSearchParams(location.search).get('code')||'';
+// on a smartphone or tablet the page comes from the PC over Wi-Fi: it can only look, and sends its code
+const remote=location.port==='8318'||!['localhost','127.0.0.1'].includes(location.hostname),code=new URLSearchParams(location.search).get('code')||'';
 let listed='';
 async function fights(){
  const list=await get('/fights'),key=list.map(f=>f.id+(f.sum||'')).join();
- fightRows=list;overview();await newLog(list);
+ fightRows=list;overview();if(!remote)await newLog(list);
  if(key===listed)return;listed=key;const chosen=$('view').value;
  const label=f=>f.id.slice(4,6)+'/'+f.id.slice(6,8)+' '+f.id.slice(9,11)+':'+f.id.slice(11,13)+' ('+dur(f.ms,0)+')'+(f.log?' log':'');
  $('view').replaceChildren(new Option('Live',''),...list.map(f=>new Option(label(f),f.id)));
@@ -786,7 +814,7 @@ async function tick(){const t0=performance.now();let spent=0;
  spent=performance.now()-t0;
  if(!listing&&(offline||Date.now()-listAt>=1000)){listAt=Date.now();listing=fights().catch(()=>{}).finally(()=>listing=null)}
  if(offline){await listing;$('state').textContent='The game is closed. You can look at saved fights.'}
- const quick=watch.armed&&Date.now()-mouseAt>2000;setTimeout(tick,offline?2500:Math.min(Math.max(quick?250:500,spent*6),2000));
+ const quick=!remote&&watch.armed&&Date.now()-mouseAt>2000;setTimeout(tick,offline?2500:Math.min(Math.max(quick?250:500,spent*6),2000));
 }
 // background picture and see-through windows: kept in this browser, the same on every tab
 let look={clear:0,dim:30},bg='';
@@ -949,7 +977,7 @@ function fill(select,options,value){const key=JSON.stringify(options);if(select.
  select.dataset.key=key;select.replaceChildren(...options.map(([v,t])=>new Option(t,v)));select.value=value}
 function drawApi(){
  topScore();
- const needKey='Add your game API key: "API and phone" in the left menu.',fmt=n=>Math.round(n).toLocaleString();
+ const needKey=remote?'This window needs the API key, which stays on the PC.':'Add your game API key: "API and smartphone" in the left menu.',fmt=n=>Math.round(n).toLocaleString();
  for(const id of ['match','skirm']){const n=nodes[id];if(!n)continue;
   const sel=n.box.querySelector('select.matchpick');
   if(sel)fill(sel,[['','My matchup'],...gw.ids.map(i=>[i,(i[0]==='1'?'NA tier ':'EU tier ')+i.slice(2)])],gw2.match);
@@ -1132,14 +1160,14 @@ async function phonePanel(path,method){
  let t;try{t=await(await fetch(path,{method,cache:'no-store',headers:{'X-Meter':'1'}})).text()}catch(e){alert('Not connected. Is the game running?');return}
  const [state,key,...ips]=t.split('\n').filter(x=>x);let box=$('keypanel');if(box)box.remove();box=el('div');box.id='keypanel';
  const button=(label,f)=>{const x=el('button',label);x.onclick=f;return x};
- box.append(el('b','Phone and tablet access: '+(state==='on'?'ON':'OFF')));
+ box.append(el('b','Smartphone and tablet access: '+(state==='on'?'ON':'OFF')));
  if(state==='on'){
-  box.append(el('div','On a phone or tablet connected to the same Wi-Fi, type this address in the browser:'));
+  box.append(el('div','On a smartphone or tablet connected to the same Wi-Fi, type this address in the browser:'));
   if(!ips.length)box.append(el('div','No home network address was found on this PC.'));
   for(const ip of ips){const a=el('div','http://'+ip+':8318/?code='+key);a.style.cssText='font-size:19px;user-select:all;word-break:break-all';box.append(a)}
   box.append(el('div','It can only look. Anyone who has this address and is on your Wi-Fi can see the meter, with other players\' names.'),
    el('div','If Windows asks about the firewall, allow private networks. If the page does not load, check that your Wi-Fi is set to "Private" in Windows.'))}
- else box.append(el('div',state==='off'?'Turn it on to get an address for your phone. Only do this on your own home network.':t));
+ else box.append(el('div',state==='off'?'Turn it on to get an address for your smartphone or tablet. Only do this on your own home network.':t));
  const row=el('div');row.append(state==='on'?button('Turn off',()=>phonePanel('/share/off','POST')):button('Turn on',()=>phonePanel('/share/on','POST')),button('Close',()=>box.remove()));
  box.append(row);document.body.append(box)}
 $('phone').onclick=()=>phonePanel('/share','GET');
@@ -1201,7 +1229,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.18',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.19',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1333,6 +1361,7 @@ function refreshPanels(){
 // ---- headline
 let duelKey='';
 function overview(){
+ const open_=document.activeElement;if(open_&&open_.tagName==='SELECT'&&open_.closest('#duel')&&Date.now()-mouseAt<15000)return;   // the list is open: leave it alone
  const view=$('view').value,mine=data?data.myTeam:0,auto=autoShown&&autoShown.id===view;
  const active=!view&&watch.armed,fight=active||(view&&!auto)||period==='off';
  const color=id=>HEX[NAMES.indexOf(colorName(id))],name=id=>{const c=colorName(id);return homeName(c)||c};
@@ -1355,14 +1384,14 @@ function overview(){
   const n=el('div',String(t.n),'n');n.title=fight?'Players in this fight':'Average players per fight';i.append(w,l);d.append(n,i);return d};
  const v=el('div');v.id='verdict';v.style.color=ours===theirs?'':ours>theirs?'#2fd488':'#ff7a7a';if(!fight)v.style.color='';v.append(el('span',mid),el('small',small));
  if(!active&&!(view&&!auto)){const s=el('select');s.title='What to show between fights';s.append(new Option('This session','session'),new Option('Last 2 hours','2'),new Option('Last 4 hours','4'),new Option('Last 8 hours','8'),new Option('Last 24 hours','day'),new Option('All saved fights','all'),new Option('Last fight only','off'));
-  s.value=period;s.onchange=()=>{period=s.value;try{localStorage.setItem('meterPeriod',period)}catch(e){}overview()};v.append(s)}
+  s.value=period;s.onchange=()=>{period=s.value;try{localStorage.setItem('meterPeriod',period)}catch(e){}s.blur();overview()};v.append(s)}
  let tug=$('tug');if(!tug){tug=el('div');tug.id='tug';tug.append(el('i'))}
  tug.title='Downs and deaths dealt, against those taken';tug.className=ours+theirs?'':'even';tug.style.setProperty('--uc',uc);tug.style.setProperty('--tc',tc);
  $('duel').replaceChildren(side('us',fight?'Squad':'Squad (average)',L,uc,ratio(R.k,L.k)),v,side('them',fight?'Enemy':'Enemy (average)',R,tc,ratio(L.k,R.k)),tug);
  requestAnimationFrame(()=>tug.firstChild.style.width=(ours+theirs?100*ours/(ours+theirs):50)+'%')}
 function headline(){if(data)$('clock').textContent=dur(data.ms||0,1);
  const b=$('live'),view=$('view').value,auto=autoShown&&autoShown.id===view,on=!offline&&!view&&watch.armed;
- b.className=on?'on':offline?'off':'';b.lastChild.textContent=offline?'GAME CLOSED':on?'IN A FIGHT':auto?'FROM THE LOG':view?'SAVED FIGHT':'READY';
+ b.className=on?'on':offline?'off':'';b.lastChild.textContent=offline?(remote?'NO CONNECTION':'GAME CLOSED'):on?'IN A FIGHT':auto?'FROM THE LOG':view?'SAVED FIGHT':'READY';
  b.title=$('state').textContent;overview()}
 setInterval(headline,500);
 function scoreboard(kills,l,s){const b=$('kd'),kdr=(kills/Math.max(l.deaths,1)).toFixed(2),key=[kills,l.deaths,s.game===null].join();if(b.dataset.key===key)return;b.dataset.key=key;
@@ -1397,6 +1426,7 @@ async function copyFights(list){const key=list.map(f=>f.id+(f.sum||'')).join();i
    const r=await fetch('/fight/'+row.id,{cache:'no-store'}),d=await r.json();if(d)await ask_('readwrite',s=>s.put({id:row.id,row,data:d}))}
   copied=key}catch(e){}copying=false}
 async function get(u){
+ if(remote){try{const r=await fromPC(u);if(!r.ok)throw 0;const j=await r.json();offline=false;return j}catch(e){offline=true;throw e}}
  // a saved fight never waits on the game: known to be closed, or no answer in 5 seconds, and the app's own copy is used
  if(offline&&u.startsWith('/fight/')){const x=await ask_('readonly',s=>s.get(u.slice(7))).catch(()=>null);if(x)return x.data}
  try{const r=await fetch(u,{cache:'no-store',...(u.startsWith('/fight/')?{signal:AbortSignal.timeout(5000)}:{})});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();offline=false;if(u==='/fights')copyFights(j);return j}
@@ -1611,13 +1641,19 @@ function askUpdate(){const u=found,old=$('keypanel');if(old)old.remove();const x
   catch(e){st.textContent=e===1?(web?'The update could not be saved. Is the game running? Nothing was changed.':'The update could not be saved. Nothing was changed.'):'The update could not be downloaded. Nothing was changed.';go.disabled=false}};
  x.append(el('b','Update to '+u.version),l,go,no,st);document.body.append(x)}
 $('upnow').onclick=lookForUpdate;
+// one click updates everything: when this window is newer than the add-on's page, which the browser, smartphones and
+// tablets use, hand it the same version. The add-on still checks it and only takes a newer one
+async function shareUpdate(){let again=60000;try{const v=(await(await fetch('/page/version',{cache:'no-store'})).text()).trim();
+ if(/^\d+\.\d+[\w.-]*$/.test(v)){again=600000;if(newer(APP_VERSION,v)){const o={cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'},u=await(await fetch(RAW+'update.json?t='+Date.now(),o)).json(),t=await(await fetch(RAW+'app.html?t='+Date.now(),o)).text();
+   if(await hex(t)===u.sha256&&newer(u.version,v)){const a=await(await fetch('/page',{method:'POST',headers:{'X-Meter':'1','Content-Type':'text/plain'},body:t})).text();if(a==='ok')toast('The browser, smartphone and tablet views now have version '+u.version+' too.')}}}}catch(e){}
+ setTimeout(shareUpdate,again)}
 // the same button inside Settings, right under the text that says a new version is there
 new MutationObserver(()=>{const a=$('update'),b=$('upgo');b.hidden=a.hidden;b.textContent=a.textContent}).observe($('update'),{attributes:true,childList:true,characterData:true,subtree:true});$('upgo').onclick=()=>$('update').click();
 // the app may have opened with the page it kept from last time: take the add-on's newer one as soon as the game runs
 let pageSeen=false;setInterval(async()=>{if(pageSeen||offline||!data||document.body.classList.contains('web'))return;pageSeen=true;
  try{const m=(await(await fetch('/app',{cache:'no-store'})).text()).match(/APP_VERSION='([^']+)'/);if(m&&newer(m[1],APP_VERSION)&&sessionStorage.getItem('meterReload')!==m[1]){sessionStorage.setItem('meterReload',m[1]);location.reload()}}catch(e){pageSeen=false}},3000);
 function appStart(){if(document.body.classList.contains('web')){$('keyplace').textContent='The key is kept in this browser on this PC';$('ovtext').textContent='Tick the windows you want. They open together in one small window that stays above the game. The game must be in Windowed Fullscreen.'}
- dressApp();ovSettings();if(up.auto)setTimeout(lookForUpdate,4000);send('ready')
+ dressApp();ovSettings();if(up.auto)setTimeout(lookForUpdate,4000);setTimeout(shareUpdate,6000);send('ready')
  // the old default put "Distance from tag" on top of "Boon production"
  for(const L of Object.values(store.layouts)){const d=L.blocks.dist;if(d&&d.x===1720&&d.y===480)d.x=1830}
  // the line at the bottom took 25 px: windows that ended just there are made that much shorter, once
@@ -1638,6 +1674,12 @@ const SETUPS={ // name: [group, icon, what it is for, windows]
  'Strips and control':['For your role','skull','Strips, crowd control and interrupts',['clean','cc','feed','down']],
  Commander:['For your role','crown','Teams, distance, healing, control and strips',['teams','dist','heal','enemy','cc','clean']],
  Roamer:['For your role','paw','You, the enemy and your session',['big','enemy','mine','mit','session']],
+ Smartphone:['Smartphone and tablet','target','Your DPS on top, then damage and healing',['big','table','heal']],
+ 'Smartphone healer':['Smartphone and tablet','cross','Healing first, then cleanses and strips',['heal','clean']],
+ 'Smartphone commander':['Smartphone and tablet','crown','Enemy count, teams and who is on tag',['enemy','teams','dist']],
+ 'Smartphone spikes':['Smartphone and tablet','flame','Your DPS, the spike graph and the spike list',['big','spikeg','spike']],
+ Tablet:['Smartphone and tablet','star','Damage, healing, cleanses, strips, CC and boons in two columns',['table','heal','clean','cc','up','spike']],
+ 'Tablet commander':['Smartphone and tablet','flag','Teams, tag, squad spikes and healing in two columns',['teams','dist','squadsp','heal','clean','cc']],
  Bombs:['Deep dive','flame','Every spike window, for timing the squad',['spikeg','squadsp','spike','mine']],
  'Raid leader':['Deep dive','flag','The whole squad on one screen',['teams','table','heal','squadsp','up','clean','cc','dist']],
  Analyst:['Deep dive','chart','Damage and defence side by side',['table','spikeg','down','mit','teams','squadsp','cc','clean']],
@@ -1688,7 +1730,7 @@ function gallery(into){panel('');const old=$('newtab');if(old)old.remove();const
  const blank=el('div',undefined,'shotm none');blank.append(el('span','+'));const code=el('div',undefined,'shotm none');code.append(el('span','SSM1'));
  row('Start fresh',[into?card('Empty','Remove all windows from this tab',blank,()=>{const L=fresh();L.cards=true;for(const c of Object.values(L.blocks)){c.hidden=true;c.closed=true}intoTab(L,'','"'+store.current+'" is empty now.')}):card('Empty tab','Add your own windows with a right-click',blank,newTab),card('From a friend','Paste a setup code',code,()=>pasteBox(into))]);
  const mineRow=mySetups();if(mineRow.length){const g=row('My setups',[]);for(const m of mineRow){const hold=el('div',undefined,'shotm'),c=card(m.name,'Saved by you',hold,()=>takeSetup(m.code,into));g.append(c);readSetup(m.code).then(s=>{const l=Object.entries(s.L.blocks).filter(([,c])=>!c.hidden),w=Math.max(s.width,...l.map(([,c])=>c.x+c.w+GAP));hold.replaceWith(preview_(l,w,w*9/16))}).catch(()=>c.remove())}}
- let group='',g;for(const [n,[gr,icon,what]] of Object.entries(SETUPS)){if(gr!==group){g=row(gr,[]);group=gr}const ids=windowsOf(n),L=fresh();tile(L,ids,W,H);const c=card(n,what,preview_(ids.map(id=>[id,L.blocks[id]]),W,H),()=>useSetup(n,into),icon);c.append(el('em',ids.length+(ids.length===1?' window':' windows')));g.append(c)}
+ let group='',g;for(const [n,[gr,icon,what]] of Object.entries(SETUPS)){if(gr!==group){g=row(gr,[]);group=gr}const ids=windowsOf(n),L=fresh();tile(L,ids,W,H);const slim=n.startsWith('Smartphone');if(slim)ids.forEach((id,i)=>Object.assign(L.blocks[id],{x:W*.36,w:W*.28,y:i*H/ids.length+8,h:H/ids.length-16}));const c=card(n,what,preview_(ids.map(id=>[id,L.blocks[id]]),W,H),()=>useSetup(n,into),icon);c.append(el('em',ids.length+(ids.length===1?' window':' windows')));g.append(c)}
  x.append(head,b,no);document.body.append(x);addEventListener('keydown',esc,true);outside(x,shut);b.querySelector('button').focus({preventScroll:true})}
 // ---- kills and deaths of the matchup as the game counts them now, then each map, then the skirmishes the meter saw
 function drawKdr(n,m,all,name,paintName,fmt){const over=cur().blocks.skirm.view==='total',now=all.length?all[all.length-1].id:0,ratio=(k,d)=>k/Math.max(d,1),read=o=>({k:COLORS.map(c=>((o||{}).kills||{})[c]||0),d:COLORS.map(c=>((o||{}).deaths||{})[c]||0)});
@@ -1812,5 +1854,51 @@ async function offerLook(o){const g=await askGit('GET','contents/index.html');if
  b.onclick=async()=>{b.disabled=true;try{const cards=new Map,R=online||[];for(let i=0;i<R.length;i++){p.textContent='Reading raid '+(i+1)+' of '+R.length+'...';try{cards.set(R[i].id,card_(await readReport(R[i].id)))}catch(e){if(e===401||e===403)throw e}}
    p.textContent='Sending the new page...';await putFile('index.html',VIEWER,'Report page: new look',true);await changeIndex(x=>{x.reports=x.reports.map(y=>cards.get(y.id)||y)},'List: more details');b.remove();p.textContent='Done. Your page changes in a minute or two.'}
   catch(e){p.textContent=gitSays(typeof e==='number'?e:0);b.disabled=false}}}
-dress();theme();build();appStart();tick();autoLoop();loadIcons();apiLoop();matchLoop();syncNames()
+// ---- smartphone and tablet: the same page, sent by the add-on over the home Wi-Fi. It can only look.
+// The PC hands over its tabs and theme (never a key), and a newer version loads by itself.
+const forPhone=()=>JSON.stringify({store:cleanStore(store),theme:ui.theme,accent:ui.accent,bars:ui.bars});
+let phoneSent=null;
+async function phoneFeed(){let wait=5000;try{const r=await(await fetch('/phone-setup/id',{cache:'no-store'})).text();
+ if(!r.startsWith('id:'))wait=60000;                  // an older add-on file, or the game is closed
+ else{const t=forPhone();if((t!==phoneSent||r==='id:')&&t.length<4e5&&(await(await fetch('/phone-setup',{method:'POST',headers:{'X-Meter':'1','Content-Type':'text/plain'},body:t})).text())==='ok')phoneSent=t}}catch(e){}
+ setTimeout(phoneFeed,wait)}
+const mob=saved('meterPhone',{size:1,tab:'',id:'',own:[]}),BASE={big:76,enemy:76,teams:15,session:16,match:15,track:15,up:15,gen:15,aup:15,agen:15,sup:15,sgen:15};
+const keepMob=()=>keep('meterPhone',mob),fromPC=(p,q='')=>fetch(p+'?code='+encodeURIComponent(code)+q,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+function adopt(s,fromPc){const c=s&&cleanStore(s);if(!c)return false;if(fromPc)pcTabs=Object.keys(c.layouts);else pcTabs=Array.isArray(mob.pc)?mob.pc:[];mob.pc=pcTabs;
+ for(const [n,L] of Object.entries(c.layouts)){if(!Object.values(L.blocks).some(b=>!b.hidden)){delete c.layouts[n];continue}L.locked=true;L.cards=true;for(const id in BLOCKS)if(!L.blocks[id])L.blocks[id]={...BLOCKS[id],hidden:true,closed:true}}
+ for(const n of ownTabs())if(!Object.hasOwn(c.layouts,n))c.layouts[n]=template(n);
+ const names=Object.keys(c.layouts);if(!names.length)return false;c.current=names.includes(mob.tab)?mob.tab:names.includes(c.current)?c.current:names[0];store=c;return true}
+// ready-made tabs for this device: picked with +, kept on it, never sent to the PC
+const FORDEV=()=>Object.keys(SETUPS).filter(n=>SETUPS[n][0]==='Smartphone and tablet'),ownTabs=()=>(Array.isArray(mob.own)?mob.own:[]).filter(n=>FORDEV().includes(n));
+function template(n){const L=fresh(),ids=windowsOf(n);L.icon=SETUPS[n][1];L.locked=L.cards=true;ids.forEach((id,i)=>Object.assign(L.blocks[id],{x:0,y:i*100}));for(const [id,b] of Object.entries(L.blocks)){b.hidden=!ids.includes(id);if(b.hidden)b.closed=true}return L}
+const starter=()=>{const l={};for(const n of innerWidth<700?['Smartphone','Smartphone healer','Smartphone commander']:['Tablet','Tablet commander'])l[n]=template(n);return{current:Object.keys(l)[0],layouts:l}};
+let pcTabs=[];
+function chooser(){const old=$('pick');if(old){old.remove();return}const x=el('div'),done=el('button','Done','main'),l=el('div');x.id='pick';x.setAttribute('role','dialog');x.setAttribute('aria-label','Tabs for this device');
+ const fill=()=>l.replaceChildren(...FORDEV().map(n=>{const pc=pcTabs.includes(n),on=pc||ownTabs().includes(n),b=el('button',undefined,on?'on':''),w=el('span');w.append(el('b',n),el('small',pc?'Already comes from your PC':SETUPS[n][2]));b.append(mark(SETUPS[n][1],n,'','tile'),w,el('em',on?(pc?'':'Remove'):'Add'));b.disabled=pc;b.setAttribute('aria-pressed',on);
+  b.onclick=()=>{const o=ownTabs();if(on){if(Object.keys(store.layouts).length<2)return;mob.own=o.filter(k=>k!==n);delete store.layouts[n];if(store.current===n)store.current=mob.tab=Object.keys(store.layouts)[0]}else{mob.own=[...o,n];store.layouts[n]=template(n);store.current=mob.tab=n}keepMob();save();phoneBuild();render();$('stage').scrollTo(0,0);fill()};return b}));
+ fill();done.onclick=()=>x.remove();x.append(el('h2','Tabs for this device'),el('p','Made for a small screen. They stay on this device and do not change your PC.'),l,done);document.body.append(x)}
+const pcBuild=build,openLists=new Set;
+function phoneBuild(){for(const [id,c] of Object.entries(cur().blocks)){c.rows=0;c.size=Math.round((BASE[id]||16)*mob.size)}
+ pcBuild();const area=$('area'),at=Object.entries(nodes).sort(([a],[b])=>{const x=cur().blocks[a],y=cur().blocks[b];return Math.abs(x.y-y.y)>40?x.y-y.y:x.x-y.x});
+ for(const [id,n] of at){n.box.classList.add('k-'+id);area.append(n.box);
+  if(LISTS.includes(id)||SHADE[id]||id==='gen'||id==='agen'||id==='sgen'){const b=el('button',undefined,'allrows'),key=store.current+'|'+id,set=()=>{const o=openLists.has(key);n.box.classList.toggle('short',!o);b.textContent=o?'Show the top 10':'Show everyone'};b.onclick=()=>{openLists.has(key)?openLists.delete(key):openLists.add(key);set()};set();n.box.append(b)}}
+ $('ptabs').replaceChildren(...Object.entries(store.layouts).map(([n,L])=>{const on=n===store.current,b=el('button',undefined,on?'on':'');b.append(mark(iconOf(n,L),n,L.tint),el('span',n));if(on)b.setAttribute('aria-current','true');b.onclick=()=>{if(on)return;store.current=mob.tab=n;keepMob();save();phoneBuild();render();$('stage').scrollTo(0,0)};return b}));
+ const plus=el('button','+','plus');plus.setAttribute('aria-label','Add a tab made for this device');plus.onclick=chooser;$('ptabs').append(plus);
+ const on=$('ptabs').querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+async function phoneSync(){try{const [v,id]=(await(await fromPC('/phone')).text()).split('\n');
+ if(/^\d+\.\d+/.test(v||'')&&v!==APP_VERSION){if(sessionStorage.getItem('meterReload')!==v){sessionStorage.setItem('meterReload',v);location.reload();return}}
+ else if(id&&id!==mob.id&&!$('pick')){const s=JSON.parse(await(await fromPC('/setup')).text());if(s&&adopt(s.store,true)){mob.id=id;keepMob();
+   if(Object.hasOwn(THEMES,s.theme)||s.theme==='own')ui.theme=s.theme;if(/^#[0-9a-f]{6}$/i.test(s.accent))ui.accent=s.accent;ui.bars=s.bars!==false;keep('meterUi',ui);save();theme();phoneBuild();render()}}}catch(e){}
+ setTimeout(phoneSync,8000)}
+// a newer version waits on GitHub: it is installed on the PC, this device can only look
+async function phoneNews(){try{const u=await(await fetch(RAW+'update.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'})).json(),n=$('pup');n.hidden=!(parts(u.version)&&newer(u.version,APP_VERSION));if(!n.hidden)n.textContent='Version '+String(u.version).slice(0,30)+' is ready. Click Update on the PC, and this device follows by itself.'}catch(e){}
+ setTimeout(phoneNews,600000)}
+function phoneStart(){document.body.classList.add('phone');document.title='Second Screen Meter';build=phoneBuild;
+ const t=el('nav'),z=el('div',undefined,'psize'),less=el('button','A-'),more=el('button','A+'),no=el('p','No answer from the PC. Check that the game is running, that this device is on the same Wi-Fi, and that access is still on.');
+ t.id='ptabs';t.setAttribute('aria-label','Tabs');no.id='pno';no.hidden=true;$('stage').after(t);$('head').after(no);const news=el('p');news.id='pup';news.hidden=true;no.after(news);less.setAttribute('aria-label','Smaller text');more.setAttribute('aria-label','Bigger text');
+ const size=d=>{mob.size=Math.min(1.8,Math.max(.7,Math.round((mob.size+d)*10)/10));keepMob();phoneBuild();render()};less.onclick=()=>size(-.1);more.onclick=()=>size(.1);z.append(less,more);document.querySelector('#head .row').append(z);
+ addEventListener('contextmenu',e=>{if(!e.target.closest||!e.target.closest('th[data-page]'))e.stopPropagation()},true);
+ let mine=null;try{mine=JSON.parse(localStorage.getItem('meter'))}catch(e){}if(!adopt(mine)){mob.id='';adopt(starter())}
+ dressApp();theme();dress();phoneBuild();tick();loadIcons();matchLoop();syncNames();phoneSync();setTimeout(phoneNews,3000);setInterval(()=>no.hidden=!offline,700)}
+if(remote)phoneStart();else{dress();theme();build();appStart();tick();autoLoop();loadIcons();apiLoop();matchLoop();syncNames();phoneFeed()}
 </script>

@@ -10,17 +10,21 @@
 
 ## Status
 
-Beta test version. **[Download SecondScreenMeterApp.zip](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterApp.zip)** (Windows 10 or 11, 1.1 MB). It works, but you may find problems.
+Beta test version. It works, but you may find problems. There are two downloads for Windows 10 or 11, and you only need one:
+
+- **[Browser version](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterBrowser.zip)** (recommended, 0.6 MB): only the add-on file, no app. The meter opens in Edge or Chrome.
+- **[Windows app](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterApp.zip)** (1.1 MB): the app and the same add-on file. It has see-through overlays.
 
 ## What it does
 
-- **App or browser**: a Windows app, or the same meter in Edge or Chrome at `localhost:8317`, both with one-click updates
+- **Browser or app**: the meter opens in Edge or Chrome at `localhost:8317`, or in a Windows app, both with one-click updates
+- **Smartphone and tablet view** on your home Wi-Fi, view only, with your tabs from the PC
 - **Live windows** for damage, down contribution, healing, barrier, boons, cleanses, strips, crowd control, interrupts, damage avoided, teams and more
 - **Spike damage**: the biggest moments of each player, the squad and yourself, with graphs
 - **Overlays** above the game, with a see-through background and a lock that lets clicks through
 - **Raid reports** as a web page on your own GitHub, for a session or for one commander
 - **Discord posts** for one fight, a whole raid, or every fight automatically
-- **Setups**: 18 ready-made ones, or save and share your own with a short code
+- **Setups**: 24 ready-made ones, six of them for smartphones and tablets, or save and share your own with a short code
 - **Profile**: builds, fashion and gear from the official API, with links to paste in the game's chat
 - **Your own look**: 10 themes or your own colour, tab icons, background image
 
@@ -36,9 +40,9 @@ You need Windows 10 or 11 and [ArcDPS](https://www.deltaconnected.com/arcdps/) a
 
 1. Close the game and extract the zip.
 2. Copy `arcdps_secondscreen.dll` next to `Gw2-64.exe`.
-3. **App:** keep `SecondScreenMeter.exe` and `WebView2Loader.dll` together in one folder, then start it. **Browser:** skip those two files and open `http://localhost:8317` in Edge or Chrome while the game runs.
+3. **Browser version:** start the game, then open `http://localhost:8317` in Edge or Chrome. **Windows app:** keep `SecondScreenMeter.exe` and `WebView2Loader.dll` together in one folder, start it, then start the game.
 
-Windows may say "unrecognized app", because the app is new and not signed. You can compare your files with [CHECKSUMS.txt](CHECKSUMS.txt) before you decide to run them.
+With the Windows app, Windows may say "unrecognized app", because it is new and not signed. You can compare your files with [CHECKSUMS.txt](CHECKSUMS.txt) before you decide to run them.
 
 If your antivirus blocks a file, leave it blocked and open an issue here. Do not turn your antivirus off.
 

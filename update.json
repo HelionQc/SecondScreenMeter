@@ -1,8 +1,11 @@
 {
- "version": "2.0-beta.18",
- "sha256": "be485a6fbe71c7f0ad019543bbc4de82764d1c9799904ec66c2096ff93e8fd6e",
- "addon": "1.6b3",
+ "version": "2.0-beta.19",
+ "sha256": "7ca254f77cf6b219cd74069c38fb880f13462ee8769e6ee38385d3c43b5713d2",
+ "addon": "1.6b6",
  "notes": [
-  "When you pick a setup, the meter asks if the tab should take its name. Choose Yes, or No to write your own"
+  "Smartphone and tablet view: the new design for small screens, with your tabs from the PC",
+  "Six setups made for smartphones and tablets, and a + button on the device to add them",
+  "One click updates everything: app, browser, smartphone and tablet",
+  "The smartphone and tablet view needs the new add-on file once"
  ]
 }
