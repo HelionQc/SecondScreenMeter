@@ -1,9 +1,8 @@
 {
- "version": "2.0-beta.24",
- "sha256": "e94b25361edb0921cea571b1bef48afd28fe91e9218ff15faca6fa10d2250549",
+ "version": "2.0-beta.25",
+ "sha256": "332a50eceff9d7ee1e15d43d6e319baef4f3391a027a80e288798eddad460823",
  "addon": "1.6b7",
  "notes": [
-  "Window names are bigger, softer and shimmer in silver",
-  "Look: choose the colour of the window names: silver, gold, theme colours, rose gold, bronze, ice, emerald, ruby, amethyst or your own"
+  "Window names are gold by default; silver and the other colours are in Look"
  ]
 }

@@ -59,7 +59,7 @@ If your antivirus blocks a file, leave it blocked and open an issue here. Do not
 
 Made by [Helion](https://github.com/HelionQc).
 
-**Thank you** to [deltaconnected](https://www.deltaconnected.com/arcdps/) for ArcDPS, which gives the meter its combat data, and to [Kappa322](https://github.com/Krappa322/arcdps_healing_stats) for ArcDPS Healing Stats, which shares healing and barrier. This meter could not exist without them. They did not make it and do not support it.
+**Thank you** to [deltaconnected](https://www.deltaconnected.com/arcdps/) for ArcDPS, which gives the meter its combat data, and to [Krappa322](https://github.com/Krappa322/arcdps_healing_stats) for ArcDPS Healing Stats, which shares healing and barrier. This meter could not exist without them. They did not make it and do not support it.
 
 Some WvW team numbers come from WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, MIT licence. See [THIRD-PARTY.txt](THIRD-PARTY.txt).
 
