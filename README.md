@@ -1,5 +1,7 @@
 # Second Screen Meter
 
+**EN** · [FR](README.fr.md) · Also available in French
+
 **Your whole WvW fight, live, on the screen you barely use.** A free combat meter for Guild Wars 2 World versus World, made by Helion.
 
 > Unofficial fan tool. Not made, approved or supported by ArenaNet, NCSOFT or ArcDPS. Use at your own risk.

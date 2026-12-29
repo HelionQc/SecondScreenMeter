@@ -1,13 +1,17 @@
 {
- "version": "2.0-beta.29",
- "sha256": "7e62af7370be6a72f12aa497e83baa23866f20d037fbba1353373a3f8b233189",
+ "version": "2.0-beta.30",
+ "sha256": "b2130555e95616180123da77b5fbd4311e2fd411e98403fe0c0cb958a47ec278",
  "addon": "1.6b11",
- "addonSha256": "f61d7b89dc01033fe36792a83dec82f8075a1d210010fa91104dd0964a40e563",
+ "addonSha256": "320f7594369f3a9cc56cb5c6680bcbe09401854c36e49e19643701b52bd67540",
  "notes": [
-  "Every fight says where it was: Stonemist, a keep, a tower or a camp, and the map (new add-on file)",
-  "Won or lost can be corrected: open a saved fight and click WON or LOST",
-  "Fight lists show squad and pugs, and Discord shows the time on tag in %",
-  "Raid reports: clearer fight list",
-  "Bigger scroll bars"
+  "The whole meter is also in French. English stays the default, French only on a PC set to French",
+  "Change the language any time: bottom of the left menu, or Settings",
+  "Discord: choose the language of the posts",
+  "Raid reports: each visitor picks English or French"
+ ],
+ "notes_fr": [
+  "Tout le compteur existe en fran\u00e7ais (l'anglais reste la langue par d\u00e9faut)",
+  "Discord : choisissez la langue des messages",
+  "Rapports de raid : chaque visiteur choisit sa langue"
  ]
 }
