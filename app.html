@@ -146,6 +146,11 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 #pick{position:fixed;z-index:70;inset:auto 0 0 0;margin:0 auto;max-width:640px;max-height:88dvh;overflow:auto;box-sizing:border-box;padding:18px 16px calc(16px + env(safe-area-inset-bottom));background:var(--p2);border:1px solid var(--edge);border-radius:18px 18px 0 0;box-shadow:0 -14px 50px #000d}#pick h2{margin:0;font-size:22px}#pick p{margin:4px 0 12px;color:var(--dim)}#pick>div{display:grid;gap:8px}#pick>div button{display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;border-radius:12px;background:var(--p3);border:1px solid var(--line)}#pick .on{border-color:var(--gold)}#pick span:not(.tile){flex:1;min-width:0}#pick b,#pick small{display:block}#pick small{color:var(--dim);font-size:14px;line-height:1.3}#pick em{font-style:normal;color:var(--gold);font-weight:700}#pick .main{width:100%;height:46px;margin-top:12px;font-size:17px}#pick button:disabled{opacity:.6}
 #pup{margin:0;padding:10px 14px;background:var(--g1);color:var(--gold);font-size:15px}
 #tabs .on .pen{padding:3px 10px;border:1px solid var(--edge);border-radius:7px;color:var(--ink)}#tabs .on .pen:hover{border-color:var(--gold);color:var(--gold);opacity:1}
+
+.chips_{display:flex;flex-wrap:wrap;gap:6px}.chips_ button{width:auto;padding:4px 11px;border-radius:20px;font-size:15px}#rephide .row input{flex:1;min-width:0}
+#keypanel.problem{width:min(560px,94vw);box-sizing:border-box}.problem textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;background:var(--p1);color:var(--ink);border:1px solid var(--edge)}.problem pre{margin:0 0 10px;max-height:34vh;overflow:auto;padding:10px 12px;border-radius:9px;background:var(--p1);color:var(--dim);font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.phone #foot{flex-wrap:wrap}.phone .helpme{width:100%;height:42px;margin-top:6px;font-size:15px}
+.phone #foot>span:not(.more){flex:1;min-width:0}#rephide{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
 </style>
 <div id="rail"><nav id="railin" aria-label="Menu">
 <div class="railhead">TABS</div><div id="tabs"></div>
@@ -157,7 +162,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <button data-p="discord"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10.5h8"/></svg>Discord</button>
 <button data-p="reports"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-4M12 17V8M16 17v-6"/></svg>Raid reports</button>
 <button id="profilebtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4.200 3.700-6.300 7.500-6.300s6.700 2.100 7.500 6.300"/></svg>Profile</button>
-<button data-p="account"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>API and smartphone</button>
+<button data-p="account"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>API & smartphone</button>
 <button data-p="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
 <div class="railgap"></div>
 <button id="guidelink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .3c0 1.7-2.5 2-2.5 3.7M12 17h.01"/></svg>Guide</button>
@@ -218,12 +223,13 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <select class="lead" aria-label="Commander" title="Ticks every saved fight led by this commander"></select>
 <div id="rlist" class="pick"></div><button class="main" id="repgo" disabled>Preview and publish</button>
 <h3>Your GitHub page</h3><div id="repset" class="pick" style="gap:8px"></div>
-<label>Page name <input type="text" id="repsite" maxlength="60" style="flex:1;min-width:0"></label><div id="reponline" class="pick"></div></section>
-<section class="panel" id="p-account" hidden><h2>API and smartphone</h2><button id="apikey">Game API key</button><p>For your kill total, world names, matchup and loot bags. The key stays on this PC.</p><button id="phone">Smartphone and tablet access</button><p>See the meter on a smartphone or tablet on your Wi-Fi.</p></section>
+<label>Page name <input type="text" id="repsite" maxlength="60" style="flex:1;min-width:0"></label><h3>Names to hide</h3><p>If someone asks, their name becomes "Hidden player" in new reports and Discord posts.</p><div id="rephide" class="pick"></div><div id="reponline" class="pick"></div></section>
+<section class="panel" id="p-account" hidden><h2>API & smartphone</h2><button id="apikey">Game API key</button><p>For your kill total, world names, matchup and loot bags. The key stays on this PC.</p><button id="phone">Smartphone and tablet access</button><p>See the meter on a smartphone or tablet on your Wi-Fi.</p></section>
 <section class="panel" id="p-settings" hidden><h2>Settings</h2>
 <label class="apponly" title="The game must be in Windowed Fullscreen"><input type="checkbox" id="apptop">Always on top</label><button id="appfull">Full screen (F11)</button>
 <h3>My setup</h3><button id="backup">Save my setup to a file</button><button id="restore">Load a setup file</button><input type="file" id="restorefile" accept=".json" hidden><p>Tabs, windows, colours and background. Never your API key, Discord link or GitHub key.</p>
 <h3>Updates</h3><label><input type="checkbox" id="upauto">Look for updates when the meter starts</label><button id="upnow">Look now</button><p id="upstate"></p><button id="upgo" class="main" hidden></button>
+<h3>Something wrong?</h3><button id="problem">Copy a problem report</button><p>Version, settings and last errors, to paste to Helion. No names or keys.</p>
 <h3>Connection</h3><p id="state">Connecting...</p><p id="addon"></p>
 <h3>About</h3><p><b style="color:var(--gold)">Second Screen Meter</b>, made by <a href="https://github.com/HelionQc" target="_blank" rel="noopener"><b>Helion</b></a>. <span id="aboutv"></span></p><p>© 2026 Helion. Free, unofficial fan tool. Not made, approved or supported by ArenaNet, NCSOFT or ArcDPS. Use at your own risk.</p><p><a href="https://helionqc.github.io/SecondScreenMeter/legal.html" target="_blank" rel="noopener">Licence and privacy</a></p>
 <h3>Sources</h3><p><a href="https://wiki.guildwars2.com/wiki/Boon" target="_blank" rel="noopener">Guild Wars 2 Wiki</a> (icons and effects), <a href="https://wiki.guildwars2.com/wiki/World_versus_World" target="_blank" rel="noopener">WvW page</a>, <a href="https://wiki.guildwars2.com/wiki/Game_updates" target="_blank" rel="noopener">patch notes</a>.</p><h3>Thanks</h3><p>This meter could not exist without <a href="https://www.deltaconnected.com/arcdps/" target="_blank" rel="noopener">ArcDPS</a> by <b>deltaconnected</b>, which gives it the combat data, and <a href="https://github.com/Krappa322/arcdps_healing_stats" target="_blank" rel="noopener">ArcDPS Healing Stats</a> by <b>Kappa322</b>, which shares healing and barrier. They did not make this meter and do not support it.</p><p>Some WvW team numbers: WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, MIT licence. Font: Alegreya Sans, SIL Open Font License.</p><p style="font-size:13px">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p></section>
@@ -245,14 +251,14 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
  <li><b>builds</b>: for your builds in Profile (optional)</li></ul>
  The other boxes are not needed.</li>
 <li>Create the key and copy it.</li>
-<li>In the meter, open <b>API and smartphone</b> in the left menu, press <b>Game API key</b>, paste it, and press <b>Save</b>.</li>
+<li>In the meter, open <b>API & smartphone</b> in the left menu, press <b>Game API key</b>, paste it, and press <b>Save</b>.</li>
 </ol>
 <p>Treat the key like a private code: do not post it or show it in screenshots. It stays on this PC and is sent only to the game's official API. <b>Remove key</b> erases it from the meter; you can also delete it on the ArenaNet page.</p>
 <h3 id="g-phone">2. Connect a smartphone or tablet</h3>
 <ol>
 <li>Start Guild Wars 2 on the PC.</li>
 <li>Connect the smartphone or tablet to the same Wi-Fi as the PC (not mobile data or a guest network).</li>
-<li>On the PC, open <b>API and smartphone</b> in the left menu, press <b>Smartphone and tablet access</b>, then <b>Turn on</b>.</li>
+<li>On the PC, open <b>API & smartphone</b> in the left menu, press <b>Smartphone and tablet access</b>, then <b>Turn on</b>.</li>
 <li>Type the address shown into the browser of your smartphone or tablet. It has this shape: <code>http://192.168.x.x:8318/?code=xxxxxxxx</code>. <b>This is only an example:</b> the x's are different for everyone, and your own address is only shown in that box.</li>
 <li>Bookmark it.</li>
 </ol>
@@ -336,6 +342,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 22 (closed test)</h3>
+<ul><li>Something wrong? Settings has a button that copies a problem report: version, settings and last errors, without names or keys. On a smartphone or tablet it is at the bottom</li><li>Raid reports: hide the name of a player who asks. It works for new reports, for Discord posts, and for raids that are already online</li></ul>
 <h3>Beta 21 (closed test)</h3>
 <ul><li>A double click on a tab no longer opens its menu. Click Edit on the open tab, or right-click any tab</li></ul>
 <h3>Beta 20 (closed test)</h3>
@@ -816,7 +824,7 @@ async function tick(){const t0=performance.now();let spent=0;
   if(autoShown&&$('view').value===autoShown.id&&sig(await get('/data'))!==autoShown.sig){autoShown=null;$('view').value=''}
   if(!$('view').value)await show(true)}
  catch(e){}
- spent=performance.now()-t0;
+ spent=performance.now()-t0;loopMs=loopMs?loopMs*.9+spent*.1:spent;
  if(!listing&&(offline||Date.now()-listAt>=1000)){listAt=Date.now();listing=fights().catch(()=>{}).finally(()=>listing=null)}
  if(offline){await listing;$('state').textContent='The game is closed. You can look at saved fights.'}
  const quick=!remote&&watch.armed&&Date.now()-mouseAt>2000;setTimeout(tick,offline?2500:Math.min(Math.max(quick?250:500,spent*6),2000));
@@ -982,7 +990,7 @@ function fill(select,options,value){const key=JSON.stringify(options);if(select.
  select.dataset.key=key;select.replaceChildren(...options.map(([v,t])=>new Option(t,v)));select.value=value}
 function drawApi(){
  topScore();
- const needKey=remote?'This window needs the API key, which stays on the PC.':'Add your game API key: "API and smartphone" in the left menu.',fmt=n=>Math.round(n).toLocaleString();
+ const needKey=remote?'This window needs the API key, which stays on the PC.':'Add your game API key: "API & smartphone" in the left menu.',fmt=n=>Math.round(n).toLocaleString();
  for(const id of ['match','skirm']){const n=nodes[id];if(!n)continue;
   const sel=n.box.querySelector('select.matchpick');
   if(sel)fill(sel,[['','My matchup'],...gw.ids.map(i=>[i,(i[0]==='1'?'NA tier ':'EU tier ')+i.slice(2)])],gw2.match);
@@ -1204,6 +1212,12 @@ function graph(host,S,o){const W=Math.max(host.clientWidth,200),H=o.h,L=46,R=12,
  host.onpointermove=e=>{const r=host.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;host._at=Math.max(0,Math.min(len-1,Math.round((x-L)/(W-L-R)*(len-1))));say()};host.onpointerleave=()=>{host._at=undefined;say()};
  host.classList.add('graph');host.replaceChildren(g,box);say()}
 function legend(host,S,redraw){return S.map(s=>{const b=el('button',undefined,'gkey'),k=el('i');k.style.background=s.dash?'repeating-linear-gradient(90deg,'+s.c+' 0 5px,transparent 5px 8px)':s.c;b.append(k,el('span',s.name),el('small',s.note||''));b.setAttribute('aria-pressed',host._pick===s.name);b.title='Click to show only this line';b.onclick=()=>{host._pick=host._pick===s.name?undefined:s.name;redraw()};return b})}
+// the last errors, for the problem report. Anything that could be a name, key or address is taken out
+const trouble=[];let loopMs=0;
+const clean_=t=>{t=String(t).replace(/https?:\/\/\S+/g,'[address]').replace(/github_pat_\w+|gh[a-z]_\w{10,}/g,'[key]').replace(/[0-9A-F]{8}-[0-9A-F-]{20,}/gi,'[key]').replace(/\b\d+\.\d+\.\d+\.\d+\b/g,'[address]').replace(/"[^"]*"?/g,'[text]').replace(/'([^']*)'?/g,(m,x)=>/^[a-z_$][\w$]{0,40}$/.test(x)?m:'[text]');
+ try{for(const p of(data&&data.players)||[])if(p.name&&p.name.length>2)t=t.split(p.name).join('[name]')}catch(e){}return t.slice(0,180)};
+function problem_(t){const d=new Date,l=clean_(t);if(trouble.length&&trouble[trouble.length-1].endsWith(l))return;trouble.push(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'  '+l);if(trouble.length>8)trouble.shift()}
+addEventListener('error',e=>problem_((e.message||'error')+' ('+(e.lineno||0)+':'+(e.colno||0)+')'));addEventListener('unhandledrejection',e=>problem_('Promise: '+(e.reason&&e.reason.message||e.reason)));
 // ==== the app's own parts ====
 // Without the Windows app, the same messages are answered here, inside Edge or Chrome.
 // Links and keys then stay in this browser's storage on this PC, and are sent only to Discord or GitHub.
@@ -1234,7 +1248,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.21',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.22',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1517,6 +1531,7 @@ for(const row of document.querySelectorAll('.quick')){const [s,h,a,n]=row.childr
 const plain=t=>String(t).replace(/[\\*_~`|>#[\]()]/g,'\\$&').replace(/@/g,'@\u200b').slice(0,60);
 // one post from one or more fights
 function report(list,link){ // [{row,data}] newest first
+ list=maskFights(list);
  const n=list.length,sum=i=>list.reduce((a,f)=>a+f.row.sum[i],0),ms=list.reduce((a,f)=>a+f.row.ms,0),has=p=>dcOpt.parts.includes(p),avg=i=>Math.round(sum(i)/n),kdr=(a,b)=>(a/Math.max(b,1)).toFixed(2);
  const won=list.filter(f=>lost(f.row.sum)==='Won').length,bad=list.filter(f=>lost(f.row.sum)==='Lost').length,tags={},P={};
  for(const f of list){if(f.data.tag)tags[f.data.tag]=(tags[f.data.tag]||0)+1;
@@ -1546,7 +1561,7 @@ function report(list,link){ // [{row,data}] newest first
  const body=post(e),more=[];
  while(blocks.length){const f=[];let l=300;while(blocks.length&&l+len(blocks[0])<=5600){l+=len(blocks[0]);f.push(blocks.shift())}more.push(post({title:more.length?'Fights (continued)':'Fights: '+won+' won, '+bad+' lost',color:e.color,fields:f,footer:{text:'Second Screen Meter'}}))}
  if(more.length)body.more=more;return body}
-const deliver=body=>new Promise(ok=>{const n=String(++sendNo);waiting[n]=ok;send('dcsend|'+n+'|'+JSON.stringify(body));setTimeout(()=>{if(waiting[n]){delete waiting[n];ok(0)}},25000)});
+const deliver=body=>new Promise(ok=>{const n=String(++sendNo);waiting[n]=ok;send('dcsend|'+n+'|'+JSON.stringify(body));setTimeout(()=>{if(waiting[n]){delete waiting[n];ok(0)}},25000)}).then(s=>{if(!(s>=200&&s<300))problem_('Discord answered '+s);return s});
 const result=(s,fine)=>s>=200&&s<300?fine:s===429?'Discord asks to slow down. Try again in a minute.':s===401||s===404?'Discord no longer knows this link. Make a new webhook and save it again.':s===-1?'Link your Discord channel first.':'Discord could not be reached. Check your connection.';
 const load=async(ids,step)=>{const out=[];let n=0;for(const id of ids){if(step)step(++n);const row=fightRows.find(f=>f.id===id),d=await get('/fight/'+id);if(row&&row.sum&&d&&d.players)out.push({row,data:d})}return out.sort((a,b)=>a.row.id<b.row.id?1:-1)};
 async function preview(ids){const list=await load(ids);if(!list.length){toast('That fight could not be read.');return}
@@ -1564,7 +1579,7 @@ async function autoShare(id,fromLog){if(!dcOpt.auto||!dc.linked||dc.sent.has(id)
 // ---- raid reports on your own GitHub page. The key is kept by the app, encrypted, and works on one repository
 const gh={repo:''},asking={};let askNo=0;
 const reps=saved('meterReports',{site:'Raid Reports',links:{}});
-const askGit=(method,path,body)=>new Promise(ok=>{const n=String(++askNo);asking[n]=ok;send('ghask|'+n+'|'+method+'|'+path+'|'+(body?JSON.stringify(body):''));setTimeout(()=>{if(asking[n]){delete asking[n];ok({status:0,body:null})}},60000)});
+const askGit=(method,path,body)=>new Promise(ok=>{const n=String(++askNo);asking[n]=ok;send('ghask|'+n+'|'+method+'|'+path+'|'+(body?JSON.stringify(body):''));setTimeout(()=>{if(asking[n]){delete asking[n];ok({status:0,body:null})}},60000)}).then(r=>{if(!(r.status>=200&&r.status<300||r.status===404&&method==='GET'))problem_('GitHub '+method+' answered '+r.status);return r});
 const setKey=ids=>{const s=[...ids].sort();return s[0]+'|'+s.length+'|'+s[s.length-1]},linkFor=ids=>{const l=reps.links[setKey(ids)]||(ids.length===1&&(reps.where||{})[ids[0]])||'';return l&&l.startsWith('https://')?l:''};
 const pageOf=repo=>{const [o,n]=repo.split('/'),h=o.toLowerCase()+'.github.io';return'https://'+h+'/'+(n.toLowerCase()===h?'':n+'/')};
 const gitSays=s=>s===401?'GitHub does not accept this key. It may have expired.':s===403?'The key is not allowed to do this. It needs "Contents: Read and write".':s===404?'GitHub cannot find that repository, or the key has no access to it.':s===409||s===422?'The page changed at the same moment. Try again.':s===-1?'Link your GitHub page first.':'GitHub could not be reached. Check your connection.';
@@ -1604,11 +1619,11 @@ const fileOf=d=>VIEWER.replace('/*DATA*/null/*END*/',()=>JSON.stringify(d).repla
 async function openReport(ids){let list=[];
  const old=$('repbox');if(old)old.remove();const b=el('div'),top=el('div',undefined,'row'),t=el('input'),f=el('iframe'),go=el('button','Publish','main'),save_=el('button','Save as a file'),no=el('button','Close'),note=el('p'),id=[...ids].sort()[0];
  b.id='repbox';b.setAttribute('role','dialog');b.setAttribute('aria-label','Raid report');t.type='text';t.maxLength=80;t.setAttribute('aria-label','Title of the report');t.value=dc.lead&&new Set(ids.map(i=>i.slice(0,8))).size>1?'Raids with '+dc.lead:'Raid of '+new Date(+id.slice(0,4),id.slice(4,6)-1,+id.slice(6,8)).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
- f.setAttribute('sandbox','allow-scripts');f.title='Preview of the report';let d;const draw_=()=>{d=raidData(list,t.value.trim()||'Raid');f.srcdoc=fileOf(d)};no.onclick=()=>b.remove();go.disabled=save_.disabled=true;
+ f.setAttribute('sandbox','allow-scripts');f.title='Preview of the report';let d;const draw_=()=>{d=maskReport(raidData(list,t.value.trim()||'Raid'));f.srcdoc=fileOf(d)};no.onclick=()=>b.remove();go.disabled=save_.disabled=true;
  note.textContent='Opening...';top.append(t,go,save_,no);b.append(top,note,f);document.body.append(b);t.focus();
  try{const got=await load(ids,n=>note.textContent='Reading fight '+n+' of '+ids.length+'...');if(!b.isConnected)return;list=got.filter(f=>f.row.sum[1]);
   if(!list.length){note.textContent=got.length?'There are no enemies in the fights you chose. Close this and choose another fight.':'The app could not read '+(ids.length===1?'this fight':'these fights')+'. Close this and choose another one, or start the game and try again.';return}
-  draw_()}catch(e){note.textContent='The report could not be made. Please send this text to the maker of the app: '+String(e&&e.message||e).slice(0,200)+' ('+APP_VERSION+')';return}
+  draw_()}catch(e){problem_('Report: '+(e&&e.message||e));note.textContent='The report could not be made. Please send this text to the maker of the app: '+String(e&&e.message||e).slice(0,200)+' ('+APP_VERSION+')';return}
  t.onchange=draw_;save_.disabled=false;go.disabled=!gh.repo;
  note.textContent=gh.repo?'This is a preview. Publishing makes it public: anyone with the link can see your squad\u2019s names.':'This is a preview. To publish, link your GitHub page first: left menu > Reports.';
  save_.onclick=()=>{draw_();const a=el('a');a.href=URL.createObjectURL(new Blob([fileOf(d)],{type:'text/html'}));a.download='raid-report-'+d.id.slice(0,8)+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
@@ -1620,7 +1635,7 @@ async function openReport(ids){let list=[];
   catch(e){note.textContent=gitSays(typeof e==='number'?e:0);go.disabled=t.disabled=false}}}
 let online=null;
 function reportsPanel(again){const s=$('repset');fightPicker('rlist');$('repgo').disabled=!dc.picked.size;$('repgo').textContent=dc.picked.size?'Preview and publish ('+dc.picked.size+' fight'+(dc.picked.size===1?'':'s')+')':'Preview and publish';
- if(document.activeElement!==$('repsite'))$('repsite').value=reps.site;
+ if(document.activeElement!==$('repsite'))$('repsite').value=reps.site;hidePanel();
  if(s.dataset.repo!==gh.repo||!s.childElementCount){s.dataset.repo=gh.repo;online=null;
   if(!host)s.replaceChildren(el('p','Publishing works in the Windows app.'));
   else if(gh.repo){const r=el('div',undefined,'row'),c=el('button','Check it'),x=el('button','Remove key'),l=el('a',pageOf(gh.repo)),p=el('p','Linked to ');l.href=pageOf(gh.repo);l.target='_blank';l.rel='noopener';p.append(l);
@@ -1632,7 +1647,7 @@ function reportsPanel(again){const s=$('repset');fightPicker('rlist');$('repgo')
    s.replaceChildren(el('p','Link your own GitHub page once. The key is like a password: never share or show it.'),n,i,b,g)}}
  const o=$('reponline');if(!gh.repo){o.replaceChildren();return}if(online&&!again)return;online=[];readIndex().then(({ix})=>{online=ix.reports;o.replaceChildren(...(online.length?[el('h3','Online now'),...online.slice(0,200).map(x=>{const r=el('div',undefined,'row on'),a=el('a',x.title),b=el('button','Delete'),e=el('button','Edit');e.title='Take fights out, or change the title';e.onclick=()=>editReport(x);a.href=pageOf(gh.repo)+'?report='+x.id;a.target='_blank';a.rel='noopener';
    b.onclick=async()=>{if(!confirm('Take "'+x.title+'" off your page?\n\nIt disappears from the page, but GitHub keeps older versions in the repository\'s history.'))return;b.disabled=true;try{const g=await askGit('GET','contents/reports/'+x.id+'.json');if(g.status===200){const q=await askGit('DELETE','contents/reports/'+x.id+'.json',{message:'Remove: '+x.title,sha:g.body.sha});if(q.status!==200)throw q.status}else if(g.status!==404)throw g.status;await changeIndex(i=>{i.reports=i.reports.filter(y=>y.id!==x.id)},'List: removed '+x.title);
-     for(const k in reps.links)if(reps.links[k].endsWith('?report='+x.id))delete reps.links[k];for(const k in reps.where||{})if(reps.where[k].includes('?report='+x.id+'&'))delete reps.where[k];keep('meterReports',reps);toast('Deleted. The page follows in a minute or two.');reportsPanel(true)}catch(e){toast(gitSays(typeof e==='number'?e:0));b.disabled=false}};r.append(a,e,b);return r})]:[]));if(online.length)offerLook(o)}).catch(()=>{online=null})}
+     for(const k in reps.links)if(reps.links[k].endsWith('?report='+x.id))delete reps.links[k];for(const k in reps.where||{})if(reps.where[k].includes('?report='+x.id+'&'))delete reps.where[k];keep('meterReports',reps);toast('Deleted. The page follows in a minute or two.');reportsPanel(true)}catch(e){toast(gitSays(typeof e==='number'?e:0));b.disabled=false}};r.append(a,e,b);return r})]:[]));hidePanel();if(online.length)offerLook(o)}).catch(()=>{online=null})}
 $('repgo').onclick=()=>openReport([...dc.picked]);$('repsite').onchange=()=>{reps.site=$('repsite').value.trim().slice(0,60)||'Raid Reports';keep('meterReports',reps)};
 // ---- updates: looks for a newer version, and installs it only when you click
 const parts=v=>{const m=String(v).match(/(\d+)\.(\d+)(?:\.(\d+))?(?:-beta\.?(\d+))?/);return m?[+m[1],+m[2],+(m[3]||0),m[4]===undefined?1e6:+m[4]]:null};
@@ -1852,7 +1867,7 @@ async function editReport(x){const old=$('repbox');if(old)old.remove();const b=e
  b.id='repbox';b.setAttribute('role','dialog');b.setAttribute('aria-label','Edit a published raid');t.type='text';t.maxLength=80;t.value=x.title;t.setAttribute('aria-label','Title of the report');f.setAttribute('sandbox','allow-scripts');f.title='Preview of the report';go.disabled=t.disabled=true;
  no.onclick=()=>b.remove();top.append(t,go,no);mid.append(ls,f);b.append(top,note,mid);document.body.append(b);
  try{d=await readReport(x.id)}catch(e){note.textContent=gitSays(typeof e==='number'?e:0);return}if(!b.isConnected)return;
- const ok_=canEdit(d),title=()=>t.value.trim()||'Raid',now_=()=>({...without(d,drop),title:title(),site:reps.site}),changed=()=>drop.size>0||title()!==d.title;
+ const ok_=canEdit(d),title=()=>t.value.trim()||'Raid',now_=()=>maskReport({...without(d,drop),title:title(),site:reps.site}),changed=()=>drop.size>0||title()!==d.title||JSON.stringify(maskReport(d))!==JSON.stringify(d);
  const say=()=>{go.disabled=!changed()||drop.size===d.fights.length;go.textContent=drop.size?'Save, without '+drop.size+' fight'+(drop.size===1?'':'s'):'Save changes';note.textContent=drop.size===d.fights.length?'Every fight is taken out. To take the whole raid off your page, close this and press Delete.':!ok_?'This raid was published with an older version, so single fights cannot be taken out. You can change its title, or publish it again.':'Press Take out next to a fight. Nothing changes on your page until you save.'};
  const show_=()=>{say();if(drop.size<d.fights.length)f.srcdoc=fileOf(now_())};
  d.fights.forEach((q,i)=>{const r=el('div',undefined,'edrow'),s=el('div'),c=el('button','Take out');s.append(el('b','Fight '+(i+1)+' \u00b7 '+q.id.slice(9,11)+':'+q.id.slice(11,13)),el('span',' '+lost(q.sum),lost(q.sum)==='Won'?'gw':'gl'),el('small',q.sum[0]+' v '+q.sum[1]+' \u00b7 '+((n)=>(n>59?Math.floor(n/60)+'min'+String(n%60).padStart(2,'0'):n)+'s')(Math.round(q.ms/1000))+' \u00b7 KDR '+(q.sum[5]/Math.max(q.sum[3],1)).toFixed(1)));c.disabled=!ok_;c.setAttribute('aria-pressed','false');c.setAttribute('aria-label','Take out fight '+(i+1));
@@ -1870,6 +1885,38 @@ async function offerLook(o){const g=await askGit('GET','contents/index.html');if
  b.onclick=async()=>{b.disabled=true;try{const cards=new Map,R=online||[];for(let i=0;i<R.length;i++){p.textContent='Reading raid '+(i+1)+' of '+R.length+'...';try{cards.set(R[i].id,card_(await readReport(R[i].id)))}catch(e){if(e===401||e===403)throw e}}
    p.textContent='Sending the new page...';await putFile('index.html',VIEWER,'Report page: new look',true);await changeIndex(x=>{x.reports=x.reports.map(y=>cards.get(y.id)||y)},'List: more details');b.remove();p.textContent='Done. Your page changes in a minute or two.'}
   catch(e){p.textContent=gitSays(typeof e==='number'?e:0);b.disabled=false}}}
+// ---- names somebody asked to hide: "Hidden player 1" in reports and Discord posts. The list stays on this PC
+const hideList=()=>(Array.isArray(reps.hide)?reps.hide:[]).filter(n=>typeof n==='string'&&n.trim()),low=t=>String(t).trim().toLowerCase();
+function masker(taken){const H=new Map(hideList().map(n=>[low(n),''])),used=[0,...taken.map(n=>+((String(n).match(/^Hidden player (\d+)$/)||[])[1]||0))];let i=Math.max(...used);
+ const name=n=>{const k=low(n);if(!H.has(k))return n;if(!H.get(k))H.set(k,'Hidden player '+(++i));return H.get(k)};
+ const text=t=>{for(const n of hideList().sort((a,b)=>b.length-a.length)){const at=String(t).toLowerCase().indexOf(low(n));if(at>=0)t=t.slice(0,at)+name(n)+t.slice(at+n.trim().length)}return t};return{name,text}}
+function maskReport(d){if(!d||!hideList().length)return d;const m=masker([...d.players.map(p=>p.name),...d.fights.map(f=>f.tag||'')]);
+ const players=d.players.map(p=>({...p,name:m.name(p.name)})),fights=d.fights.map(f=>f.tag?{...f,tag:m.name(f.tag)}:f);return{...d,players,fights,commander:m.name(d.commander||''),title:m.text(d.title)}}
+function maskFights(list){if(!hideList().length)return list;const m=masker([]);return list.map(f=>({...f,data:{...f.data,tag:f.data.tag?m.name(f.data.tag):f.data.tag,players:f.data.players.map(p=>({...p,name:m.name(p.name)})),dist:(f.data.dist||[]).map(x=>[m.name(x[0]),...x.slice(1)])}}))}
+function hidePanel(force){const box=$('rephide'),now=document.activeElement;if(!box||(!force&&now&&now.tagName==='INPUT'&&box.contains(now)))return;   // somebody is typing there
+ const L=hideList(),i=el('input'),add=el('button','Hide'),r=el('div',undefined,'row'),dl=el('datalist'),chips=el('div',undefined,'chips_');dl.id='hidenames';i.type='text';i.maxLength=40;i.placeholder='Character name';i.setAttribute('list','hidenames');i.setAttribute('aria-label','Name to hide');
+ const set=l=>{reps.hide=l.slice(0,200);keep('meterReports',reps);hidePanel(true)};add.onclick=()=>{const n=i.value.trim();if(!n)return;if(!L.some(x=>low(x)===low(n)))set([...L,n]);else i.value=''};i.onkeydown=e=>{if(e.key==='Enter')add.onclick()};
+ i.onfocus=async()=>{if(dl.childElementCount)return;const names=new Set(((data&&data.players)||[]).map(p=>p.name));for(const id of [...dc.picked].slice(0,60))try{const d=await get('/fight/'+id);for(const p of(d&&d.players)||[])names.add(p.name)}catch(e){}dl.replaceChildren(...[...names].filter(Boolean).sort().map(n=>{const o=el('option');o.value=n;return o}))};
+ for(const n of L){const c=el('button',n+' \u00d7');c.title='Show this name again in new reports';c.onclick=()=>set(L.filter(x=>x!==n));chips.append(c)}
+ r.append(i,add);box.replaceChildren(r,dl,chips);
+ if(L.length&&gh.repo&&online&&online.length){const b=el('button','Hide '+(L.length===1?'this name':'these names')+' in my published raids too'),p=el('p');b.onclick=async()=>{b.disabled=true;try{const n=await hideOnline(s=>p.textContent=s);p.textContent=n?'Done. Changed in '+n+' raid'+(n===1?'':'s')+'. The page follows in a minute or two. GitHub still keeps the older versions in the repository\u2019s history.':'None of your published raids has '+(L.length===1?'this name':'these names')+'.'}catch(e){p.textContent=gitSays(typeof e==='number'?e:0)}b.disabled=false};box.append(b,p)}}
+async function hideOnline(step){const {ix}=await readIndex(),done=new Map;let i=0;
+ for(const x of ix.reports){step('Reading raid '+(++i)+' of '+ix.reports.length+'...');const d=await readReport(x.id),m=maskReport(d);if(JSON.stringify(m)===JSON.stringify(d))continue;step('Changing raid '+i+' of '+ix.reports.length+'...');await putFile('reports/'+x.id+'.json',JSON.stringify(m),'Report: a name was hidden');done.set(x.id,card_(m))}
+ if(done.size)await changeIndex(x=>{x.reports=x.reports.map(y=>done.get(y.id)||y)},'List: a name was hidden');return done.size}
+// ---- problem report: made here, shown first, copied by the person. Nothing is sent
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}const a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+async function problemText(){const u=navigator.userAgent,b=(u.match(/Edg\/([\d]+)/)||[])[1],c=(u.match(/Chrome\/([\d]+)/)||[])[1],L=cur(),yes=v=>v?'yes':'no';let os=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':'other';
+ try{if(os==='Windows'){const v=await navigator.userAgentData.getHighEntropyValues(['platformVersion']);os+=+v.platformVersion.split('.')[0]>=13?' 11':' 10'}}catch(e){}
+ const shown=Object.entries(L.blocks).filter(([k,x])=>!x.hidden),logs=fightRows.filter(f=>f.log).length;
+ return['Version '+APP_VERSION+', add-on '+((data&&data.v)||'unknown')+', '+(remote?'smartphone or tablet':web?'browser':'Windows app'),os+', '+(b?'Edge '+b:c?'Chrome '+c:'other browser')+', screen '+screen.width+'x'+screen.height+' at '+Math.round(devicePixelRatio*100)+'%, window '+innerWidth+'x'+innerHeight,
+  'Game: '+(offline?'closed or no answer':'connected')+(watch.armed?', in a fight':'')+'. Refresh takes '+Math.round(loopMs)+' ms','Saved fights: '+fightRows.length+' ('+logs+' from logs). Full counts from logs: '+yes($('auto').checked),
+  'Tabs: '+Object.keys(store.layouts).length+'. Windows in this tab: '+(shown.map(x=>x[0]).join(', ')||'none')+'. Overlays: '+shown.filter(x=>x[1].overlay).length,'Theme '+ui.theme+', effects '+(document.body.classList.contains('fx')?'on':'off'),
+  ...(remote?[]:['Linked: Discord '+yes(dc.linked)+', GitHub '+yes(gh.repo)+', API key '+yes(gw2.key)]),'Last errors: '+(trouble.length?'':'none'),...trouble.map(x=>'  '+x)].join('\n')}
+async function problemBox(){const old=$('keypanel');if(old)old.remove();const x=el('div'),i=el('textarea'),pre=el('pre'),go=el('button','Copy','main'),no=el('button','Close'),t=await problemText();x.id='keypanel';x.className='problem';x.setAttribute('role','dialog');x.setAttribute('aria-label','Problem report');
+ i.placeholder='What happened? What did you do just before?';i.maxLength=1200;i.rows=3;i.setAttribute('aria-label','What happened');pre.textContent=t;pre.tabIndex=0;no.onclick=()=>x.remove();
+ go.onclick=async()=>{const all='Second Screen Meter: problem report\n'+(i.value.trim()?'What happened: '+i.value.trim()+'\n':'')+t;if(await copyText(all)){toast('Copied. Paste it to Helion on Discord.');x.remove()}else{pre.textContent=all;getSelection().selectAllChildren(pre);toast('Could not copy by itself. The text is selected: copy it by hand.')}};
+ x.append(el('b','Problem report'),i,el('p','This is added below your text. No player names, no keys, no addresses. Nothing is sent: you copy it and paste it yourself.'),pre,go,no);document.body.append(x);i.focus()}
+if($('problem'))$('problem').onclick=problemBox;
 // ---- smartphone and tablet: the same page, sent by the add-on over the home Wi-Fi. It can only look.
 // The PC hands over its tabs and theme (never a key), and a newer version loads by itself.
 const forPhone=()=>JSON.stringify({store:cleanStore(store),theme:ui.theme,accent:ui.accent,bars:ui.bars});
@@ -1915,6 +1962,7 @@ function phoneStart(){document.body.classList.add('phone');document.title='Secon
  const size=d=>{mob.size=Math.min(1.8,Math.max(.7,Math.round((mob.size+d)*10)/10));keepMob();phoneBuild();render()};less.onclick=()=>size(-.1);more.onclick=()=>size(.1);z.append(less,more);document.querySelector('#head .row').append(z);
  addEventListener('contextmenu',e=>{if(!e.target.closest||!e.target.closest('th[data-page]'))e.stopPropagation()},true);
  let mine=null;try{mine=JSON.parse(localStorage.getItem('meter'))}catch(e){}if(!adopt(mine)){mob.id='';adopt(starter())}
+ const help=el('button','Something wrong? Copy a problem report','helpme');help.onclick=problemBox;$('foot').append(help);
  dressApp();theme();dress();phoneBuild();tick();loadIcons();matchLoop();syncNames();phoneSync();setTimeout(phoneNews,3000);setInterval(()=>no.hidden=!offline,700)}
 if(remote)phoneStart();else{dress();theme();build();appStart();tick();autoLoop();loadIcons();apiLoop();matchLoop();syncNames();phoneFeed()}
 </script>
