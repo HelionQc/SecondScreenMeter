@@ -1,10 +1,9 @@
 {
- "version": "2.0-beta.15",
- "sha256": "718d9aaed7391433e54e7fb3b76f9c177f25820ac5d1916d29b22fa91d2c5979",
+ "version": "2.0-beta.16",
+ "sha256": "a99cb16095135932a0457c32359a1ed4839036c423a2cfda8b3c1250733c18c6",
  "addon": "1.6b3",
  "notes": [
-  "Raid reports: an All reports button, always on screen",
-  "Edit a raid that is online: take single fights out, or change its title",
-  "A new look for your report page: banner, clickable chart of every fight, icons and result bars"
+  "The browser version has the same design as the app now, and updates with one click too",
+  "Browser users need the new add-on file from the download page once. App users need nothing else"
  ]
 }

@@ -194,7 +194,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <section class="panel" id="p-settings" hidden><h2>Settings</h2>
 <label class="apponly" title="The game must be in Windowed Fullscreen"><input type="checkbox" id="apptop">Always on top</label><button id="appfull">Full screen (F11)</button>
 <h3>My setup</h3><button id="backup">Save my setup to a file</button><button id="restore">Load a setup file</button><input type="file" id="restorefile" accept=".json" hidden><p>Tabs, windows, colours and background. Never your API key, Discord link or GitHub key.</p>
-<h3>Updates</h3><label><input type="checkbox" id="upauto">Look for updates when the app starts</label><button id="upnow">Look now</button><p id="upstate"></p><button id="upgo" class="main" hidden></button>
+<h3>Updates</h3><label><input type="checkbox" id="upauto">Look for updates when the meter starts</label><button id="upnow">Look now</button><p id="upstate"></p><button id="upgo" class="main" hidden></button>
 <h3>Connection</h3><p id="state">Connecting...</p><p id="addon"></p>
 <h3>About</h3><p><b style="color:var(--gold)">Second Screen Meter</b>, made by <a href="https://github.com/HelionQc" target="_blank" rel="noopener"><b>Helion</b></a>. <span id="aboutv"></span></p><p>© 2026 Helion. Free, unofficial fan tool. Not made, approved or supported by ArenaNet, NCSOFT or ArcDPS. Use at your own risk.</p><p><a href="https://helionqc.github.io/SecondScreenMeter/legal.html" target="_blank" rel="noopener">Licence and privacy</a></p>
 <h3>Sources</h3><p><a href="https://wiki.guildwars2.com/wiki/Boon" target="_blank" rel="noopener">Guild Wars 2 Wiki</a> (icons and effects), <a href="https://wiki.guildwars2.com/wiki/World_versus_World" target="_blank" rel="noopener">WvW page</a>, <a href="https://wiki.guildwars2.com/wiki/Game_updates" target="_blank" rel="noopener">patch notes</a>.</p><h3>Thanks</h3><p>This meter could not exist without <a href="https://www.deltaconnected.com/arcdps/" target="_blank" rel="noopener">ArcDPS</a> by <b>deltaconnected</b>, which gives it the combat data, and <a href="https://github.com/Krappa322/arcdps_healing_stats" target="_blank" rel="noopener">ArcDPS Healing Stats</a> by <b>Kappa322</b>, which shares healing and barrier. They did not make this meter and do not support it.</p><p>Some WvW team numbers: WvW Fight Analysis, Copyright (c) 2023 Raidcore.GG, MIT licence. Font: Alegreya Sans, SIL Open Font License.</p><p style="font-size:13px">© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.</p></section>
@@ -306,6 +306,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 16 (closed test)</h3>
+<ul><li>The browser version now has the same design as the app, at localhost:8317, and the same Update button: one click, no files to move. It needs the add-on file 1.6 beta 5 once</li><li>The old 1.5 page is still there for now, at localhost:8317/old</li></ul>
 <h3>Beta 15 (closed test)</h3>
 <ul><li>Raid reports: an All reports button, always on screen, goes back to the list of every raid</li><li>Raid reports have a new look: a banner, every fight in one chart you can click, icons, and bars for the result of each fight. Press "Give my page the new look" in Raid reports to use it</li><li>Edit a raid that is online: take single fights out or change its title. Everything is counted again</li></ul>
 <h3>Beta 14 (closed test)</h3>
@@ -319,7 +321,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <h3>Beta 8 (closed test)</h3>
 <ul><li>Tabs have their own icon and colour: click the tab you are on to choose from 26 icons, change its name or delete it</li><li>Themes in Look: Helion Gold, Crimson Night, Frostbite, Emerald Grove, Violet Storm, Neon Pulse, Sunset Ridge, Deep Ocean, Rose Quartz, Carbon, or your own colour. Overlays follow the theme</li><li>Overlays look like the windows in the app: the background is see-through and the text stays solid (needs the new SecondScreenMeter.exe)</li><li>Raid reports and Discord: choose a commander, and only the fights they led are ticked</li><li>The see-through sliders show their percentage and go up to 100%</li><li>New About part in Settings, with who made the app, credits and the ArenaNet notice</li><li>Raid reports say more clearly that they are an unofficial fan site</li></ul>
 <h3>Coming</h3>
-<ul><li>Choosing fights by guild name or guild tag</li><li>Better counts for the browser version (1.6)</li><li>Phone app (APK) after 2.0</li></ul>
+<ul><li>Choosing fights by guild name or guild tag</li><li>Phone app (APK) after 2.0</li></ul>
 <h3>Beta 7 (closed test)</h3>
 <ul><li>Fixed: raid reports could not be made when the app was started with the game closed</li><li>Choosing fights: Last session works after the game was closed or restarted, and there is a new All button. Fights without enemies are left out</li><li>The Update button is now also in Settings, under Look now</li></ul>
 <h3>Beta 6 (closed test)</h3>
@@ -344,7 +346,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <h3>Known issues</h3>
 <ul><li>The live view can miss enemies and pugs. The log fills them in after the fight.</li><li>Fights saved with the older add-on keep their old numbers until you import them again.</li><li>Reflected hits cannot be shown: ArcDPS does not report them.</li></ul>
 <h3>What may come next</h3>
-<ul><li>More detail in raid reports (skills, timelines)</li><li>An update of the browser version (1.6)</li><li>An Android app</li></ul>
+<ul><li>More detail in raid reports (skills, timelines)</li><li>An Android app</li></ul>
 <p>These are ideas, with no dates.</p>
 <h3>Version 1.5: more to track</h3>
 <ul><li>Matchup KDR shows kills, deaths and KDR of the whole matchup, each map and this skirmish, or the war score</li>
@@ -1170,7 +1172,8 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   try{win=await opening;for(const n of document.querySelectorAll('style,link[rel=stylesheet]'))win.document.head.append(n.cloneNode(true));win.document.body.className='pipbody';win.document.title='Meter overlay';win.addEventListener('pagehide',()=>{win=null;parts.clear()});ready()}
   catch(e){win=null;if(navigator.userActivation&&navigator.userActivation.hasBeenActive)toast('Click "Open ticked overlays again" to show the overlay.')}opening=null}
  async function on(m){const cut=()=>{const i=m.indexOf('|'),x=i<0?m:m.slice(0,i);m=i<0?'':m.slice(i+1);return x},k=cut();
-  if(k==='ready'){tell('dc|'+(hook()?1:0));const g=git();tell(g?'gh|1|'+g[0]:'gh|0')}
+  if(k==='newpage'){let t='';try{t=await(await fetch('/page',{method:'POST',headers:{'X-Meter':'1','Content-Type':'text/plain'},body:m})).text()}catch(e){}tell('newpage|'+(t==='ok'?1:0));return}
+  if(k==='ready'){fetch('/page/ok',{method:'POST',headers:{'X-Meter':'1','X-Page':APP_VERSION}}).catch(()=>{});tell('dc|'+(hook()?1:0));const g=git();tell(g?'gh|1|'+g[0]:'gh|0')}
   else if(k==='full'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
   else if(k==='ovopen'){const id=cut();cut();cut();want.set(id,m);open_()}
   else if(k==='ovclose'){const id=cut(),x=parts.get(id);want.delete(id);parts.delete(id);if(x)x.box.remove();if(!want.size&&win)win.close()}
@@ -1183,7 +1186,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.15',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.16',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1580,17 +1583,17 @@ async function lookForUpdate(){const say_=t=>$('upstate').textContent='You have 
  try{const r=await fetch(RAW+'update.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});if(r.status===404){say_('There is no update page yet.');return}if(!r.ok)throw 0;
   const u=await r.json();if(!parts(u.version)||!/^[0-9a-f]{64}$/.test(u.sha256))throw 0;
   if(newer(u.version,APP_VERSION)){found=u;b.hidden=false;b.disabled=false;b.textContent='Update to '+u.version;b.onclick=askUpdate;say_('Version '+u.version+' is available.')}
-  else if(u.addon&&data&&data.v&&+u.addon.split('b')[1]>+data.v.split('b')[1]){found=u;b.hidden=false;b.textContent='New add-on file';b.onclick=()=>window.open('https://github.com/'+REPO,'_blank','noopener');say_('A new add-on file is available. Close the game before you replace it.')}
+  else if(u.addon&&data&&data.v&&+u.addon.split('b')[1]>+data.v.split('b')[1]){found=u;b.hidden=false;b.textContent='New add-on file';b.onclick=()=>window.open(INSTALL,'_blank','noopener');say_('A new add-on file is available. Close the game before you replace it.')}
   else say_('That is the newest one.')}
  catch(e){say_('GitHub could not be reached.')}}
-function askUpdate(){const u=found,old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ul'),go=el('button',web?'Open the download page':'Update now','main'),no=el('button','Later'),st=el('div');x.id='keypanel';x.setAttribute('role','dialog');
+function askUpdate(){const u=found,old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ul'),go=el('button','Update now','main'),no=el('button','Later'),st=el('div');x.id='keypanel';x.setAttribute('role','dialog');
  for(const n of (Array.isArray(u.notes)?u.notes:[]).slice(0,12))l.append(el('li',String(n).slice(0,200)));no.onclick=()=>x.remove();
- st.textContent=web?'In Edge, the design comes from the add-on file: download it, close the game, and replace the old one.':'Takes a few seconds. Your windows, settings and fights stay as they are.';
- go.onclick=async()=>{if(web){window.open('https://github.com/'+REPO,'_blank','noopener');return}go.disabled=true;st.textContent='Downloading...';
+ st.textContent='Takes a few seconds. Your windows, settings and fights stay as they are.';
+ go.onclick=async()=>{go.disabled=true;st.textContent='Downloading...';
   try{const r=await fetch(RAW+'app.html?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});if(!r.ok)throw 0;const t=await r.text();
    if(await hex(t)!==u.sha256){st.textContent='The download does not match what was announced, so nothing was changed. Try again in a few minutes.';go.disabled=false;return}
    const ok_=await new Promise(k=>{placed=k;send('newpage|'+t);setTimeout(()=>k(false),15000)});if(!ok_)throw 1;st.textContent='Done. Restarting the page...';setTimeout(()=>location.reload(),600)}
-  catch(e){st.textContent=e===1?'The update could not be saved. Nothing was changed.':'The update could not be downloaded. Nothing was changed.';go.disabled=false}};
+  catch(e){st.textContent=e===1?(web?'The update could not be saved. Is the game running? Nothing was changed.':'The update could not be saved. Nothing was changed.'):'The update could not be downloaded. Nothing was changed.';go.disabled=false}};
  x.append(el('b','Update to '+u.version),l,go,no,st);document.body.append(x)}
 $('upnow').onclick=lookForUpdate;
 // the same button inside Settings, right under the text that says a new version is there

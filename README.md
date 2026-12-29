@@ -14,6 +14,7 @@ Beta test version. **[Download SecondScreenMeterApp.zip](https://helionqc.github
 
 ## What it does
 
+- **App or browser**: a Windows app, or the same meter in Edge or Chrome at `localhost:8317`, both with one-click updates
 - **Live windows** for damage, down contribution, healing, barrier, boons, cleanses, strips, crowd control, interrupts, damage avoided, teams and more
 - **Spike damage**: the biggest moments of each player, the squad and yourself, with graphs
 - **Overlays** above the game, with a see-through background and a lock that lets clicks through
@@ -35,8 +36,7 @@ You need Windows 10 or 11 and [ArcDPS](https://www.deltaconnected.com/arcdps/) a
 
 1. Close the game and extract the zip.
 2. Copy `arcdps_secondscreen.dll` next to `Gw2-64.exe`.
-3. Keep `SecondScreenMeter.exe` and `WebView2Loader.dll` together in one folder.
-4. Start the app, then the game.
+3. **App:** keep `SecondScreenMeter.exe` and `WebView2Loader.dll` together in one folder, then start it. **Browser:** skip those two files and open `http://localhost:8317` in Edge or Chrome while the game runs.
 
 Windows may say "unrecognized app", because the app is new and not signed. You can compare your files with [CHECKSUMS.txt](CHECKSUMS.txt) before you decide to run them.
 
@@ -48,7 +48,7 @@ If your antivirus blocks a file, leave it blocked and open an issue here. Do not
 - Live numbers can miss players far from you. Reading the ArcDPS log after the fight corrects them.
 - Fights stay on your PC unless you publish or share them. Reports and posts show player names.
 - Player names in the pictures and the example are made up.
-- `app.html` and `update.json` are read by the Update button in the app.
+- `app.html` and `update.json` are read by the Update button in the app and in the browser.
 
 ## Credits
 

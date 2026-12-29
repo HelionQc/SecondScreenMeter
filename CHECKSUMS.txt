@@ -1,10 +1,10 @@
 SECOND SCREEN METER - OFFICIAL FILE FINGERPRINTS (SHA-256)
-Closed beta test, December 28, 2026
+Beta test, package of December 28, 2026 (evening), with add-on 1.6 beta 5
 
 THE ZIP YOU DOWNLOADED
 
 SecondScreenMeterApp.zip
-  57221f50096e5804d8090b8009fbedcadd7f7e82058f90c2d3790c035dbe6f2b
+  9dd2f41966a82f77a971cb0cf359b5c55a651a6ae0cdc1c6ebc928128c7bdbe9
 
 THE FILES INSIDE THE ZIP (each file has its own code, different from the zip)
 
@@ -15,6 +15,13 @@ WebView2Loader.dll
   1f278c2c6796ce1a08f8cc5fc90efbcc87c6136179287c9edf19946991ea429b
 
 arcdps_secondscreen.dll
+  4b29435052a2bdee1110e40daaaaa2a727b5f26ec6471f34a8d64819b5384afd
+
+EARLIER PACKAGE (also real, but older: please download the new one)
+
+SecondScreenMeterApp.zip, add-on 1.6 beta 4
+  57221f50096e5804d8090b8009fbedcadd7f7e82058f90c2d3790c035dbe6f2b
+arcdps_secondscreen.dll, 1.6 beta 4
   1aa25b16049951e0626d5c06d3ae2904258b0970324383037e1a151d026dcf0e
 
 HOW TO CHECK A FILE (always compare with the code under the same file name)
