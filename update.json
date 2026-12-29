@@ -1,8 +1,8 @@
 {
- "version": "2.0-beta.20",
- "sha256": "84dc7e018fb958e2337faf3260c45c2b148204086e84bf206a97626e712eb27a",
+ "version": "2.0-beta.21",
+ "sha256": "2239b36b65c6d2420d9054b3113cef9c3fe1ce36ea17c068f55406e076dbb771",
  "addon": "1.6b6",
  "notes": [
-  "Discord raid summary: the list shows every fight now, in its own message when there are too many"
+  "A double click on a tab no longer opens its menu: click Edit, or right-click the tab"
  ]
 }

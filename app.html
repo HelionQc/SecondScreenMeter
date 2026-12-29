@@ -145,6 +145,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 #ptabs .plus{flex:none;width:52px;padding:0;font-size:26px;color:var(--gold);border:1px dashed var(--edge)}
 #pick{position:fixed;z-index:70;inset:auto 0 0 0;margin:0 auto;max-width:640px;max-height:88dvh;overflow:auto;box-sizing:border-box;padding:18px 16px calc(16px + env(safe-area-inset-bottom));background:var(--p2);border:1px solid var(--edge);border-radius:18px 18px 0 0;box-shadow:0 -14px 50px #000d}#pick h2{margin:0;font-size:22px}#pick p{margin:4px 0 12px;color:var(--dim)}#pick>div{display:grid;gap:8px}#pick>div button{display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;border-radius:12px;background:var(--p3);border:1px solid var(--line)}#pick .on{border-color:var(--gold)}#pick span:not(.tile){flex:1;min-width:0}#pick b,#pick small{display:block}#pick small{color:var(--dim);font-size:14px;line-height:1.3}#pick em{font-style:normal;color:var(--gold);font-weight:700}#pick .main{width:100%;height:46px;margin-top:12px;font-size:17px}#pick button:disabled{opacity:.6}
 #pup{margin:0;padding:10px 14px;background:var(--g1);color:var(--gold);font-size:15px}
+#tabs .on .pen{padding:3px 10px;border:1px solid var(--edge);border-radius:7px;color:var(--ink)}#tabs .on .pen:hover{border-color:var(--gold);color:var(--gold);opacity:1}
 </style>
 <div id="rail"><nav id="railin" aria-label="Menu">
 <div class="railhead">TABS</div><div id="tabs"></div>
@@ -335,6 +336,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 21 (closed test)</h3>
+<ul><li>A double click on a tab no longer opens its menu. Click Edit on the open tab, or right-click any tab</li></ul>
 <h3>Beta 20 (closed test)</h3>
 <ul><li>Discord raid summary: the list now shows every fight. When there are too many for one message, the fights get their own message right after</li></ul>
 <h3>Beta 19 (closed test)</h3>
@@ -1231,7 +1234,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.20',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.21',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1329,9 +1332,12 @@ const drawn=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','s
 const GUESS=[[/main|default|principal/i,'swords'],[/heal|soin|support/i,'heart'],[/command|tag|lead|chef/i,'crown'],[/dps|damage|d[ée]g/i,'blade'],[/boon|buff/i,'star'],[/def|tank|mitig|block/i,'shield'],[/strip|corrupt|necro/i,'skull'],[/cc|control/i,'bolt'],[/team|squad|enem|guild/i,'people'],[/wvw|keep|siege|match/i,'tower'],[/stat|report|session|summary/i,'chart']],ANY=['target','flame','gem','compass','moon','pulse','flag','eye'];
 const iconOf=(n,L)=>L.icon||(GUESS.find(g=>g[0].test(n))||[])[1]||ANY[[...n].reduce((a,c)=>(a*31+c.codePointAt(0))%997,7)%ANY.length];
 function mark(k,n,tint,cls){const s=el('span',undefined,cls||'badge');if(k==='letters')s.textContent=[...n].slice(0,2).join('');else s.append(drawn(k));if(tint)s.style.setProperty('--t',tint);return s}
+let tabAt=0;
 function tabs(){
  $('tabs').replaceChildren(...Object.entries(store.layouts).map(([n,L])=>{const on=n===store.current,b=el('button',undefined,on?'on':'');b.append(mark(iconOf(n,L),n,L.tint),el('span',n));if(on)b.append(el('span','Edit','pen'));
-  b.title=n+(on?'. Click to change its name, icon or colour':'. Right-click to change it');if(on)b.setAttribute('aria-current','true');b.onclick=()=>{if(n!==store.current){store.current=n;save();build()}else editTab()};b.oncontextmenu=e=>{e.preventDefault();if(n!==store.current){store.current=n;save();build()}editTab()};return b}));
+  b.title=n+(on?'. Click Edit or right-click to change it':'. Right-click to change it');if(on)b.setAttribute('aria-current','true');// only Edit (or a right-click) opens the menu. The second click of a double click never does, nor does one right after opening the tab.
+  // From the keyboard, Enter on the open tab does
+  b.onclick=e=>{if(n!==store.current){store.current=n;tabAt=Date.now();save();build()}else if(e.detail===0||e.target.closest('.pen')&&e.detail<2&&Date.now()-tabAt>500)editTab()};b.oncontextmenu=e=>{e.preventDefault();if(n!==store.current){store.current=n;save();build()}editTab()};return b}));
  const plus=el('button'),m=el('span','+','badge plain');plus.append(m,el('span','New tab'));plus.onclick=()=>gallery();$('tabs').append(plus)}
 function newTab(){let i=Object.keys(store.layouts).length+1;while(store.layouts['Tab '+i])i++;const L=fresh();L.cards=true;Object.values(L.blocks).forEach(c=>c.hidden=true);store.layouts['Tab '+i]=L;store.current='Tab '+i;save();build();editTab(true)}
 function rename(old,n){n=n.trim().slice(0,40);if(n===old)return true;if(!n||n==='__proto__'||Object.hasOwn(store.layouts,n))return false;
