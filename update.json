@@ -1,9 +1,13 @@
 {
- "version": "2.0-beta.22",
- "sha256": "5bf904a04a5195bf5308e7e2c48b881ecc81a4084123fe5732166753d56062fe",
- "addon": "1.6b6",
+ "version": "2.0-beta.23",
+ "sha256": "2df31d394fba0412da345dc9a56d64b4979cbf22987584ef7a724d0c8c15d5ab",
+ "addon": "1.6b7",
  "notes": [
-  "Settings: a button that copies a problem report, without names or keys",
-  "Raid reports: hide the name of a player who asks, also in raids already online"
+  "Anonymous option for raid reports and Discord posts: only class and specialization, no names",
+  "Settings: check ArcDPS and Healing Stats, with help to install or update them",
+  "Look: choose between 10 fonts",
+  "A house marks your own world, with your current server when you point at it",
+  "Window names have an effect, and Name is white in every window",
+  "What's new is now called Patch notes"
  ]
 }

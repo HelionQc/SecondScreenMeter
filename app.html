@@ -151,6 +151,19 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 #keypanel.problem{width:min(560px,94vw);box-sizing:border-box}.problem textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;background:var(--p1);color:var(--ink);border:1px solid var(--edge)}.problem pre{margin:0 0 10px;max-height:34vh;overflow:auto;padding:10px 12px;border-radius:9px;background:var(--p1);color:var(--dim);font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
 .phone #foot{flex-wrap:wrap}.phone .helpme{width:100%;height:42px;margin-top:6px;font-size:15px}
 .phone #foot>span:not(.more){flex:1;min-width:0}#rephide{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+
+#fonts{display:grid;grid-template-columns:1fr 1fr;gap:7px}#fonts button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;height:auto;padding:7px 11px;min-width:0;overflow:hidden;font-size:17px;line-height:1.25;white-space:nowrap}#fonts small{color:var(--dim);font-size:14px}#fonts .on{border-color:var(--gold);color:var(--gold)}
+.addrow{display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:6px;border-radius:9px;background:var(--p3);border-left:3px solid #ffb84d}.addrow.good{border-left-color:#2fd488}.addrow>i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-weight:800;font-size:14px;background:#ffb84d;color:#1a1206;text-shadow:none}.addrow.good>i{background:#2fd488;color:#06170f}.addrow>div{flex:1;min-width:0}.addrow span{display:block;color:var(--dim);font-size:15px;line-height:1.3}.addrow button{flex:none;width:auto}
+.addhelp ol{margin:0 0 10px;padding-left:22px}.addhelp li{margin:9px 0;line-height:1.4}.addhelp li button{margin-left:4px}.addhelp p{color:var(--dim)}
+
+/* window names: theme colours, a soft glow, and a light that passes when a fight starts or the mouse comes by. It never runs all the time */
+.fx .bar{position:relative}.fx .bar::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(var(--gold),var(--gold2));box-shadow:0 0 9px color-mix(in srgb,var(--gold) 65%,transparent);opacity:1!important}
+.fx .bar b{flex:0 1 auto;margin-right:auto;padding:1px 0;letter-spacing:.35px;text-shadow:none;color:transparent;background:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%) 130% 0/250% 100% no-repeat,linear-gradient(95deg,color-mix(in srgb,var(--gold) 45%,#fff),var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 48%,transparent))}
+.fx.battle .bar b{animation:shine 1.5s ease-out}.fx .block:hover .bar b{animation:shine2 1.1s ease-out}
+@keyframes shine{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}@keyframes shine2{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.fx .bar b{animation:none!important}}@media (forced-colors:active){.fx .bar b{color:CanvasText;background:none;filter:none}}
+.myworld{white-space:nowrap;cursor:help}.house{width:1.08em;height:1.08em;margin-left:.32em;vertical-align:-.16em;fill:currentColor;stroke:#000;stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}.fx .house{filter:drop-shadow(0 0 4px currentColor)}
+.anon{align-items:center;gap:10px;margin:10px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px}.anon:has(:checked){border-color:var(--gold)}.anon small{display:block;color:var(--dim);line-height:1.3}
 </style>
 <div id="rail"><nav id="railin" aria-label="Menu">
 <div class="railhead">TABS</div><div id="tabs"></div>
@@ -166,7 +179,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <button data-p="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
 <div class="railgap"></div>
 <button id="guidelink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .3c0 1.7-2.5 2-2.5 3.7M12 17h.01"/></svg>Guide</button>
-<button id="version"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.6 6 .6-4.500 4 1.300 6-5.300-3.100-5.300 3.100 1.300-6-4.500-4 6-.6z"/></svg>What's new</button>
+<button id="version"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.6 6 .6-4.500 4 1.300 6-5.300-3.100-5.300 3.100 1.300-6-4.500-4 6-.6z"/></svg>Patch notes</button>
 <button id="pinrail"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg><span>Keep menu open</span></button>
 </nav></div>
 <div id="stage">
@@ -204,6 +217,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <h3 style="margin-top:0">Theme</h3><div id="themes"></div>
 <label id="mycolor">My own colour <input type="color" id="accent" value="#ffd166" style="width:44px;height:28px;padding:0;border:0;background:none"></label>
 <p>Class, team, win and loss colours stay the same in every theme.</p>
+<h3>Font</h3><div id="fonts"></div>
 <h3>Effects</h3><label><input type="checkbox" id="fxon">Class-coloured bars</label><label><input type="checkbox" id="moveon">Movement and glow effects</label>
 <p>Turn the effects off if the PC struggles during big fights.</p>
 <h3>Background</h3><div class="row"><button id="bgpick">Choose an image</button><button id="bgoff">Remove</button></div><input type="file" id="bgfile" accept="image/*" hidden>
@@ -212,23 +226,24 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <h3>Share fights</h3><p>Tick one fight to share it, or several for a raid summary.</p>
 <div class="row quick"><button>Last session</button><button>Last 4 h</button><button>All</button><button>None</button></div>
 <select class="lead" aria-label="Commander" title="Ticks every saved fight led by this commander"></select>
-<div id="flist" class="pick"></div><button class="main" id="dcshare" disabled>Preview and share</button>
+<div id="flist" class="pick"></div><label class="anon"><input type="checkbox"><span><b>Anonymous</b><small>No player names, only class and specialization. For reports and Discord posts.</small></span></label><button class="main" id="dcshare" disabled>Preview and share</button>
 <h3>What to include</h3><div class="pick" id="dcparts"></div>
 <label>Players per list <select id="dctop"><option>3</option><option>5</option><option>10</option></select></label>
 <h3>Automatic</h3><label><input type="checkbox" id="dcauto">Send each fight when it ends</label>
 <label>Skip fights under <select id="dcmin"><option value="15">15 s</option><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option></select></label>
-<p>Posts show your squad's names. Tell your guild before you turn this on. Fights without enemies are never sent.</p></section>
+<p class="named">Posts show your squad's names. Tell your guild before you turn this on, or choose Anonymous.</p><p>Fights without enemies are never sent.</p></section>
 <section class="panel" id="p-reports" hidden><h2>Raid reports</h2><p>Turn a raid into a web page with totals, every fight and every player.</p>
 <div class="row quick"><button>Last session</button><button>Last 4 h</button><button>All</button><button>None</button></div>
 <select class="lead" aria-label="Commander" title="Ticks every saved fight led by this commander"></select>
-<div id="rlist" class="pick"></div><button class="main" id="repgo" disabled>Preview and publish</button>
+<div id="rlist" class="pick"></div><label class="anon"><input type="checkbox"><span><b>Anonymous</b><small>No player names, only class and specialization. For reports and Discord posts.</small></span></label><button class="main" id="repgo" disabled>Preview and publish</button>
 <h3>Your GitHub page</h3><div id="repset" class="pick" style="gap:8px"></div>
-<label>Page name <input type="text" id="repsite" maxlength="60" style="flex:1;min-width:0"></label><h3>Names to hide</h3><p>If someone asks, their name becomes "Hidden player" in new reports and Discord posts.</p><div id="rephide" class="pick"></div><div id="reponline" class="pick"></div></section>
+<label>Page name <input type="text" id="repsite" maxlength="60" style="flex:1;min-width:0"></label><h3>Names to hide</h3><p>If someone asks, their name becomes "Hidden player" in new reports and Discord posts. Not needed while Anonymous is on.</p><div id="rephide" class="pick"></div><div id="reponline" class="pick"></div></section>
 <section class="panel" id="p-account" hidden><h2>API & smartphone</h2><button id="apikey">Game API key</button><p>For your kill total, world names, matchup and loot bags. The key stays on this PC.</p><button id="phone">Smartphone and tablet access</button><p>See the meter on a smartphone or tablet on your Wi-Fi.</p></section>
 <section class="panel" id="p-settings" hidden><h2>Settings</h2>
 <label class="apponly" title="The game must be in Windowed Fullscreen"><input type="checkbox" id="apptop">Always on top</label><button id="appfull">Full screen (F11)</button>
 <h3>My setup</h3><button id="backup">Save my setup to a file</button><button id="restore">Load a setup file</button><input type="file" id="restorefile" accept=".json" hidden><p>Tabs, windows, colours and background. Never your API key, Discord link or GitHub key.</p>
 <h3>Updates</h3><label><input type="checkbox" id="upauto">Look for updates when the meter starts</label><button id="upnow">Look now</button><p id="upstate"></p><button id="upgo" class="main" hidden></button>
+<h3>ArcDPS and Healing Stats</h3><div id="addonlist"></div><button id="addcheck">Check now</button><label><input type="checkbox" id="addauto">Check once a day and tell me</label>
 <h3>Something wrong?</h3><button id="problem">Copy a problem report</button><p>Version, settings and last errors, to paste to Helion. No names or keys.</p>
 <h3>Connection</h3><p id="state">Connecting...</p><p id="addon"></p>
 <h3>About</h3><p><b style="color:var(--gold)">Second Screen Meter</b>, made by <a href="https://github.com/HelionQc" target="_blank" rel="noopener"><b>Helion</b></a>. <span id="aboutv"></span></p><p>© 2026 Helion. Free, unofficial fan tool. Not made, approved or supported by ArenaNet, NCSOFT or ArcDPS. Use at your own risk.</p><p><a href="https://helionqc.github.io/SecondScreenMeter/legal.html" target="_blank" rel="noopener">Licence and privacy</a></p>
@@ -342,6 +357,9 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h2>Patch notes</h2>
+<h3>Beta 23 (closed test)</h3>
+<ul><li>Look: choose between ten fonts. Overlays, smartphones and tablets follow</li><li>Settings: checks if ArcDPS and Healing Stats are there, up to date, and if live stats sharing is on. If something is missing, it shows the steps and the official pages. It needs the add-on file 1.6 beta 7 once</li><li>Window names glow in the colours of your theme, and a light passes over them when a fight starts. Turn it off in Look, with the movement and glow effects</li><li>A house marks your own world, instead of "(yours)". Hold the mouse over it to see your current server</li><li>The "Name" heading is white in every window, unless you choose another colour yourself</li><li>Anonymous: one checkbox in Discord and in Raid reports. Nobody's name is shared, only the class and specialization. It can also remove the names from raids that are already online</li><li>This page is now called Patch notes</li></ul>
 <h3>Beta 22 (closed test)</h3>
 <ul><li>Something wrong? Settings has a button that copies a problem report: version, settings and last errors, without names or keys. On a smartphone or tablet it is at the bottom</li><li>Raid reports: hide the name of a player who asks. It works for new reports, for Discord posts, and for raids that are already online</li></ul>
 <h3>Beta 21 (closed test)</h3>
@@ -368,8 +386,6 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <ul><li>Spike damage: the most damage each player did within 1, 3, 5 or 10 seconds, when it happened, and their next spikes</li><li>Spike graph: one line for each of the top 3, 5 or 10 players</li><li>Squad spikes: the moments your whole squad hit hardest, and who did the most</li><li>My damage: your own graph and your skills, like clicking your name in ArcDPS</li><li>Raid reports have spike graphs for each fight, and Discord posts list the biggest spikes</li><li>Thanks to deltaconnected (ArcDPS) and Kappa322 (ArcDPS Healing Stats) added in Settings and on every report</li><li>Needs the add-on file 1.6 beta 4. The new windows are in the left menu, under Windows</li></ul>
 <h3>Beta 8 (closed test)</h3>
 <ul><li>Tabs have their own icon and colour: click the tab you are on to choose from 26 icons, change its name or delete it</li><li>Themes in Look: Helion Gold, Crimson Night, Frostbite, Emerald Grove, Violet Storm, Neon Pulse, Sunset Ridge, Deep Ocean, Rose Quartz, Carbon, or your own colour. Overlays follow the theme</li><li>Overlays look like the windows in the app: the background is see-through and the text stays solid (needs the new SecondScreenMeter.exe)</li><li>Raid reports and Discord: choose a commander, and only the fights they led are ticked</li><li>The see-through sliders show their percentage and go up to 100%</li><li>New About part in Settings, with who made the app, credits and the ArenaNet notice</li><li>Raid reports say more clearly that they are an unofficial fan site</li></ul>
-<h3>Coming</h3>
-<ul><li>Choosing fights by guild name or guild tag</li><li>Smartphone and tablet app (APK) after 2.0</li></ul>
 <h3>Beta 7 (closed test)</h3>
 <ul><li>Fixed: raid reports could not be made when the app was started with the game closed</li><li>Choosing fights: Last session works after the game was closed or restarted, and there is a new All button. Fights without enemies are left out</li><li>The Update button is now also in Settings, under Look now</li></ul>
 <h3>Beta 6 (closed test)</h3>
@@ -595,7 +611,8 @@ const file=name=>WIKI+'Special:FilePath/'+encodeURIComponent(name.replace(/ /g,'
 const COLS={'Barrier/s':'#ffe27a',Barrier:'#ffe27a','Barrier up*':'#ffe27a',
  Cleanses:'#c5f53c',Strips:'#ff8ad8','Hard CC':'#ff9f43',Interrupts:'#b39dff',
  'Down dmg*':'#ff8f8f','Down %':'#ff8f8f'};
-function tint(body){for(const table of body.querySelectorAll('table')){const rows=[...table.rows];if(!rows.length)continue;
+function tint(body,id){const own=cur().blocks[id].color!==BLOCKS[id].color;for(const table of body.querySelectorAll('table')){const rows=[...table.rows];if(!rows.length)continue;
+ if(!own&&rows[0].cells[0].textContent.trim()==='Name')rows[0].cells[0].style.color='#eeeeee';
  [...rows[0].cells].forEach((th,i)=>{const c=COLS[th.textContent];if(c)for(const r of rows)if(r.cells[i])r.cells[i].style.color=c})}}
 function paint(){if(!data)return;
  (data.classColors||[]).forEach((c,i)=>{if(c)CLASS_HEX[i]=c});   // ArcDPS's own class colours
@@ -605,7 +622,7 @@ function paint(){if(!data)return;
   const i=pic('c:'+cls+(api?'+':''),[file(cls+' icon small'),api]);if(!i)return;
   i.alt='';i.dataset.tip=cls;i.style.cssText='width:1.15em;height:1.15em;vertical-align:-0.22em;margin-right:5px';cell.prepend(i)};
  for(const [id,n] of Object.entries(nodes)){
-  tint(n.body);
+  tint(n.body,id);
   for(const th of n.body.querySelectorAll('th')){const label=th.textContent,info=INFO[label];
    if(info){th.dataset.tip=info[0].replace(' (effect)','')+': '+info[1];th.dataset.page=info[0];
     const i=pic(label,[file(info[0]),file(info[0].replace(' (effect)',''))]);
@@ -646,7 +663,7 @@ function sortTables(){
 document.addEventListener('pointerdown',e=>{const th=e.button===0&&e.target.closest&&e.target.closest('th[data-label]');if(!th)return;
  for(const [id,n] of Object.entries(nodes)){if(!n.body.contains(th))continue;const c=cur().blocks[id],label=th.dataset.label;
   c.sort=!c.sort||c.sort.label!==label?{label}:c.sort.back?undefined:{label,back:true};save();render()}});
-function render(){draw();drawApi();drawSpikes();sortTables();paint();lanes();fit()}
+function render(){draw();drawApi();drawSpikes();homes();sortTables();paint();lanes();fit()}
 function draw(){
  if(!data)return;
  const s=Math.max(data.ms/1000,1),scope=cur().scope,fmt=n=>Math.round(n).toLocaleString();
@@ -687,7 +704,7 @@ function draw(){
   data.feed.filter(i=>i.self||scope==='near'||(scope==='squad'&&i.squad)).forEach(i=>row([i.by||'Unknown',i.skill||'?',i.target||'?',dur(i.at,1)],'td',i.self?'self':''));
   nodes.feed.body.replaceChildren(t)}
  const teamOf=id=>{const c=colorName(id);
- const n=homeName(c)||c||(id?'Team '+id:'Unknown');return{name:n+(id===data.myTeam?' (yours)':''),color:HEX[NAMES.indexOf(c)]||''}};
+ const n=homeName(c)||c||(id?'Team '+id:'Unknown');return{name:n+(id===data.myTeam?HOME:''),color:HEX[NAMES.indexOf(c)]||''}};
  const teams={},classes={};
  for(const [team,prof,elite,done,taken,downed,killed,squad] of data.fighters){
   const t=teams[team]||(teams[team]={n:0,done:0,taken:0,downed:0,killed:0});t.n++;t.sq=(t.sq||0)+(squad||0);t.done+=done;t.taken+=taken;t.downed+=downed;t.killed+=killed;
@@ -996,7 +1013,7 @@ function drawApi(){
   if(sel)fill(sel,[['','My matchup'],...gw.ids.map(i=>[i,(i[0]==='1'?'NA tier ':'EU tier ')+i.slice(2)])],gw2.match);
   const m=gw.match;
   if(!m){say(n,gw.matchError||(!gw2.match&&!gw2.key?needKey+' Or choose a matchup in the list at the top of this window.':'Loading...'));continue}
-  const mine=matchColor(m,myTeam()),name=c=>(worldIn(m,c)||c[0].toUpperCase()+c.slice(1))+(c===mine?' (yours)':''),
+  const mine=matchColor(m,myTeam()),name=c=>(worldIn(m,c)||c[0].toUpperCase()+c.slice(1))+(c===mine?HOME:''),
    paintName=c=>{const x=el('span',name(c));x.style.color=HEX[COLORS.indexOf(c)];return x},all=skirmishes(m);
   if(id==='match'){
    const held=(c,type)=>(m.maps||[]).reduce((a,map)=>a+(map.objectives||[]).filter(o=>o.owner.toLowerCase()===c&&(!type||o.type===type)).length,0),
@@ -1248,7 +1265,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.22',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.23',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1311,7 +1328,7 @@ function theme(){const t=themeOf(ui.theme),s=document.documentElement.style;['--
  $('themes').replaceChildren(...[...Object.keys(THEMES),'own'].map(k=>{const t=themeOf(k),b=el('button',undefined,k===ui.theme?'on':'');b.setAttribute('aria-pressed',k===ui.theme);for(const [v,i] of [['--ta',1],['--ta2',2],['--tb',3],['--tr',4],['--tk',12],['--tl',8]])b.style.setProperty(v,t[i]);for(const c of ['r','d','x','y'])b.append(el('i',undefined,c));b.append(el('span',t[0]));b.onclick=()=>{ui.theme=k;keep('meterUi',ui);theme();tabs();if(k==='own')$('accent').focus()};return b}));
  $('accent').value=ui.accent;$('mycolor').hidden=ui.theme!=='own'}
 $('accent').oninput=()=>{ui.accent=$('accent').value;ui.theme='own';keep('meterUi',ui);const t=ownTheme(ui.accent);theme();tabs()};
-function takeTheme(g){if(!g)return;if(g.theme==='own'||Object.hasOwn(THEMES,g.theme))ui.theme=g.theme;if(HEXC.test(g.accent))ui.accent=g.accent;theme()}
+function takeTheme(g){if(!g)return;if(g.theme==='own'||Object.hasOwn(THEMES,g.theme))ui.theme=g.theme;if(HEXC.test(g.accent))ui.accent=g.accent;if(g.font)ui.font=fontOf(g.font);theme();useFont()}
 if(!(ui.theme==='own'||Object.hasOwn(THEMES,ui.theme)))ui.theme='gold';if(!HEXC.test(ui.accent))ui.accent='#ffd166';
 // ---- tabs: each has its own icon and colour
 const ICONS={
@@ -1413,7 +1430,7 @@ function overview(){
  requestAnimationFrame(()=>tug.firstChild.style.width=(ours+theirs?100*ours/(ours+theirs):50)+'%')}
 function headline(){if(data)$('clock').textContent=dur(data.ms||0,1);
  const b=$('live'),view=$('view').value,auto=autoShown&&autoShown.id===view,on=!offline&&!view&&watch.armed;
- b.className=on?'on':offline?'off':'';b.lastChild.textContent=offline?(remote?'NO CONNECTION':'GAME CLOSED'):on?'IN A FIGHT':auto?'FROM THE LOG':view?'SAVED FIGHT':'READY';
+ document.body.classList.toggle('battle',!!on);b.className=on?'on':offline?'off':'';b.lastChild.textContent=offline?(remote?'NO CONNECTION':'GAME CLOSED'):on?'IN A FIGHT':auto?'FROM THE LOG':view?'SAVED FIGHT':'READY';
  b.title=$('state').textContent;overview()}
 setInterval(headline,500);
 function scoreboard(kills,l,s){const b=$('kd'),kdr=(kills/Math.max(l.deaths,1)).toFixed(2),key=[kills,l.deaths,s.game===null].join();if(b.dataset.key===key)return;b.dataset.key=key;
@@ -1467,10 +1484,10 @@ function overlays(){if(!host)return;const want=Object.keys(nodes).filter(id=>cur
  for(const id of want)if(!ovOpen.has(id)){const c=cur().blocks[id];ovOpen.add(id);send('ovopen|'+id+'|'+Math.round(Math.min(c.w,900))+'|'+Math.round(Math.min(c.h,700))+'|'+BLOCKS[id].title)}}
 // overlays follow the theme too
 const skin=id=>{const t=themeOf(ui.theme),g=glassy(),a=g?1-ov.clear/100:1;return'<style>:root{--gold:'+t[1]+';--bg:'+t[3]+';--p1:'+t[4]+';--p2:'+t[5]+';--p3:'+t[6]+';--line:'+t[7]+';--k:'+t[11]+';--kb:'+t[12]+';--a:'+a.toFixed(2)+'}'+
- (g?'html,body{background:transparent!important}body{color:var(--ink)}body>.body,body>#b{box-sizing:border-box;background:var(--win);border:1px solid rgba(255,255,255,.1);border-radius:'+(ov.lock?12:0)+'px}.obar{display:flex;align-items:center;margin:-6px -9px 6px;padding:3px 12px;font-size:16px;font-weight:700;color:var(--ink);background:var(--winbar);border-bottom:1px solid #ffffff0f;border-radius:12px 12px 0 0}':'body{background:'+t[3]+'}')+'</style>'+(g&&ov.lock?'<div class="obar">'+BLOCKS[id].title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>':'')};
+ (g?'html,body{background:transparent!important}body{color:var(--ink)}body>.body,body>#b{box-sizing:border-box;background:var(--win);border:1px solid rgba(255,255,255,.1);border-radius:'+(ov.lock?12:0)+'px}.obar{display:flex;align-items:center;margin:-6px -9px 6px;padding:3px 12px;font-size:16px;font-weight:700;color:var(--ink);background:var(--winbar);border-bottom:1px solid #ffffff0f;border-radius:12px 12px 0 0}'+(ui.move?'.obar b{text-shadow:none;color:transparent;background:linear-gradient(95deg,'+mixc(t[1],'#ffffff',.45)+','+t[1]+' 45%,'+t[2]+');-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 1px #000)}':''):'body{background:'+t[3]+'}')+'</style>'+(g&&ov.lock?'<div class="obar"><b>'+BLOCKS[id].title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b></div>':'')};
 function feedOverlays(){for(const id of ovReady){const n=nodes[id],c=cur().blocks[id];if(!n)continue;const copy=n.body.cloneNode(true);
   for(const x of copy.querySelectorAll('button,select,input'))x.remove();
-  const m=JSON.stringify({color:c.color,size:c.size,html:skin(id)+copy.innerHTML});if(ovSent[id]!==m){ovSent[id]=m;send('ovdata|'+id+'|'+m)}}}
+  const m=JSON.stringify({color:c.color,size:c.size,html:skin(id)+fontFor(id)+copy.innerHTML});if(ovSent[id]!==m){ovSent[id]=m;send('ovdata|'+id+'|'+m)}}}
 setInterval(feedOverlays,400);
 $('popout').onclick=()=>{ovOpen.clear();ovReady.clear();if(!Object.keys(nodes).some(id=>cur().blocks[id].overlay))toast('First tick a window in the list above.');overlays();ovSettings()};
 $('ovoff').onclick=()=>{for(const c of Object.values(cur().blocks))c.overlay=false;save();build();refreshPanels()};
@@ -1580,7 +1597,7 @@ async function autoShare(id,fromLog){if(!dcOpt.auto||!dc.linked||dc.sent.has(id)
 const gh={repo:''},asking={};let askNo=0;
 const reps=saved('meterReports',{site:'Raid Reports',links:{}});
 const askGit=(method,path,body)=>new Promise(ok=>{const n=String(++askNo);asking[n]=ok;send('ghask|'+n+'|'+method+'|'+path+'|'+(body?JSON.stringify(body):''));setTimeout(()=>{if(asking[n]){delete asking[n];ok({status:0,body:null})}},60000)}).then(r=>{if(!(r.status>=200&&r.status<300||r.status===404&&method==='GET'))problem_('GitHub '+method+' answered '+r.status);return r});
-const setKey=ids=>{const s=[...ids].sort();return s[0]+'|'+s.length+'|'+s[s.length-1]},linkFor=ids=>{const l=reps.links[setKey(ids)]||(ids.length===1&&(reps.where||{})[ids[0]])||'';return l&&l.startsWith('https://')?l:''};
+const setKey=ids=>{const s=[...ids].sort();return s[0]+'|'+s.length+'|'+s[s.length-1]},linkFor=ids=>{const l=reps.links[setKey(ids)]||(ids.length===1&&(reps.where||{})[ids[0]])||'';return l&&l.startsWith('https://')?cleanLink(l):''};
 const pageOf=repo=>{const [o,n]=repo.split('/'),h=o.toLowerCase()+'.github.io';return'https://'+h+'/'+(n.toLowerCase()===h?'':n+'/')};
 const gitSays=s=>s===401?'GitHub does not accept this key. It may have expired.':s===403?'The key is not allowed to do this. It needs "Contents: Read and write".':s===404?'GitHub cannot find that repository, or the key has no access to it.':s===409||s===422?'The page changed at the same moment. Try again.':s===-1?'Link your GitHub page first.':'GitHub could not be reached. Check your connection.';
 const b64=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},unb64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
@@ -1612,13 +1629,13 @@ async function changeIndex(change,why){for(let i=0;;i++){const {sha,ix}=await re
 async function publish(d,ids,step){step('Checking your GitHub page...');const repo=gh.repo,info=await askGit('GET','');if(info.status!==200)throw info.status;
  const {ix}=await readIndex();if(ix.reports.some(x=>x.id===d.id)&&!confirm('A report that starts with this fight is already online. Replace it?'))return'';
  step('Sending the report...');await putFile('index.html',VIEWER,'Report page',true);await putFile('reports/'+d.id+'.json',JSON.stringify(d),'Report: '+d.title);await changeIndex(x=>{x.reports=x.reports.filter(y=>y.id!==d.id);x.reports.push(card_(d))},'List: '+d.title);
- const url=pageOf(repo)+'?report='+d.id;reps.links[setKey(ids)]=url;reps.where=reps.where||{};if(ids.length>1)for(const id of ids)reps.where[id]=url+'&fight='+id;for(const k of Object.keys(reps.where).sort().slice(0,-400))delete reps.where[k];for(const k of Object.keys(reps.links).slice(0,-100))delete reps.links[k];keep('meterReports',reps);return url}
+ markClean(d.id);const url=pageOf(repo)+'?report='+d.id;reps.links[setKey(ids)]=url;reps.where=reps.where||{};if(ids.length>1)for(const id of ids)reps.where[id]=url+'&fight='+id;for(const k of Object.keys(reps.where).sort().slice(0,-400))delete reps.where[k];for(const k of Object.keys(reps.links).slice(0,-100))delete reps.links[k];keep('meterReports',reps);return url}
 // GitHub needs a moment to put a page online
 async function whenLive(d,repo){for(let i=0;i<24;i++){try{const r=await fetch(pageOf(repo)+'reports/'+d.id+'.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer'});if(r.ok)return true}catch(e){}await new Promise(k=>setTimeout(k,8000))}return false}
 const fileOf=d=>VIEWER.replace('/*DATA*/null/*END*/',()=>JSON.stringify(d).replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,' '));
 async function openReport(ids){let list=[];
  const old=$('repbox');if(old)old.remove();const b=el('div'),top=el('div',undefined,'row'),t=el('input'),f=el('iframe'),go=el('button','Publish','main'),save_=el('button','Save as a file'),no=el('button','Close'),note=el('p'),id=[...ids].sort()[0];
- b.id='repbox';b.setAttribute('role','dialog');b.setAttribute('aria-label','Raid report');t.type='text';t.maxLength=80;t.setAttribute('aria-label','Title of the report');t.value=dc.lead&&new Set(ids.map(i=>i.slice(0,8))).size>1?'Raids with '+dc.lead:'Raid of '+new Date(+id.slice(0,4),id.slice(4,6)-1,+id.slice(6,8)).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ b.id='repbox';b.setAttribute('role','dialog');b.setAttribute('aria-label','Raid report');t.type='text';t.maxLength=80;t.setAttribute('aria-label','Title of the report');t.value=!anon()&&dc.lead&&new Set(ids.map(i=>i.slice(0,8))).size>1?'Raids with '+dc.lead:'Raid of '+new Date(+id.slice(0,4),id.slice(4,6)-1,+id.slice(6,8)).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
  f.setAttribute('sandbox','allow-scripts');f.title='Preview of the report';let d;const draw_=()=>{d=maskReport(raidData(list,t.value.trim()||'Raid'));f.srcdoc=fileOf(d)};no.onclick=()=>b.remove();go.disabled=save_.disabled=true;
  note.textContent='Opening...';top.append(t,go,save_,no);b.append(top,note,f);document.body.append(b);t.focus();
  try{const got=await load(ids,n=>note.textContent='Reading fight '+n+' of '+ids.length+'...');if(!b.isConnected)return;list=got.filter(f=>f.row.sum[1]);
@@ -1874,7 +1891,7 @@ async function editReport(x){const old=$('repbox');if(old)old.remove();const b=e
   c.onclick=()=>{drop.has(q.id)?drop.delete(q.id):drop.add(q.id);const o=drop.has(q.id);r.classList.toggle('out',o);c.textContent=o?'Undo':'Take out';c.setAttribute('aria-pressed',o);show_()};r.append(s,c);ls.append(r)});
  t.disabled=false;t.oninput=say;t.onchange=show_;show_();
  go.onclick=async()=>{const n=now_(),gone=[...drop],url=pageOf(gh.repo)+'?report='+d.id;b.classList.add('busy');go.disabled=true;note.textContent='Saving...';
-  try{await putFile('index.html',VIEWER,'Report page',true);await putFile('reports/'+d.id+'.json',JSON.stringify(n),gone.length?'Report: fights taken out':'Report: new title');await changeIndex(i=>{i.reports=i.reports.filter(y=>y.id!==d.id);i.reports.push(card_(n))},'List: '+n.title);
+  try{await putFile('index.html',VIEWER,'Report page',true);await putFile('reports/'+d.id+'.json',JSON.stringify(n),gone.length?'Report: fights taken out':'Report: new title');await changeIndex(i=>{i.reports=i.reports.filter(y=>y.id!==d.id);i.reports.push(card_(n))},'List: '+n.title);if(anon())markClean(d.id);
    if(gone.length){for(const k in reps.links)if(reps.links[k]===url)delete reps.links[k];for(const k of gone)if((reps.where||{})[k]&&reps.where[k].startsWith(url+'&'))delete reps.where[k];reps.links[setKey(n.fights.map(q=>q.id))]=url;keep('meterReports',reps)}
    b.remove();toast('Saved. The page follows in a minute or two.');reportsPanel(true)}
   catch(e){b.classList.remove('busy');say();note.textContent=gitSays(typeof e==='number'?e:0)}}}
@@ -1890,18 +1907,33 @@ const hideList=()=>(Array.isArray(reps.hide)?reps.hide:[]).filter(n=>typeof n===
 function masker(taken){const H=new Map(hideList().map(n=>[low(n),''])),used=[0,...taken.map(n=>+((String(n).match(/^Hidden player (\d+)$/)||[])[1]||0))];let i=Math.max(...used);
  const name=n=>{const k=low(n);if(!H.has(k))return n;if(!H.get(k))H.set(k,'Hidden player '+(++i));return H.get(k)};
  const text=t=>{for(const n of hideList().sort((a,b)=>b.length-a.length)){const at=String(t).toLowerCase().indexOf(low(n));if(at>=0)t=t.slice(0,at)+name(n)+t.slice(at+n.trim().length)}return t};return{name,text}}
-function maskReport(d){if(!d||!hideList().length)return d;const m=masker([...d.players.map(p=>p.name),...d.fights.map(f=>f.tag||'')]);
+// ---- Anonymous: nobody's name, only the class and specialization ("Firebrand 2"). One switch for reports and Discord posts
+const anon=()=>reps.anon===true;
+function noNames(people){const A=new Map,num=new Map,taken=new Set,tidy=c=>String(c||'?').split(',')[0].trim().replace('?','Unknown class'),mine=(n,c)=>n===c||(n.startsWith(c+' ')&&/^\d+$/.test(n.slice(c.length+1)));
+ for(const [n,c] of people){const k=tidy(c);if(!num.has(k))num.set(k,{n:0,all:new Set});num.get(k).all.add(n);if(mine(String(n),k)){A.set(n,n);taken.add(n)}}
+ for(const [n,c] of people){if(A.has(n))continue;const k=tidy(c),x=num.get(k);let t=k;if(x.all.size>1||taken.has(t))do t=k+' '+(++x.n);while(taken.has(t));taken.add(t);A.set(n,t)}
+ const real=[...A].filter(([a,b])=>a&&a!==b).sort((a,b)=>b[0].length-a[0].length);
+ return{name:n=>A.get(n)||'',text:t=>{if(!real.length)return t;const M=new Map(real.map(([a,b])=>[low(a),b]));return String(t).replace(new RegExp('(?<![\\p{L}\\p{N}])(?:'+real.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu'),x=>M.get(low(x))||x)}}}
+// a link must not lead to a report that still has the names
+const cleanLink=l=>!l||!anon()||(reps.clean||{})[(l.match(/[?]report=([\d-]+)/)||[])[1]]?l:'';
+function markClean(id){reps.clean=reps.clean||{};if(anon())reps.clean[id]=1;else delete reps.clean[id];for(const k of Object.keys(reps.clean).sort().slice(0,-300))delete reps.clean[k];keep('meterReports',reps)}
+function anonBoxes(){for(const b of document.querySelectorAll('.anon input')){b.checked=anon();b.onchange=()=>{reps.anon=b.checked;keep('meterReports',reps);anonBoxes();hidePanel(true)}}for(const x of document.querySelectorAll('.named'))x.hidden=anon()}
+function maskReport(d){if(!d)return d;if(anon()){const m=noNames(d.players.map(p=>[p.name,p.cls])),t=n=>n?m.name(n):'';
+  return{...d,players:d.players.map(p=>({...p,name:m.name(p.name)})),fights:d.fights.map(f=>f.tag?{...f,tag:t(f.tag)}:f),commander:t(d.commander),title:m.text(d.title)}}
+ if(!hideList().length)return d;const m=masker([...d.players.map(p=>p.name),...d.fights.map(f=>f.tag||'')]);
  const players=d.players.map(p=>({...p,name:m.name(p.name)})),fights=d.fights.map(f=>f.tag?{...f,tag:m.name(f.tag)}:f);return{...d,players,fights,commander:m.name(d.commander||''),title:m.text(d.title)}}
-function maskFights(list){if(!hideList().length)return list;const m=masker([]);return list.map(f=>({...f,data:{...f.data,tag:f.data.tag?m.name(f.data.tag):f.data.tag,players:f.data.players.map(p=>({...p,name:m.name(p.name)})),dist:(f.data.dist||[]).map(x=>[m.name(x[0]),...x.slice(1)])}}))}
+function maskFights(list){if(anon()){const m=noNames([...list].reverse().flatMap(f=>f.data.players.map(p=>[p.name,ELITE[p.elite]||PROF[p.prof]])));
+  return list.map(f=>({...f,data:{...f.data,tag:m.name(f.data.tag||''),players:f.data.players.map(p=>({...p,name:m.name(p.name)})),dist:(f.data.dist||[]).map(x=>[m.name(x[0]),...x.slice(1)])}}))}
+ if(!hideList().length)return list;const m=masker([]);return list.map(f=>({...f,data:{...f.data,tag:f.data.tag?m.name(f.data.tag):f.data.tag,players:f.data.players.map(p=>({...p,name:m.name(p.name)})),dist:(f.data.dist||[]).map(x=>[m.name(x[0]),...x.slice(1)])}}))}
 function hidePanel(force){const box=$('rephide'),now=document.activeElement;if(!box||(!force&&now&&now.tagName==='INPUT'&&box.contains(now)))return;   // somebody is typing there
  const L=hideList(),i=el('input'),add=el('button','Hide'),r=el('div',undefined,'row'),dl=el('datalist'),chips=el('div',undefined,'chips_');dl.id='hidenames';i.type='text';i.maxLength=40;i.placeholder='Character name';i.setAttribute('list','hidenames');i.setAttribute('aria-label','Name to hide');
  const set=l=>{reps.hide=l.slice(0,200);keep('meterReports',reps);hidePanel(true)};add.onclick=()=>{const n=i.value.trim();if(!n)return;if(!L.some(x=>low(x)===low(n)))set([...L,n]);else i.value=''};i.onkeydown=e=>{if(e.key==='Enter')add.onclick()};
  i.onfocus=async()=>{if(dl.childElementCount)return;const names=new Set(((data&&data.players)||[]).map(p=>p.name));for(const id of [...dc.picked].slice(0,60))try{const d=await get('/fight/'+id);for(const p of(d&&d.players)||[])names.add(p.name)}catch(e){}dl.replaceChildren(...[...names].filter(Boolean).sort().map(n=>{const o=el('option');o.value=n;return o}))};
  for(const n of L){const c=el('button',n+' \u00d7');c.title='Show this name again in new reports';c.onclick=()=>set(L.filter(x=>x!==n));chips.append(c)}
  r.append(i,add);box.replaceChildren(r,dl,chips);
- if(L.length&&gh.repo&&online&&online.length){const b=el('button','Hide '+(L.length===1?'this name':'these names')+' in my published raids too'),p=el('p');b.onclick=async()=>{b.disabled=true;try{const n=await hideOnline(s=>p.textContent=s);p.textContent=n?'Done. Changed in '+n+' raid'+(n===1?'':'s')+'. The page follows in a minute or two. GitHub still keeps the older versions in the repository\u2019s history.':'None of your published raids has '+(L.length===1?'this name':'these names')+'.'}catch(e){p.textContent=gitSays(typeof e==='number'?e:0)}b.disabled=false};box.append(b,p)}}
+ if((L.length||anon())&&gh.repo&&online&&online.length){const all=anon(),b=el('button',all?'Make my published raids anonymous too':'Hide '+(L.length===1?'this name':'these names')+' in my published raids too'),p=el('p');let sure=!all;b.onclick=async()=>{if(!sure){sure=true;b.textContent='Yes, remove every name';p.textContent='The names cannot come back on those raids, unless you publish them again.';return}b.disabled=true;try{const n=await hideOnline(s=>p.textContent=s);p.textContent=n?'Done. Changed in '+n+' raid'+(n===1?'':'s')+'. The page follows in a minute or two. GitHub still keeps the older versions in the repository\u2019s history.':all?'All your published raids are already anonymous.':'None of your published raids has '+(L.length===1?'this name':'these names')+'.'}catch(e){p.textContent=gitSays(typeof e==='number'?e:0)}b.disabled=false};box.append(b,p)}}
 async function hideOnline(step){const {ix}=await readIndex(),done=new Map;let i=0;
- for(const x of ix.reports){step('Reading raid '+(++i)+' of '+ix.reports.length+'...');const d=await readReport(x.id),m=maskReport(d);if(JSON.stringify(m)===JSON.stringify(d))continue;step('Changing raid '+i+' of '+ix.reports.length+'...');await putFile('reports/'+x.id+'.json',JSON.stringify(m),'Report: a name was hidden');done.set(x.id,card_(m))}
+ for(const x of ix.reports){step('Reading raid '+(++i)+' of '+ix.reports.length+'...');const d=await readReport(x.id),m=maskReport(d);if(JSON.stringify(m)===JSON.stringify(d)){if(anon())markClean(x.id);continue}step('Changing raid '+i+' of '+ix.reports.length+'...');await putFile('reports/'+x.id+'.json',JSON.stringify(m),'Report: a name was hidden');done.set(x.id,card_(m));if(anon())markClean(x.id)}
  if(done.size)await changeIndex(x=>{x.reports=x.reports.map(y=>done.get(y.id)||y)},'List: a name was hidden');return done.size}
 // ---- problem report: made here, shown first, copied by the person. Nothing is sent
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}const a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
@@ -1910,16 +1942,70 @@ async function problemText(){const u=navigator.userAgent,b=(u.match(/Edg\/([\d]+
  const shown=Object.entries(L.blocks).filter(([k,x])=>!x.hidden),logs=fightRows.filter(f=>f.log).length;
  return['Version '+APP_VERSION+', add-on '+((data&&data.v)||'unknown')+', '+(remote?'smartphone or tablet':web?'browser':'Windows app'),os+', '+(b?'Edge '+b:c?'Chrome '+c:'other browser')+', screen '+screen.width+'x'+screen.height+' at '+Math.round(devicePixelRatio*100)+'%, window '+innerWidth+'x'+innerHeight,
   'Game: '+(offline?'closed or no answer':'connected')+(watch.armed?', in a fight':'')+'. Refresh takes '+Math.round(loopMs)+' ms','Saved fights: '+fightRows.length+' ('+logs+' from logs). Full counts from logs: '+yes($('auto').checked),
-  'Tabs: '+Object.keys(store.layouts).length+'. Windows in this tab: '+(shown.map(x=>x[0]).join(', ')||'none')+'. Overlays: '+shown.filter(x=>x[1].overlay).length,'Theme '+ui.theme+', effects '+(document.body.classList.contains('fx')?'on':'off'),
-  ...(remote?[]:['Linked: Discord '+yes(dc.linked)+', GitHub '+yes(gh.repo)+', API key '+yes(gw2.key)]),'Last errors: '+(trouble.length?'':'none'),...trouble.map(x=>'  '+x)].join('\n')}
+  'Tabs: '+Object.keys(store.layouts).length+'. Windows in this tab: '+(shown.map(x=>x[0]).join(', ')||'none')+'. Overlays: '+shown.filter(x=>x[1].overlay).length,'Theme '+ui.theme+', font '+fontOf(ui.font)+', effects '+(document.body.classList.contains('fx')?'on':'off'),
+  ...(addState?['Healing Stats '+(addState.heal===1?addState.healver||'loaded':'not loaded')+', live sharing '+(addState.share===1?'on':addState.share===0?'off':'unknown')+', ArcDPS '+addState.arc]:[]),...(remote?[]:['Linked: Discord '+yes(dc.linked)+', GitHub '+yes(gh.repo)+', API key '+yes(gw2.key)]),'Last errors: '+(trouble.length?'':'none'),...trouble.map(x=>'  '+x)].join('\n')}
 async function problemBox(){const old=$('keypanel');if(old)old.remove();const x=el('div'),i=el('textarea'),pre=el('pre'),go=el('button','Copy','main'),no=el('button','Close'),t=await problemText();x.id='keypanel';x.className='problem';x.setAttribute('role','dialog');x.setAttribute('aria-label','Problem report');
  i.placeholder='What happened? What did you do just before?';i.maxLength=1200;i.rows=3;i.setAttribute('aria-label','What happened');pre.textContent=t;pre.tabIndex=0;no.onclick=()=>x.remove();
  go.onclick=async()=>{const all='Second Screen Meter: problem report\n'+(i.value.trim()?'What happened: '+i.value.trim()+'\n':'')+t;if(await copyText(all)){toast('Copied. Paste it to Helion on Discord.');x.remove()}else{pre.textContent=all;getSelection().selectAllChildren(pre);toast('Could not copy by itself. The text is selected: copy it by hand.')}};
  x.append(el('b','Problem report'),i,el('p','This is added below your text. No player names, no keys, no addresses. Nothing is sent: you copy it and paste it yourself.'),pre,go,no);document.body.append(x);i.focus()}
 if($('problem'))$('problem').onclick=problemBox;
+anonBoxes();
+// ---- font: ten that keep numbers in line. Only the chosen one is loaded, all of them while the list is open
+const FONTS={helion:['Helion (default)','Alegreya Sans'],inter:['Clean','Inter'],barlow:['Compact','Barlow Semi Condensed'],exo:['Futuristic','Exo 2'],oxanium:['Arcade','Oxanium'],nunito:['Rounded','Nunito'],atkinson:['Easy to read','Atkinson Hyperlegible'],alegreya:['Storybook','Alegreya'],mono:['Terminal','JetBrains Mono'],windows:['Windows','']};
+const fontOf=k=>Object.hasOwn(FONTS,k)?k:'helion',fontCss=k=>{k=fontOf(k);const n=FONTS[k][1];return(k==='helion'?"Menomonia,":'')+(n?"'"+n+"',":'')+"'Segoe UI',sans-serif"};
+const fontUrl=k=>'https://fonts.googleapis.com/css2?family='+FONTS[k][1].replace(/ /g,'+')+':wght@'+(k==='atkinson'?'400;700':k==='alegreya'?'400;500;700;800':'400;500;700')+'&display=swap';
+function loadFont(k){k=fontOf(k);if(k==='helion'||k==='windows'||$('font-'+k))return;const l=el('link');l.id='font-'+k;l.rel='stylesheet';l.href=fontUrl(k);document.head.append(l)}
+function useFont(){const k=fontOf(ui.font),b=document.body.style;loadFont(k);b.fontFamily=k==='helion'?'':fontCss(k);b.fontSizeAdjust=k==='helion'?'':'.48';for(const id in ovSent)delete ovSent[id];
+ for(const x of $('fonts').children){const on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}}
+// an overlay is a page of its own: it gets the font's address once, then the name with its colours
+const ovFont={};
+function fontFor(id){const k=fontOf(ui.font),css='<style>body,body>.body,body>#b{font-family:'+fontCss(k)+(k==='helion'?'':';font-size-adjust:.48')+'}</style>';if(ovSent[id]&&ovFont[id]===k||k==='helion'||k==='windows')return css;ovFont[id]=k;
+ return css+'<img alt="" src="data:," style="display:none" onerror="var d=this.ownerDocument,l=d.createElement(\'link\');l.rel=\'stylesheet\';l.href=\''+fontUrl(k).replace(/&/g,'&amp;')+'\';d.head.append(l)">'}
+function fontList(){const box=$('fonts');box.replaceChildren(...Object.entries(FONTS).map(([k,[n]])=>{const b=el('button');b.dataset.k=k;b.style.fontFamily=fontCss(k);if(k!=='helion')b.style.fontSizeAdjust='.48';b.append(el('span',n),el('small','Healing 1,893,458'));b.onclick=()=>{ui.font=k;keep('meterUi',ui);useFont();build();render()};return b}));
+ const p=box.closest('.panel');if(p)new MutationObserver(()=>{if(!p.hidden)Object.keys(FONTS).forEach(loadFont)}).observe(p,{attributes:true,attributeFilter:['hidden']})}
+// ---- ArcDPS and Healing Stats: looks whether they are there and up to date. Installing stays with the player, from the official pages
+const ARC='https://www.deltaconnected.com/arcdps/',HEAL='https://github.com/Krappa322/arcdps_healing_stats/releases/latest',num3=t=>{const m=String(t).match(/(\d+)\D+(\d+)(?:\D+(\d+))?/);return m?[+m[1],+m[2],+(m[3]||0)]:null},over=(a,b)=>{for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]>b[i];return false};
+let addState=null,healLatest=null;
+const arcDate=v=>{const m=String(v).match(/(20\d\d)(\d\d)(\d\d)/);return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):''};
+async function readAddons(){let a=null;try{const r=await fetch('/addons',{cache:'no-store'});a=JSON.parse(await r.text())}catch(e){}return a&&typeof a.heal==='number'?a:null}
+async function checkAddons(online_){let a=await readAddons();if(a&&online_){try{await fetch('/addons/check',{method:'POST',headers:{'X-Meter':'1'}})}catch(e){}
+  const latest=fetch('https://api.github.com/repos/Krappa322/arcdps_healing_stats/releases/latest',{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'}).then(r=>r.ok?r.json():null).then(j=>{healLatest=j&&num3(j.tag_name)}).catch(()=>{healLatest=null});
+  for(let i=0;i<30;i++){a=await readAddons();if(!a||a.arcnew!==2)break;await new Promise(r=>setTimeout(r,700))}await latest}
+ addState=a;drawAddons();return a}
+const healOld=a=>!!(a&&a.heal===1&&healLatest&&num3(a.healver)&&over(healLatest,num3(a.healver)));
+function addRows(a){const R=[],row=(good,name,text,label,act)=>R.push([good,name,text,label,act]);
+ if(!a){if(data&&data.v&&!offline)row(1,'ArcDPS','Detected. The rest of this check needs the newest add-on file.','Get it',()=>window.open(INSTALL,'_blank','noopener'));else row(0,'Not checked','Start the game first. If it is running and this does not change, ArcDPS is missing or does not load.','Install ArcDPS',()=>addHelp('arc'));return R}
+ const d=arcDate(a.arc);row(a.arcnew===1?0:1,'ArcDPS','Detected'+(d?', version of '+d:'')+'. '+(a.arcnew===1?'A newer version is available.':a.arcnew===0?'Up to date.':a.arcnew===2?'Checking...':a.arcnew===3?'It could not be compared with the newest one.':''),a.arcnew===1?'Update':a.arcnew===3?'Official page':'',()=>a.arcnew===3?window.open(ARC,'_blank','noopener'):addHelp('arc',true));
+ if(a.heal===1){row(healOld(a)?0:1,'Healing Stats','Detected'+(a.healver?', version '+a.healver:'')+'. '+(healOld(a)?'Version '+healLatest.join('.')+' is available.'+(a.auto===1?' It can update itself when the game starts.':''):healLatest?'Up to date.':''),healOld(a)?'Update':'',()=>addHelp('heal',true));
+  row(a.share===1?1:0,'Live stats sharing',a.share===1?'On. You see the healing of players who share too, and they see yours.':a.share===0?'Off. Without it, you only see your own healing.':'Not known yet. Make sure it is on.',a.share===1?'':'Show me how',()=>addHelp('share'));
+  if(a.log===0)row(0,'Healing in the logs','Off. Fight logs then have no healing.','Show me how',()=>addHelp('share'))}
+ else row(0,'Healing Stats',a.heal===2?'The file is there, but it is not loaded. Restart the game.':'Not found. Without it there are no healing numbers.',a.heal===2?'':'Install',()=>addHelp('heal'));
+ return R}
+function drawAddons(){const box=$('addonlist');if(box)box.replaceChildren(...addRows(addState).map(([good,name,text,label,act])=>{const r=el('div',undefined,'addrow'+(good?' good':'')),t=el('div');t.append(el('b',name),el('span',text));r.append(el('i',good?'\u2713':'!'),t);if(label){const b=el('button',label);b.onclick=act;r.append(b)}return r}))}
+function addHelp(what,update){const old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ol'),li=(...n)=>{const i=el('li');i.append(...n);l.append(i)},link=(t,u)=>{const b=el('button',t,'main');b.onclick=()=>window.open(u,'_blank','noopener');return b},no=el('button','Close');x.id='keypanel';x.className='addhelp';x.setAttribute('role','dialog');no.onclick=()=>x.remove();
+ const folder=()=>{if(offline||!addState)return'Open your Guild Wars 2 folder, the one that holds Gw2-64.exe.';const s=el('span','Open the folder where ArcDPS is: '),b=el('button','Open the folder');b.onclick=async()=>{let ok=false;try{ok=(await(await fetch('/addons/folder',{method:'POST',headers:{'X-Meter':'1'}})).text())==='ok'}catch(e){}if(!ok)toast('It could not be opened. Look for the folder that holds Gw2-64.exe.')};s.append(b);return s};
+ let title='Live stats sharing';
+ if(what==='share'){li('In the game, press Alt+Shift+T to open ArcDPS.');li('Open the Healing Stats options, called "Heal Stats Options".');li('Tick "enable live stats sharing" and "log healing to EVTC logs".');li('Change map once, so everyone in your squad is found.');
+  x.append(el('b',title),el('p','You only see the healing of players who turned this on too. Ask your squad to do the same.'),l,el('p','Healing Stats saves this when the game closes, so a change shows here after the next start.'))}
+ else{const arc=what==='arc',file=arc?'d3d11.dll':'arcdps_healing_stats.dll';title=(update?'Update ':'Install ')+(arc?'ArcDPS':'Healing Stats');
+  li('Download '+file+' from its official page: ',link(arc?'ArcDPS page':'Healing Stats page',arc?ARC:HEAL));li(folder());li('Close the game completely.');li((update?'Replace '+file+' in that folder':'Put '+file+' in that folder')+(arc?', next to Gw2-64.exe.':', next to the ArcDPS file (d3d11.dll).'));li('Start the game again, then press "Check now" here.');if(!arc&&!update)li('Turn on live stats sharing: ',(()=>{const b=el('button','Show me how');b.onclick=()=>addHelp('share');return b})());
+  x.append(el('b',title),el('p',arc?'ArcDPS reads the fight for this meter. It is made by deltaconnected.':'Healing Stats gives the healing and barrier numbers. It is made by Kappa322.'),l,el('p','The meter does not install it for you: its file is in use while the game runs, and this way you always get the real one from its maker.'))}
+ x.setAttribute('aria-label',title);x.append(no);document.body.append(x);no.focus()}
+$('addcheck').onclick=async()=>{const b=$('addcheck');b.disabled=true;b.textContent='Checking...';await checkAddons(true);b.disabled=false;b.textContent='Check now'};
+$('addauto').checked=ui.addons!==false;$('addauto').onchange=()=>{ui.addons=$('addauto').checked;keep('meterUi',ui)};
+// once a day, at the start: say it when something is old or missing
+async function dailyAddons(){let wait=60000;if(!offline){const day=new Date().toDateString();if(ui.addons!==false&&ui.addDay!==day){const a=await checkAddons(true);wait=6e5;if(a){ui.addDay=day;keep('meterUi',ui);wait=36e5;
+   const say=a.arcnew===1?'A newer ArcDPS is available. See Settings.':a.heal===0?'Healing Stats is not installed, so there are no healing numbers. See Settings.':a.share===0?'Live stats sharing is off in Healing Stats, so you only see your own healing. See Settings.':healOld(a)&&a.auto!==1?'A newer Healing Stats is available. See Settings.':'';if(say)toast(say)}}else{if(!addState)await checkAddons();wait=36e5}}
+ setTimeout(dailyAddons,wait)}
+// ---- a house for the player's own world, where it used to say "(yours)". The mark stands in the text until it is drawn
+const HOME='\uE000';
+function homes(){for(const root of [$('summary'),...['teams','match','skirm'].map(k=>nodes[k]&&nodes[k].body)]){if(!root||!root.textContent.includes(HOME))continue;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())if(w.currentNode.data.includes(HOME))L.push(w.currentNode);
+  for(const t of L){const x=t.data.split(HOME),out=[x[0]];for(const rest of x.slice(1)){const world=out.pop(),cut=world.lastIndexOf(': ')+1||world.lastIndexOf('\u00b7')+1,s=el('span',undefined,'myworld'),name=world.slice(cut).trim(),i=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    i.setAttribute('viewBox','0 0 24 24');i.setAttribute('class','house');i.setAttribute('role','img');i.setAttribute('aria-label','your world');p.setAttribute('d','M12 2.500L1.800 11.300l1.700 2L5 12v9.500h5.200v-6h3.600v6H19V12l1.500 1.300 1.700-2L18 7.700V3.800h-2.800v1.500z');i.append(p);s.append(name,i);s.dataset.tip='Current server: '+name;s.title='';out.push(world.slice(0,cut)+(cut?' ':''),s,rest)}t.replaceWith(...out)}}}
 // ---- smartphone and tablet: the same page, sent by the add-on over the home Wi-Fi. It can only look.
 // The PC hands over its tabs and theme (never a key), and a newer version loads by itself.
-const forPhone=()=>JSON.stringify({store:cleanStore(store),theme:ui.theme,accent:ui.accent,bars:ui.bars});
+const forPhone=()=>JSON.stringify({store:cleanStore(store),theme:ui.theme,accent:ui.accent,bars:ui.bars,font:fontOf(ui.font)});
 let phoneSent=null;
 async function phoneFeed(){let wait=5000;try{const r=await(await fetch('/phone-setup/id',{cache:'no-store'})).text();
  if(!r.startsWith('id:'))wait=60000;                  // an older add-on file, or the game is closed
@@ -1951,7 +2037,7 @@ function phoneBuild(){for(const [id,c] of Object.entries(cur().blocks)){c.rows=0
 async function phoneSync(){try{const [v,id]=(await(await fromPC('/phone')).text()).split('\n');
  if(/^\d+\.\d+/.test(v||'')&&v!==APP_VERSION){if(sessionStorage.getItem('meterReload')!==v){sessionStorage.setItem('meterReload',v);location.reload();return}}
  else if(id&&id!==mob.id&&!$('pick')){const s=JSON.parse(await(await fromPC('/setup')).text());if(s&&adopt(s.store,true)){mob.id=id;keepMob();
-   if(Object.hasOwn(THEMES,s.theme)||s.theme==='own')ui.theme=s.theme;if(/^#[0-9a-f]{6}$/i.test(s.accent))ui.accent=s.accent;ui.bars=s.bars!==false;keep('meterUi',ui);save();theme();phoneBuild();render()}}}catch(e){}
+   if(Object.hasOwn(THEMES,s.theme)||s.theme==='own')ui.theme=s.theme;if(/^#[0-9a-f]{6}$/i.test(s.accent))ui.accent=s.accent;ui.bars=s.bars!==false;ui.font=fontOf(s.font);useFont();keep('meterUi',ui);save();theme();phoneBuild();render()}}}catch(e){}
  setTimeout(phoneSync,8000)}
 // a newer version waits on GitHub: it is installed on the PC, this device can only look
 async function phoneNews(){try{const u=await(await fetch(RAW+'update.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'})).json(),n=$('pup');n.hidden=!(parts(u.version)&&newer(u.version,APP_VERSION));if(!n.hidden)n.textContent='Version '+String(u.version).slice(0,30)+' is ready. Click Update on the PC, and this device follows by itself.'}catch(e){}
@@ -1963,6 +2049,6 @@ function phoneStart(){document.body.classList.add('phone');document.title='Secon
  addEventListener('contextmenu',e=>{if(!e.target.closest||!e.target.closest('th[data-page]'))e.stopPropagation()},true);
  let mine=null;try{mine=JSON.parse(localStorage.getItem('meter'))}catch(e){}if(!adopt(mine)){mob.id='';adopt(starter())}
  const help=el('button','Something wrong? Copy a problem report','helpme');help.onclick=problemBox;$('foot').append(help);
- dressApp();theme();dress();phoneBuild();tick();loadIcons();matchLoop();syncNames();phoneSync();setTimeout(phoneNews,3000);setInterval(()=>no.hidden=!offline,700)}
-if(remote)phoneStart();else{dress();theme();build();appStart();tick();autoLoop();loadIcons();apiLoop();matchLoop();syncNames();phoneFeed()}
+ fontList();useFont();dressApp();theme();dress();phoneBuild();tick();loadIcons();matchLoop();syncNames();phoneSync();setTimeout(phoneNews,3000);setInterval(()=>no.hidden=!offline,700)}
+if(remote)phoneStart();else{fontList();useFont();drawAddons();setTimeout(dailyAddons,9000);dress();theme();build();appStart();tick();autoLoop();loadIcons();apiLoop();matchLoop();syncNames();phoneFeed()}
 </script>

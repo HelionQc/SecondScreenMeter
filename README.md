@@ -13,7 +13,7 @@
 Beta test version. It works, but you may find problems. There are two downloads for Windows 10 or 11, and you only need one:
 
 - **[Browser version](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterBrowser.zip)** (recommended, 0.6 MB): only the add-on file, no app. The meter opens in Edge or Chrome.
-- **[Windows app](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterApp.zip)** (1.1 MB): the app and the same add-on file. It has see-through overlays.
+- **[Windows app](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterApp.zip)** (1.2 MB): the app and the same add-on file. It has see-through overlays.
 
 ## What it does
 
@@ -26,7 +26,7 @@ Beta test version. It works, but you may find problems. There are two downloads 
 - **Discord posts** for one fight, a whole raid, or every fight automatically
 - **Setups**: 24 ready-made ones, six of them for smartphones and tablets, or save and share your own with a short code
 - **Profile**: builds, fashion and gear from the official API, with links to paste in the game's chat
-- **Your own look**: 10 themes or your own colour, tab icons, background image
+- **Your own look**: 10 themes, 10 fonts or your own colour, tab icons, background image
 
 ![Spike damage windows](img/spikes.webp)
 
@@ -51,7 +51,7 @@ If your antivirus blocks a file, leave it blocked and open an issue here. Do not
 - It only displays information: no key presses, no automation.
 - **Small delay:** live numbers run a little behind the game. The fuller counts come a few seconds after each fight. Raid reports and updates can take a minute or two to show up on GitHub.
 - Live numbers can miss players far from you. Reading the ArcDPS log after the fight corrects them.
-- Fights stay on your PC unless you publish or share them. Reports and posts show player names.
+- Fights stay on your PC unless you publish or share them. Reports and posts show player names, or only classes and specializations with the Anonymous option.
 - Player names in the pictures and the example are made up.
 - `app.html` and `update.json` are read by the Update button in the app and in the browser.
 
