@@ -1,0 +1,25 @@
+name: Report a problem
+description: Something does not work, looks wrong, or shows a wrong number
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for helping! This page is public: please do not write keys, passwords or other players' names."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you do just before?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details from the meter
+      description: In the meter, open Settings, then Report a problem. It fills this in for you.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you use it?
+      options: ["Browser version", "Windows app", "Smartphone or tablet"]

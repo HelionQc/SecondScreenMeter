@@ -1,0 +1,19 @@
+name: Suggest an idea
+description: A new window, a better layout, or anything you miss
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Small ideas count too. This page is public: please do not write keys, passwords or other players' names."
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When would you use it?
+      description: For example, during a raid, on your second screen
