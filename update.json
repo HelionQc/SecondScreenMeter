@@ -1,9 +1,8 @@
 {
- "version": "2.0-beta.17",
- "sha256": "30dd7dd6ff8f90bc68d163f8da088d6e23d5f5aeeea332de512781396c1aeff0",
+ "version": "2.0-beta.18",
+ "sha256": "be485a6fbe71c7f0ad019543bbc4de82764d1c9799904ec66c2096ff93e8fd6e",
  "addon": "1.6b3",
  "notes": [
-  "Less delay: in a fight, windows and overlays refresh about twice as often",
-  "A line at the bottom reminds everyone that live numbers run a little behind the game"
+  "When you pick a setup, the meter asks if the tab should take its name. Choose Yes, or No to write your own"
  ]
 }
