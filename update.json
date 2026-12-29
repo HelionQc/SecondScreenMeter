@@ -1,11 +1,8 @@
 {
- "version": "2.0-beta.19",
- "sha256": "7ca254f77cf6b219cd74069c38fb880f13462ee8769e6ee38385d3c43b5713d2",
+ "version": "2.0-beta.20",
+ "sha256": "84dc7e018fb958e2337faf3260c45c2b148204086e84bf206a97626e712eb27a",
  "addon": "1.6b6",
  "notes": [
-  "Smartphone and tablet view: the new design for small screens, with your tabs from the PC",
-  "Six setups made for smartphones and tablets, and a + button on the device to add them",
-  "One click updates everything: app, browser, smartphone and tablet",
-  "The smartphone and tablet view needs the new add-on file once"
+  "Discord raid summary: the list shows every fight now, in its own message when there are too many"
  ]
 }

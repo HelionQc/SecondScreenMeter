@@ -335,6 +335,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 20 (closed test)</h3>
+<ul><li>Discord raid summary: the list now shows every fight. When there are too many for one message, the fights get their own message right after</li></ul>
 <h3>Beta 19 (closed test)</h3>
 <ul><li>Smartphone and tablet view: the new design, made for a small screen, with your tabs and theme from the PC. It follows new versions by itself. Six ready-made setups are made for these screens: pick them on the PC, or press + on the device. It needs the add-on file 1.6 beta 6 once</li><li>One click updates everything: click Update in the app or in the browser, and the other views on this PC, smartphones and tablets follow</li></ul>
 <h3>Beta 18 (closed test)</h3>
@@ -1229,7 +1231,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.19',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.20',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1523,23 +1525,31 @@ function report(list,link){ // [{row,data}] newest first
   const seen=new Set(),when_=f=>n>1?when(f.row.id).slice(6)+' + ':'';add('Biggest spikes ('+ui.burst+' s)',all.sort((a,b)=>b[1][0]-a[1][0]).filter(x=>!seen.has(x[0])&&seen.add(x[0])).slice(0,dcOpt.top).map((x,i)=>(i+1)+'. '+plain(x[0])+'  '+short(x[1][0])+' at '+when_(x[2])+at_(x[1][1])).join('\n'));
   if(best)add('Squad spike ('+ui.burst+' s)',num(best[0][0])+'\nat '+when_(best[1])+at_(best[0][1]))}
  if(has('tag'))add(PARTS.tag,people.filter(p=>p.seen>ms*.3).sort((a,b)=>a.far/a.seen-b.far/b.seen).slice(0,dcOpt.top).map((p,i)=>(i+1)+'. '+plain(p.name)+'  '+num(p.far/p.seen)).join('\n'));
- if(n>1&&has('list')){const lines=[...list].reverse().map(f=>when(f.row.id).slice(6)+'  '+lost(f.row.sum)+'  '+f.row.sum[0]+' v '+f.row.sum[1]+'  ('+dur(f.row.ms,0)+')');add('Fights',lines.slice(0,24).join('\n')+(lines.length>24?'\nand '+(lines.length-24)+' more':''),false)}
+ // every fight, in blocks of at most 1000 characters: Discord allows 1024 in one
+ const blocks=[];if(n>1&&has('list')){const lines=[...list].reverse().map(f=>when(f.row.id).slice(6)+'  '+lost(f.row.sum)+'  '+f.row.sum[0]+' v '+f.row.sum[1]+'  ('+dur(f.row.ms,0)+')');
+  let from=0,text='';const cut=to=>{blocks.push({name:'Fights '+(from+1)+' to '+to,value:text,inline:false});from=to;text=''};lines.forEach((l,i)=>{if(text&&text.length+l.length+1>1000)cut(i);text+=(text?'\n':'')+l});cut(n);if(blocks.length===1)blocks[0].name='Every fight'}
  const one=lost(list[0].row.sum),good=n>1?won>=bad:one!=='Lost',ids=list.map(f=>f.row.id).sort();
  const e={title:n>1?'Raid summary: '+won+' won, '+bad+' lost':quiet(list[0].row.sum)?'Fight with no downs':'Fight '+one.toLowerCase(),color:good?0x2fd488:0xff5555,
   description:(lead?'Commander: '+plain(lead[0])+'\n':'')+when(ids[0])+(n>1?' to '+when(ids[n-1]):''),fields,footer:{text:'Second Screen Meter'+(list.some(f=>!f.row.log)?' \u00b7 live count, may miss players':'')+' \u00b7 * = estimated'}};
  if(link){e.url=link;e.description+='\n[Full report]('+link+')'}
  // Discord refuses posts over 6000 characters
  const size=()=>JSON.stringify([e.title,e.description,e.footer.text,...fields.map(f=>f.name+f.value)]).length;while(size()>5600&&fields.length>3)fields.pop();
- return{username:'Second Screen Meter',allowed_mentions:{parse:[]},embeds:[e]}}
+ const post=x=>({username:'Second Screen Meter',allowed_mentions:{parse:[]},embeds:[x]}),len=b=>b.name.length+b.value.length+60;
+ // the whole list stays together: with the summary when it fits, else in a post of its own
+ if(fields.length+blocks.length<=25&&size()+blocks.reduce((l,b)=>l+len(b),0)<=5600)fields.push(...blocks.splice(0));
+ const body=post(e),more=[];
+ while(blocks.length){const f=[];let l=300;while(blocks.length&&l+len(blocks[0])<=5600){l+=len(blocks[0]);f.push(blocks.shift())}more.push(post({title:more.length?'Fights (continued)':'Fights: '+won+' won, '+bad+' lost',color:e.color,fields:f,footer:{text:'Second Screen Meter'}}))}
+ if(more.length)body.more=more;return body}
 const deliver=body=>new Promise(ok=>{const n=String(++sendNo);waiting[n]=ok;send('dcsend|'+n+'|'+JSON.stringify(body));setTimeout(()=>{if(waiting[n]){delete waiting[n];ok(0)}},25000)});
 const result=(s,fine)=>s>=200&&s<300?fine:s===429?'Discord asks to slow down. Try again in a minute.':s===401||s===404?'Discord no longer knows this link. Make a new webhook and save it again.':s===-1?'Link your Discord channel first.':'Discord could not be reached. Check your connection.';
 const load=async(ids,step)=>{const out=[];let n=0;for(const id of ids){if(step)step(++n);const row=fightRows.find(f=>f.id===id),d=await get('/fight/'+id);if(row&&row.sum&&d&&d.players)out.push({row,data:d})}return out.sort((a,b)=>a.row.id<b.row.id?1:-1)};
 async function preview(ids){const list=await load(ids);if(!list.length){toast('That fight could not be read.');return}
- const old=$('dcbox');if(old)old.remove();const link=linkFor(ids),body=report(list,link),e=body.embeds[0],b=el('div'),m=el('div',undefined,'emb'),f=el('div',undefined,'ef'),unesc=t=>t.replace(/\\([\\*_~`|>#[\]()])/g,'$1');b.id='dcbox';b.setAttribute('role','dialog');b.setAttribute('aria-label','Share on Discord');
- m.style.setProperty('--c','#'+e.color.toString(16).padStart(6,'0'));m.append(el('h4',e.title),el('p',unesc(link?e.description.slice(0,e.description.lastIndexOf('\n')):e.description)));if(link){const l=el('a','Full report');l.href=link;l.target='_blank';l.rel='noopener';m.append(l)}for(const x of e.fields){const d=el('div',undefined,x.inline?'':'wide');d.append(el('b',x.name),unesc(x.value));f.append(d)}m.append(f,el('footer',e.footer.text));
+ const old=$('dcbox');if(old)old.remove();const link=linkFor(ids),{more=[],...body}=report(list,link),posts=[body,...more],b=el('div'),all=el('div',undefined,'embs'),unesc=t=>t.replace(/\\([\\*_~`|>#[\]()])/g,'$1');b.id='dcbox';b.setAttribute('role','dialog');b.setAttribute('aria-label','Share on Discord');
+ for(const e of posts.map(p=>p.embeds[0])){const m=el('div',undefined,'emb'),f=el('div',undefined,'ef');m.style.setProperty('--c','#'+e.color.toString(16).padStart(6,'0'));m.append(el('h4',e.title));if(e.description)m.append(el('p',unesc(link?e.description.slice(0,e.description.lastIndexOf('\n')):e.description)));if(e.url){const l=el('a','Full report');l.href=link;l.target='_blank';l.rel='noopener';m.append(l)}for(const x of e.fields){const d=el('div',undefined,x.inline?'':'wide');d.append(el('b',x.name),unesc(x.value));f.append(d)}m.append(f,el('footer',e.footer.text));all.append(m)}
  const r=el('div',undefined,'row'),go=el('button','Send to Discord','main'),no=el('button','Cancel');no.onclick=()=>b.remove();go.disabled=!dc.linked;
- go.onclick=async()=>{go.disabled=true;go.textContent='Sending...';const s=await deliver(body);toast(result(s,'Shared on Discord.'));if(s>=200&&s<300){for(const id of ids)markSent(id);b.remove()}else{go.disabled=false;go.textContent='Send to Discord'}};
- r.append(go,no);b.append(el('h2','This is what Discord will show'),m);if(!dc.linked)b.append(el('p','Link your channel first: left menu > Discord.'));b.append(r);document.body.append(b);go.focus()}
+ go.onclick=async()=>{go.disabled=true;go.textContent='Sending...';let s=0,first=true;while(posts.length){if(!first)await new Promise(r=>setTimeout(r,800));first=false;s=await deliver(posts[0]);if(!(s>=200&&s<300))break;posts.shift();for(const id of ids)markSent(id)}
+  if(!posts.length){toast('Shared on Discord.');b.remove()}else{toast(result(s,''));go.disabled=false;go.textContent=posts.length<=more.length?'Send the rest':'Send to Discord'}};
+ r.append(go,no);b.append(el('h2','This is what Discord will show'+(more.length?', in '+posts.length+' posts':'')),all);if(!dc.linked)b.append(el('p','Link your channel first: left menu > Discord.'));b.append(r);document.body.append(b);go.focus()}
 $('dcshare').onclick=()=>preview([...dc.picked]);
 const markSent=id=>{dc.sent.add(id);keep('meterDcSent',{ids:[...dc.sent].slice(-300)})};
 // automatic: once per fight, from its log when "Full counts from logs" is on
