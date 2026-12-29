@@ -6,6 +6,10 @@
 
 ![The meter with damage, healing, boons, cleanses and strips](img/app-gold.webp)
 
+[**▶ Play the 41 second video**](https://helionqc.github.io/SecondScreenMeter/#video)
+
+[<img src="img/preview.gif" width="300" alt="Preview of the video: damage, healing, spikes, saved fights, themes and the smartphone view">](https://helionqc.github.io/SecondScreenMeter/#video)
+
 **[Visit the page](https://helionqc.github.io/SecondScreenMeter/)** · **[Example raid report](https://helionqc.github.io/SecondScreenMeter/example/)**
 
 ## Status
