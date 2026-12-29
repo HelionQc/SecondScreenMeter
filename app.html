@@ -73,7 +73,7 @@ textarea{font:inherit;font-size:14px;background:var(--p3);color:var(--ink);borde
 .team .n{font-size:40px;line-height:40px;font-weight:800;color:var(--c)}.team .who{min-width:0;font-size:16px;font-weight:700;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .team dl{display:flex;gap:14px;margin:2px 0 0;font-size:15px}.team.them dl{justify-content:flex-end}.team dl div{display:flex;gap:5px;align-items:baseline}.team dt{color:var(--dim);font-size:13px}.team dd{margin:0;font-weight:700}
 #verdict{text-align:center;min-width:120px;font-weight:800;font-size:22px;line-height:24px}#verdict small{display:block;font-size:13px;line-height:16px;font-weight:500;color:var(--dim)}#verdict select{font-size:13px;padding:1px 4px;margin-top:3px}
-#tug{grid-column:1/-1;position:relative;height:9px;border-radius:6px;overflow:hidden;background:var(--tc,#ff6464);box-shadow:inset 0 0 0 1px #0008}#tug i{position:absolute;inset:0 auto 0 0;width:50%;background:var(--uc,#2fd488)}.fx #tug i{transition:width .6s ease}#tug::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff9}
+#tug{grid-column:1/-1;position:relative;height:9px;border-radius:6px;overflow:hidden;background:var(--tc,#ff6464);box-shadow:inset 0 0 0 1px #0008}#tug i{position:absolute;inset:0 auto 0 0;width:50%;background:var(--uc,#2fd488)}.fx #tug i{transition:width .3s ease}#tug::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff9}
 #tug.even{background:#39445a}#tug.even i{background:#39445a}
 #kd{display:grid;grid-template-columns:repeat(3,auto);gap:0 18px;justify-content:end;text-align:right}#kd b{display:block;font-size:30px;line-height:32px;font-weight:800}#kd small{color:var(--dim);font-size:13px}#kd span{grid-column:1/-1;color:var(--dim);font-size:13px}
 #strip{flex:none;display:flex;align-items:center;gap:18px;min-height:30px;padding:0 18px;background:var(--p1);border-bottom:1px solid var(--line);font-size:16px;overflow:hidden}
@@ -118,6 +118,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 
 .edmid{flex:1;min-height:0;display:flex;gap:12px}#repbox .edmid iframe{flex:1;min-width:0}.edlist{flex:0 0 320px;overflow:auto}.edrow{display:flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:5px;background:var(--p3);border-radius:8px}.edrow>div{flex:1;min-width:0}.edrow small{display:block;color:var(--dim)}.edrow.out>div{opacity:.5;text-decoration:line-through}.edrow .gw{color:#2fd488}.edrow .gl{color:#ff7a7a}#repbox.busy .edmid,#repbox.busy input{pointer-events:none;opacity:.6}.newlook{margin:0 0 10px}.newlook button{width:100%}.newlook p{margin:5px 0 0;color:var(--dim)}
 @media (max-width:900px){.edmid{flex-direction:column}.edlist{flex:0 0 38%}}
+
+#foot{flex:none;display:flex;align-items:center;gap:8px;height:24px;padding:0 18px;background:var(--p1);border-top:1px solid var(--line);color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden}#foot b{color:var(--gold)}#foot svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (max-width:760px){#foot .more{display:none}}
 </style>
 <div id="rail"><nav id="railin" aria-label="Menu">
 <div class="railhead">TABS</div><div id="tabs"></div>
@@ -145,6 +147,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </header>
 <div id="strip"><div id="summary"></div><button id="update" hidden></button><span class="note">* = estimated</span></div>
 <div id="area"></div>
+<footer id="foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.5 20h19zM12 10v5M12 17.6v.1"/></svg><span><b>Small delay:</b> live numbers run a little behind the game.</span><span class="more">Fuller counts come a few seconds after each fight, from the ArcDPS log.</span></footer>
 </div>
 <section class="panel" id="p-fights" hidden><h2>Fights</h2>
 <button id="reset">End fight and save</button>
@@ -306,6 +309,8 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 </div>
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
+<h3>Beta 17 (closed test)</h3>
+<ul><li>A line at the bottom reminds everyone that live numbers run a little behind the game</li><li>That delay is shorter now: in a fight, the windows and overlays refresh about twice as often. When you use the mouse on the meter, it slows down a little so nothing moves away while you click</li></ul>
 <h3>Beta 16 (closed test)</h3>
 <ul><li>The browser version now has the same design as the app, at localhost:8317, and the same Update button: one click, no files to move. It needs the add-on file 1.6 beta 5 once</li><li>The old 1.5 page is still there for now, at localhost:8317/old</li></ul>
 <h3>Beta 15 (closed test)</h3>
@@ -328,7 +333,7 @@ tr.lane{background-image:linear-gradient(90deg,var(--k1),var(--k2));background-r
 <ul><li>Raid reports: the report window opens at once and says what it is doing, or what went wrong</li><li>The button is now called Preview and publish</li></ul>
 <h3>Beta 5 (closed test)</h3>
 <ul><li>Update button: shows what is new, then updates the app in one click</li><li>The Windows app now takes its design from the add-on, so updates only replace one file</li><li>A full GitHub guide for raid reports</li></ul>
-<h3>Edge version (no app file needed)</h3>
+<h3>Browser version (no app file needed)</h3>
 <ul><li>The add-on now also holds the new design, at localhost:8317/app. Edge can show it in its own window, with Discord and raid reports</li></ul>
 <h3>App 2.0, beta 3 (closed test)</h3>
 <ul><li>Raid reports: every fight has its own page, with Previous, Next and a list to jump between fights</li><li>A single fight shared on Discord links straight to its page when its raid is published</li></ul>
@@ -734,12 +739,12 @@ function totals(which=period){
   // the same rule AxiBridge uses: who had more downs and deaths
   if(sd+sk+ed+ek===0||ed+ek>sd+sk)t.won++;else t.lost++}
  return t}
-async function show(){
+async function show(live){
  const id=$('view').value,d=await get(id?'/fight/'+id:'/data');
- if(!d||id!==$('view').value)return;data=d;if(!id)watchLive(d);
+ if(!d||id!==$('view').value||(live&&held&&Date.now()-held<3000))return;data=d;if(!id)watchLive(d);
  if(!id&&d.kills!==undefined){gw.live={kills:d.kills,deaths:d.deaths,session:d.session};baseline()}
  $('state').textContent=id?(autoShown&&autoShown.id===id?'Full counts from the log. Live comes back when the next fight starts.':'Looking at a saved fight. Choose Live to go back.'):'Connected. Events: '+d.events+' | boons: '+d.boonEvents+' | healing: '+d.healEvents+' | CC: '+d.ccEvents+' | downs: '+d.downs;
- render();
+ render();if(live)feedOverlays();
 }
 $('view').onchange=()=>{autoShown=null;show().catch(()=>{})};
 // after each fight: read the new log, show it, and go back to live when the next fight starts
@@ -757,21 +762,29 @@ async function autoImport(){
    let r;
    try{const body=await unzip(await(await logFetch('/oldlog/'+i)).blob()),m=name.match(/\d{8}-\d{6}/);
     r=await(await fetch('/import/'+(m?m[0]:'0'),{method:'POST',headers:{'X-Meter':'1'},body})).text()}
-   catch(e){if(tries>3)seen.add(name);continue}
+   catch(e){if(tries>7)seen.add(name);continue}
    if(r.startsWith('You are in a fight'))break;
    seen.add(name);if(earlier.has(name))await new Promise(done=>setTimeout(done,700));
    if(r.startsWith('OK ')&&!earlier.has(name)&&(!$('view').value||(autoShown&&$('view').value===autoShown.id))){
     const id=r.slice(3),now=sig(await get('/data'));listed='';await fights();autoShown={id,sig:now};$('view').value=id;await show()}}}}
-async function autoLoop(){try{await autoImport()}catch(e){}setTimeout(autoLoop,4000)}
+async function autoLoop(){try{await autoImport()}catch(e){}setTimeout(autoLoop,!watch.armed&&Date.now()-watch.at<60000||watch.armed&&Date.now()-watch.at>2500?2000:4000)}
 try{$('auto').checked=localStorage.getItem('meterAuto')!=='0'}catch(e){$('auto').checked=true}
 $('auto').onchange=()=>{try{localStorage.setItem('meterAuto',$('auto').checked?'1':'0')}catch(e){}primed=false;seen.clear();earlier.clear();
  if(!$('auto').checked&&autoShown&&$('view').value===autoShown.id){$('view').value='';autoShown=null}};
-async function tick(){
- try{await fights();
+// the live numbers come first, and the list of fights beside them once a second, so it never holds them up.
+// Four times a second in a fight; twice when nothing happens or while the mouse is used here; slower by itself on a slow PC.
+let listAt=0,listing=null,mouseAt=0,held=0;
+for(const k of ['pointermove','wheel','keydown'])addEventListener(k,()=>mouseAt=Date.now(),{passive:true,capture:true});
+addEventListener('pointerdown',()=>held=mouseAt=Date.now(),true);for(const k of ['pointerup','pointercancel','blur'])addEventListener(k,()=>held=0,true);
+async function tick(){const t0=performance.now();let spent=0;
+ try{
   if(autoShown&&$('view').value===autoShown.id&&sig(await get('/data'))!==autoShown.sig){autoShown=null;$('view').value=''}
-  if(!$('view').value)await show();else if(offline)$('state').textContent='The game is closed. You can look at saved fights.'}
- catch(e){$('state').textContent='The game is closed. You can look at saved fights.'}
- setTimeout(tick,offline?2500:500);
+  if(!$('view').value)await show(true)}
+ catch(e){}
+ spent=performance.now()-t0;
+ if(!listing&&(offline||Date.now()-listAt>=1000)){listAt=Date.now();listing=fights().catch(()=>{}).finally(()=>listing=null)}
+ if(offline){await listing;$('state').textContent='The game is closed. You can look at saved fights.'}
+ const quick=watch.armed&&Date.now()-mouseAt>2000;setTimeout(tick,offline?2500:Math.min(Math.max(quick?250:500,spent*6),2000));
 }
 // background picture and see-through windows: kept in this browser, the same on every tab
 let look={clear:0,dim:30},bg='';
@@ -1186,7 +1199,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.16',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.17',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1605,6 +1618,8 @@ function appStart(){if(document.body.classList.contains('web')){$('keyplace').te
  dressApp();ovSettings();if(up.auto)setTimeout(lookForUpdate,4000);send('ready')
  // the old default put "Distance from tag" on top of "Boon production"
  for(const L of Object.values(store.layouts)){const d=L.blocks.dist;if(d&&d.x===1720&&d.y===480)d.x=1830}
+ // the line at the bottom took 25 px: windows that ended just there are made that much shorter, once
+ if(!firstRun&&!ui.foot)setTimeout(()=>{const H=$('area').clientHeight;for(const L of Object.values(store.layouts))for(const b of Object.values(L.blocks)){const o=b.y+b.h-H;if(o>0&&o<=25&&b.h-o>=120)b.h-=o}save();build();render();ui.foot=1;keep('meterUi',ui)},3000);else{ui.foot=1;keep('meterUi',ui)}
  if(firstRun)arrange();else save()}
 for(const l of document.querySelectorAll('#guide a[href^="#"]'))l.onclick=e=>{e.preventDefault();$(l.hash.slice(1)).scrollIntoView()};
 // ---- ready-made setups, your own, and sharing one as a short text

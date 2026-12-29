@@ -45,6 +45,7 @@ If your antivirus blocks a file, leave it blocked and open an issue here. Do not
 ## Good to know
 
 - It only displays information: no key presses, no automation.
+- **Small delay:** live numbers run a little behind the game. The fuller counts come a few seconds after each fight. Raid reports and updates can take a minute or two to show up on GitHub.
 - Live numbers can miss players far from you. Reading the ArcDPS log after the fight corrects them.
 - Fights stay on your PC unless you publish or share them. Reports and posts show player names.
 - Player names in the pictures and the example are made up.

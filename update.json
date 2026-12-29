@@ -1,9 +1,9 @@
 {
- "version": "2.0-beta.16",
- "sha256": "a99cb16095135932a0457c32359a1ed4839036c423a2cfda8b3c1250733c18c6",
+ "version": "2.0-beta.17",
+ "sha256": "30dd7dd6ff8f90bc68d163f8da088d6e23d5f5aeeea332de512781396c1aeff0",
  "addon": "1.6b3",
  "notes": [
-  "The browser version has the same design as the app now, and updates with one click too",
-  "Browser users need the new add-on file from the download page once. App users need nothing else"
+  "Less delay: in a fight, windows and overlays refresh about twice as often",
+  "A line at the bottom reminds everyone that live numbers run a little behind the game"
  ]
 }
