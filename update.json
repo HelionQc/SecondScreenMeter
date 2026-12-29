@@ -1,13 +1,11 @@
 {
- "version": "2.0-beta.26",
- "sha256": "e4f078900b808b7238389da7b858a66408fbffa00919bc1698bca6c2d884e635",
- "addon": "1.6b8",
+ "version": "2.0-beta.27",
+ "sha256": "d0bc34a3b3223c3335439c792d50654249a45eccf86686833b8b30e3a7c4fe31",
+ "addon": "1.6b9",
  "notes": [
-  "Gold, silver and bronze for the best three of each window",
-  "New window: damage taken (needs the add-on file 1.6 beta 8 once)",
-  "Look: window contour with ten styles, off until you tick it",
-  "Right-click the line on top to choose what it shows",
-  "Setups: Most Important, and My Damage",
-  "Settings: report a problem, or suggest an idea"
+  "Fixed: after a map change you could be listed twice",
+  "Right-click the line on top: ready-made lines, and stats for each team, your squad and you",
+  "Track an achievement: WvW kills, camps, towers and more, ready to pick",
+  "Clear steps when the add-on file has a new version"
  ]
 }

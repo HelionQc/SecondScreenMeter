@@ -185,6 +185,8 @@ body:is([data-ct=helion],[data-ct=metal],[data-ct=studs],[data-ct=engraved]) .ct
 @media (prefers-reduced-motion:reduce){.ct *,.ct-go .block,.ct-win .block,.ct-loss .block,.metal.lit,.crown.lit{animation:none!important}}
 .phone[data-ct] .block{position:relative!important;left:auto!important;top:auto!important}
 a.btn{display:inline-block;padding:6px 14px;border:1px solid var(--edge);border-radius:7px;background:var(--p3);color:var(--ink);text-decoration:none;font-size:15px}a.btn:hover{background:var(--hov)}.problem .ask{display:block;margin:10px 0 3px;font-weight:700}
+.achbox{width:min(640px,94vw)!important;max-height:88vh;display:flex;flex-direction:column}.achbox input{width:100%;box-sizing:border-box;margin:4px 0 8px;flex:none}.achbox h4{margin:10px 0 5px;color:var(--soft)}.achlist{flex:1;min-height:120px;overflow:auto;margin-bottom:10px;padding-right:6px}.achbox>button{align-self:flex-start;flex:none}
+.achrow{display:flex;align-items:center;gap:8px;padding:5px 9px;margin-bottom:4px;border:1px solid var(--line);border-radius:9px}.achrow>div{flex:1;min-width:0}.achrow b,.achrow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.achrow b{margin:0;font-size:16px}.achrow small{color:var(--dim)}.achrow i{display:block;height:3px;margin-top:3px;border-radius:2px;background:var(--gold)}.achrow button{flex:none;margin:0;white-space:nowrap;font-size:14px;padding:4px 10px}.achrow .on{border-color:var(--gold);color:var(--gold)}
 </style>
 <div id="rail"><nav id="railin" aria-label="Menu">
 <div class="railhead">TABS</div><div id="tabs"></div>
@@ -382,6 +384,8 @@ a.btn{display:inline-block;padding:6px 14px;border:1px solid var(--edge);border-
 <div id="news" class="sheet" hidden>
 <div class="shut"><button id="newsshut">Close</button></div>
 <h2>Patch notes</h2>
+<h3>Beta 27 (closed test)</h3>
+<ul><li>Right-click the line on top: ready-made lines, and many more stats for each team, your squad and you, like kills, KDR, DPS, damage and healing</li><li>Track an achievement, with your API key: WvW kills, camps, towers, keeps and more are ready to pick, or search any other. Show it in a window, on the line on top, or both</li><li>Fixed: after a map change you could be listed twice, with the rows sliding over each other. It also joins the two halves of a squadmate who logged in again. Best with the add-on file 1.6 beta 9</li><li>The button for a new add-on file now shows the steps, with the download and your game folder</li></ul>
 <h3>Beta 26 (closed test)</h3>
 <ul><li>The best three of a window get a gold, silver and bronze crown and name. In Look you can keep only the crown, only the name, or neither. Raid reports have them too</li><li>New window: Damage taken, for each player. It needs the add-on file 1.6 beta 8 once</li><li>Window contour (beta): ten styles, and a green or red flash when a fight is won or lost. It is off until you tick it in Look</li><li>Right-click the line on top to choose what it shows in this tab: damage, DPS, downs, healing, cleanses and more, or nothing</li><li>Ready-made setups: "Minimalist" is now "Most Important", and "Two numbers" is now "My Damage", with your DPS, damage and down contribution</li><li>Settings: report a problem, or suggest an idea</li><li>The house of your own world shines more softly. In overlays it has the right size now</li></ul>
 <h3>Beta 25 (closed test)</h3>
@@ -912,15 +916,15 @@ const why=e=>e.status===401||e.status===403?'The game rejected the API key, or a
 // the list of WvW achievements, found by name so no number is assumed; kept for a week
 async function loadDefs(){
  if(gw.defs)return;
- try{const s=JSON.parse(localStorage.getItem('meterAch'));if(s&&Date.now()-s.at<6048e5&&s.list.length){gw.defs=s.list;return}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('meterAch2'));if(s&&Date.now()-s.at<6048e5&&s.list.length){gw.defs=s.list;return}}catch(e){}
  const group=(await call('achievements/groups?ids=all&lang=en')).find(g=>/^world (vs\.?|versus) world$/i.test(g.name));
  if(!group)throw Error('no WvW group');
  const cats=await call('achievements/categories?ids='+group.categories.join()+'&lang=en');
  const ids=[...new Set(cats.flatMap(c=>c.achievements.map(a=>typeof a==='number'?a:a.id)))],list=[];
  for(let i=0;i<ids.length;i+=200)for(const a of await call('achievements?ids='+ids.slice(i,i+200).join()+'&lang=en'))
-  list.push({id:a.id,name:a.name,tiers:(a.tiers||[]).map(t=>t.count)});
+  list.push({id:a.id,name:a.name,need:String(a.requirement||'').slice(0,160),tiers:(a.tiers||[]).map(t=>t.count)});
  gw.defs=list.sort((a,b)=>a.name.localeCompare(b.name)||a.id-b.id);
- try{localStorage.setItem('meterAch',JSON.stringify({at:Date.now(),list}))}catch(e){}}
+ try{localStorage.setItem('meterAch2',JSON.stringify({at:Date.now(),list}))}catch(e){}}
 const goal=d=>d.tiers[d.tiers.length-1]||0;
 const total=d=>{const a=gw.ach&&gw.ach.get(d.id);return a?(a.repeated||0)*goal(d)+(a.current||0):0};
 const avengers=()=>(gw.defs||[]).filter(d=>/^realm avenger/i.test(d.name));
@@ -1100,13 +1104,12 @@ function drawApi(){
      press('\u00d7','Stop tracking',()=>{gw2.track=tracked.filter(x=>x!==id);keepApi();render()}));
     bar.style.width=Math.min(100,next?100*now/next:0)+'%';bar.style.background=cur().blocks.track.color;
     track.style.background='#ffffff1a';track.append(bar);list.append(head,track)}
-   if(!list.children.length)list.append(el('div','Choose achievements with the list at the top of this window.'));
+   if(!list.children.length)list.append(el('div','Press + Track an achievement at the top of this window. The useful ones are ready to pick.'));
    a.body.replaceChildren(list)}}}
 function apiControls(id,bar){
  if(id==='match'||id==='skirm'){const r=el('select',undefined,'matchpick');r.title='Which matchup to show';
   r.onchange=()=>{gw2.match=r.value;gw.match=null;keepApi();render();pollMatch()};bar.append(r)}
- if(id==='track'){const r=el('select',undefined,'addach');r.style.maxWidth='210px';
-  r.onchange=()=>{if(!r.value)return;gw2.track=[...(gw2.track||[]),+r.value];r.dataset.key='';keepApi();render()};bar.append(r)}}
+ if(id==='track'){const b=el('button','+ Track an achievement');b.onclick=achBox;bar.append(b)}}
 // the key window
 function keyPanel(){
  const old=$('keypanel');if(old){old.remove();return}
@@ -1165,7 +1168,7 @@ function cleanStore(s){const layouts=Object.create(null),obj=v=>v&&typeof v==='o
    for(const f of ['x','y','w','h','size','rows'])if(Number.isFinite(c[f]))k[f]=Math.min(Math.max(c[f],0),10000);
    for(const f of ['hidden','closed','overlay'])if(typeof c[f]==='boolean')k[f]=c[f];
    if(/^#[0-9a-f]{6}$/i.test(c.color))k.color=c.color;if(c.by==='n'||c.by==='done')k.by=c.by;if(['kdr','total','war'].includes(c.view))k.view=c.view;if(Array.isArray(c.items))k.items=c.items.filter(i=>SESSION_ITEMS[i]);blocks[id]=k}
-  layouts[name.slice(0,40)]={scope:['me','squad','near'].includes(L.scope)?L.scope:'squad',locked:L.locked===true,breakbar:L.breakbar===true,cards:L.cards===true,blocks,...(Object.hasOwn(ICONS,L.icon)||L.icon==='letters'?{icon:L.icon}:{}),...(/^#[0-9a-f]{6}$/i.test(L.tint)?{tint:L.tint}:{}),...(Array.isArray(L.strip)?{strip:L.strip.filter(k=>typeof k==='string'&&Object.hasOwn(STRIP,k)).slice(0,3)}:{})}}
+  layouts[name.slice(0,40)]={scope:['me','squad','near'].includes(L.scope)?L.scope:'squad',locked:L.locked===true,breakbar:L.breakbar===true,cards:L.cards===true,blocks,...(Object.hasOwn(ICONS,L.icon)||L.icon==='letters'?{icon:L.icon}:{}),...(/^#[0-9a-f]{6}$/i.test(L.tint)?{tint:L.tint}:{}),...(Array.isArray(L.strip)?{strip:L.strip.filter(okStrip).slice(0,3)}:{})}}
  const names=Object.keys(layouts);if(!names.length)return null;
  const teams={};for(const [k,v] of Object.entries(obj(s.teams)?s.teams:{}))if(/^\d+$/.test(k)&&NAMES.includes(v))teams[k]=v;
  return{current:names.includes(s.current)?s.current:names[0],layouts:{...layouts},teams}}
@@ -1298,7 +1301,7 @@ function browserHost(){const L=[],tell=m=>setTimeout(()=>{for(const f of L)f({da
   else if(k==='ghask'){const n=cut(),v=cut(),p=cut(),g=git();let s=-1,b='';if(g&&allowed(v,p))try{const r=await fetch('https://api.github.com/repos/'+g[0]+(p?'/'+p:''),{method:v,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+g[1],...(m?{'Content-Type':'application/json'}:{})},body:m||undefined});s=r.status;b=await r.text()}catch(e){s=0}tell('ghres|'+n+'|'+s+'|'+b)}}
  document.body.classList.add('web');
  return{postMessage:m=>{on(m)},addEventListener:(t,f)=>L.push(f)}}
-const APP_VERSION='2.0-beta.26',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
+const APP_VERSION='2.0-beta.27',INSTALL='https://helionqc.github.io/SecondScreenMeter/#install',REPO='HelionQc/SecondScreenMeter';
 const host=(window.chrome&&window.chrome.webview)||browserHost(),send=m=>{if(host)host.postMessage(m)};
 let firstRun=false;try{firstRun=!localStorage.getItem('meter')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},saved=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return{...d}}};
@@ -1480,7 +1483,7 @@ function lanes(){
   const by=cur().blocks[id].sort,find=l=>head.findIndex(h=>h.dataset.label===l);let i=by?find(by.label):-1;if(i<1||rows.some(r=>/[a-z]/i.test(r.cells[i].textContent)))i=find(LANE[id]);if(i<1)continue;
   const val=rows.map(r=>{const v=amount(r.cells[i].textContent);return v>0?v:0}),top=Math.max(...val,1),old=lastRows[id]||{},now={};
   const size=cur().blocks[id].size,high=()=>{const m=rowHigh[id];return m&&m.size===size?m.h:(rowHigh[id]={size,h:rows[0].offsetHeight+2}).h};   // measuring is slow, so once per text size
-  rows.forEach((r,k)=>{const name=r.cells[0].textContent,w=100*val[k]/top,was=old[name];now[name]={k,w};
+  const seen_={};rows.forEach((r,k)=>{const text=r.cells[0].textContent,no=seen_[text]=(seen_[text]||0)+1,name=no>1?text+'\n'+no:text,w=100*val[k]/top,was=old[name];now[name]={k,w};
    if(ui.bars){const c=r.cells[0].style.color||'#8492a8';r.classList.add('lane');r.style.setProperty('--k1','color-mix(in srgb,'+c+' 62%,#0c1017)');r.style.setProperty('--k2','color-mix(in srgb,'+c+' 38%,#0c1017)');r.style.setProperty('--w',w.toFixed(1)+'%');r.cells[0].style.color='#fff'}
    if(calm||!was)return;
    if(ui.bars&&Math.abs(was.w-w)>.4)r.animate([{backgroundSize:was.w+'% 100%'},{backgroundSize:w+'% 100%'}],{duration:380,easing:'ease-out'});
@@ -1497,7 +1500,15 @@ async function copyFights(list){const key=list.map(f=>f.id+(f.sum||'')).join();i
   for(const row of list){if(have.get(row.id)===JSON.stringify(row))continue;if(watch.armed)await new Promise(r=>setTimeout(r,1500));
    const r=await fetch('/fight/'+row.id,{cache:'no-store'}),d=await r.json();if(d)await ask_('readwrite',s=>s.put({id:row.id,row,data:d}))}
   copied=key}catch(e){}copying=false}
-async function get(u){
+// one person, one row. An add-on before 1.6 beta 9 lists somebody twice after a map change or a relog: the parts are added up
+function onePerson(d){if(!d||!Array.isArray(d.players))return d;const at=new Map,out=[];let twice=0;const add=(a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,i)=>(+a[i]||0)+(+b[i]||0));
+ for(const p of d.players){const o=p.name?at.get(p.name):0;if(!o){if(p.name)at.set(p.name,p);out.push(p);continue}twice++;const mine=v=>(v.damage||0)+(v.healing||0),later=mine(p)>=mine(o)?p:o;
+  o.prof=later.prof||o.prof;o.elite=later.elite||o.elite;o.self=o.self||p.self;o.squad=o.squad||p.squad;for(const k of ['damage','taken','healing','barrier','cleanses','strips','cc','interrupts','breakbar','down','shield'])if(o[k]!==undefined||p[k]!==undefined)o[k]=(o[k]||0)+(p[k]||0);
+  for(const k of ['mit','up','gen'])if(o[k]&&p[k])o[k]=add(o[k],p[k]);if(o.sec&&p.sec)o.sec=add(o.sec.split(','),p.sec.split(',')).map(v=>v||'').join();else if(p.sec)o.sec=p.sec;
+  if(p.casts){const m=new Map((o.casts||[]).map(c=>[c[0],[...c]]));for(const c of p.casts){const q=m.get(c[0]);if(q){q[1]+=c[1];q[2]+=c[2];q[3]=Math.max(q[3],c[3])}else m.set(c[0],[...c])}o.casts=[...m.values()].sort((a,b)=>b[1]-a[1])}}
+ if(twice)d.players=out;return d}
+async function get(u){const d=await get_(u);return u==='/data'||u.startsWith('/fight/')?onePerson(d):d}
+async function get_(u){
  if(remote){try{const r=await fromPC(u);if(!r.ok)throw 0;const j=await r.json();offline=false;return j}catch(e){offline=true;throw e}}
  // a saved fight never waits on the game: known to be closed, or no answer in 5 seconds, and the app's own copy is used
  if(offline&&u.startsWith('/fight/')){const x=await ask_('readonly',s=>s.get(u.slice(7))).catch(()=>null);if(x)return x.data}
@@ -1709,7 +1720,7 @@ async function lookForUpdate(){const say_=t=>$('upstate').textContent='You have 
  try{const r=await fetch(RAW+'update.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});if(r.status===404){say_('There is no update page yet.');return}if(!r.ok)throw 0;
   const u=await r.json();if(!parts(u.version)||!/^[0-9a-f]{64}$/.test(u.sha256))throw 0;
   if(newer(u.version,APP_VERSION)){found=u;b.hidden=false;b.disabled=false;b.textContent='Update to '+u.version;b.onclick=askUpdate;say_('Version '+u.version+' is available.')}
-  else if(u.addon&&data&&data.v&&+u.addon.split('b')[1]>+data.v.split('b')[1]){found=u;b.hidden=false;b.textContent='New add-on file';b.onclick=()=>window.open(INSTALL,'_blank','noopener');say_('A new add-on file is available. Close the game before you replace it.')}
+  else if(u.addon&&data&&data.v&&+u.addon.split('b')[1]>+data.v.split('b')[1]){found=u;b.hidden=false;b.textContent='Update the add-on';b.onclick=addonSteps;say_('A new add-on file is available. Click Update the add-on for the steps.')}
   else say_('That is the newest one.')}
  catch(e){say_('GitHub could not be reached.')}}
 function askUpdate(){const u=found,old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ul'),go=el('button','Update now','main'),no=el('button','Later'),st=el('div');x.id='keypanel';x.setAttribute('role','dialog');
@@ -1826,7 +1837,7 @@ function drawKdr(n,m,all,name,paintName,fmt){const over=cur().blocks.skirm.view=
  n.body.replaceChildren(top,grid(['',...COLORS.map(paintName)],rows),el('small','KDR, then kills / deaths. Read from the game at '+time.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'; the game itself can be a few minutes behind.'+(part?' ~ counted since you opened the meter.':'')+(seen<all.length?' Older skirmishes only show if the meter was open, because the game does not keep their kills.':''),'gnote'))}
 // ---- right-click: add windows where you clicked, or change the one under the mouse
 function ctx(x,y,head,items){const old=$('ctx');if(old)old.remove();const m=el('div'),shut=()=>{m.remove();removeEventListener('pointerdown',out,true);removeEventListener('keydown',key,true);removeEventListener('blur',shut)},out=e=>{if(!m.contains(e.target))shut()};m.id='ctx';m.setAttribute('role','menu');m.append(el('div',head,'ctxh'));let two=null;
- for(const it of items){if(it==='-'){m.append(el('hr'));continue}if(it.head){m.append(el('div',it.head,'ctxs'));continue}if(it.t&&it.two&&!two){two=el('div',undefined,'ctx2');m.append(two)}const b=el('button');b.setAttribute('role',it.on===undefined?'menuitem':'menuitemcheckbox');if(it.on!==undefined)b.setAttribute('aria-checked',!!it.on);b.append(el('span',it.on===undefined?'':it.on?'\u2713':'','tick_'),el('span',it.t));if(it.stay)b.dataset.stay=1;b.onclick=()=>{if(!it.stay)shut();it.go()};(it.two?two:m).append(b)}
+ for(const it of items){if(it==='-'){two=null;m.append(el('hr'));continue}if(it.head){two=null;m.append(el('div',it.head,'ctxs'));continue}if(it.t&&it.two&&!two){two=el('div',undefined,'ctx2');m.append(two)}const b=el('button');b.setAttribute('role',it.on===undefined?'menuitem':'menuitemcheckbox');if(it.on!==undefined)b.setAttribute('aria-checked',!!it.on);b.append(el('span',it.on===undefined?'':it.on?'\u2713':'','tick_'),el('span',it.t));if(it.stay)b.dataset.stay=1;b.onclick=()=>{if(!it.stay)shut();it.go()};(it.two?two:m).append(b)}
  const key=e=>{const l=[...m.querySelectorAll('button')],i=l.indexOf(document.activeElement);if(e.key==='Escape'){e.stopPropagation();shut()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();l[(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length].focus()}};
  document.body.append(m);const r=m.getBoundingClientRect();m.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-r.height-6))+'px';addEventListener('pointerdown',out,true);addEventListener('keydown',key,true);addEventListener('blur',shut);m.querySelector('button').focus({preventScroll:true})}
 function putHere(id,x,y){const c=cur().blocks[id],W=$('area').clientWidth,o=others(id),hit=(x,y)=>o.some(b=>x<b.x+b.w&&x+c.w>b.x&&y<b.y+b.h&&y+c.h>b.y);c.w=Math.min(c.w,Math.max(260,W-2*GAP));const px=Math.max(GAP,Math.min(x-40,W-c.w-GAP)),py=Math.max(GAP,y-16);
@@ -2081,15 +2092,48 @@ function crowns(){const style=topStyle(),now=Date.now(),live=watch.armed&&!$('vi
 // overlays above the game are drawn by the app with its own older style sheet: they get the newer parts along with the numbers
 const moreCss=()=>'<style>'+MORE_CSS+'</style>';
 // ---- the line on top: each tab chooses what it shows. The number of players always stays
-const STRIP={done:['Damage',1],dps:['DPS',1],taken:['Damage taken',1],dk:['Downed / killed',1],n:['Players',1],share:['Share of the damage',1],sdps:['Squad DPS'],heal:['Healing'],barr:['Barrier'],clean:['Cleanses'],strip:['Strips'],cc:['Hard CC'],int:['Interrupts'],down:['Down contribution *']},
- stripOf=()=>Array.isArray(cur().strip)?cur().strip.filter(k=>Object.hasOwn(STRIP,k)).slice(0,3):['done'];
+const STRIP={done:['Damage',1],dps:['DPS',1],taken:['Damage taken',1],dk:['Downed / killed',1],n:['Players',1],share:['Share of the damage',1],sdps:['Squad DPS',2],heal:['Healing',2],barr:['Barrier',2],clean:['Cleanses',2],strip:['Strips',2],cc:['Hard CC',2],int:['Interrupts',2],down:['Down contribution *',2],
+ mdps:['My DPS',3],mdmg:['My damage',3],mheal:['My healing',3],mkill:['My kills',3],mdead:['My deaths',3],mkdr:['My KDR',3],rank:['WvW rank',4]},
+ okStrip=k=>typeof k==='string'&&(Object.hasOwn(STRIP,k)||/^a:\d{1,7}$/.test(k)),stripOf=()=>Array.isArray(cur().strip)?cur().strip.filter(okStrip).slice(0,3):['done'];
+// ready-made lines, one click each
+const LINES={'Damage':['done'],'Damage and DPS':['done','dps'],'Downs and kills':['dk','n'],'Healer':['heal','barr','clean'],'Support':['clean','strip','cc'],'Me':['mdps','mkill','mkdr'],'My progress':['mkill','ach','rank']};
 function stripFigs(teams,teamOf,s){const want=stripOf(),num_=v=>Math.round(v).toLocaleString(),all=Object.values(teams).reduce((a,t)=>a+t.done,0)||1,out=[],tip='Right-click to choose what this line shows';
- const val={done:t=>['damage',num_(t.done)],dps:t=>['DPS',num_(t.done/s)],taken:t=>['damage taken',num_(t.taken)],dk:t=>['downed / killed',t.downed+' / '+t.killed],n:t=>['players',t.n],share:t=>['of the damage',Math.round(100*t.done/all)+'%']},per=want.filter(k=>STRIP[k][1]);
+ const val={done:t=>['damage',num_(t.done)],dps:t=>['DPS',num_(t.done/s)],taken:t=>['damage taken',num_(t.taken)],dk:t=>['downed / killed',t.downed+' / '+t.killed],n:t=>['players',t.n],share:t=>['of the damage',Math.round(100*t.done/all)+'%']},per=want.filter(k=>val[k]);
  if(per.length)for(const [id,t] of Object.entries(teams).sort((a,b)=>b[1].done-a[1].done)){const tm=teamOf(+id),x=el('span',tm.name+' ');x.style.color=tm.color||'#bbbbbb';per.forEach((k,i)=>{const [a,b]=val[k](t);if(i)x.append(' \u00b7 ');if(k==='share')x.append(el('b',b),' '+a);else x.append(a+' ',el('b',String(b)))});x.dataset.tip=tip;out.push(x)}
- const sq=data.players.filter(p=>p.self||p.squad),sum=f=>sq.reduce((a,p)=>a+(p[f]||0),0),mine={sdps:['Squad DPS',()=>sum('damage')/s,'#ffb347'],heal:['Healing',()=>sum('healing'),'#8ee69a'],barr:['Barrier',()=>sum('barrier'),'#ffe27a'],clean:['Cleanses',()=>sum('cleanses'),'#c5f53c'],strip:['Strips',()=>sum('strips'),'#ff8ad8'],cc:['Hard CC',()=>sum('cc'),'#ff9f43'],int:['Interrupts',()=>sum('interrupts'),'#b39dff'],down:['Down contribution *',()=>sum('down'),'#ff8f8f']};
- for(const k of want)if(mine[k]){const [a,f,c]=mine[k],x=el('span',a+' ');x.style.color=c;x.append(el('b',num_(f())));x.dataset.tip=tip;out.push(x)}return out}
-function stripMenu(x,y){const L=cur(),now=stripOf(),item=k=>({t:STRIP[k][0],on:now.includes(k),stay:1,go:()=>{let l=now.includes(k)?now.filter(a=>a!==k):[...now,k];if(l.length>3){toast('Three at most. Take one out first.');return}L.strip=Object.keys(STRIP).filter(a=>l.includes(a));save();render();stripMenu(x,y)}}),K=Object.keys(STRIP);
- ctx(x,y,'Line on top, in this tab',[{head:'For each team'},...K.filter(k=>STRIP[k][1]).map(item),{head:'For your squad'},...K.filter(k=>!STRIP[k][1]).map(item),'-',{t:'Nothing, only the players',on:!now.length,go:()=>{L.strip=[];save();render()}},{t:'Back to damage',go:()=>{delete L.strip;save();render()}}])}
+ const sq=data.players.filter(p=>p.self||p.squad),sum=f=>sq.reduce((a,p)=>a+(p[f]||0),0),me=data.players.find(p=>p.self)||{},l=gw.live||data,K=l.kills||0,D=l.deaths||0,
+  mine={sdps:['Squad DPS',()=>sum('damage')/s,'#ffb347'],heal:['Healing',()=>sum('healing'),'#8ee69a'],barr:['Barrier',()=>sum('barrier'),'#ffe27a'],clean:['Cleanses',()=>sum('cleanses'),'#c5f53c'],strip:['Strips',()=>sum('strips'),'#ff8ad8'],cc:['Hard CC',()=>sum('cc'),'#ff9f43'],int:['Interrupts',()=>sum('interrupts'),'#b39dff'],down:['Down contribution *',()=>sum('down'),'#ff8f8f'],
+   mdps:['My DPS',()=>(me.damage||0)/s,'#ffb347'],mdmg:['My damage',()=>me.damage||0,'#ffb347'],mheal:['My healing',()=>me.healing||0,'#8ee69a'],mkill:['My kills',()=>K,'#2fd488'],mdead:['My deaths',()=>D,'#ff7a7a'],mkdr:['My KDR',()=>(K/Math.max(D,1)).toFixed(2),'#ffd166'],
+   rank:['WvW rank',()=>gw.acc?rankNow().toLocaleString()+(gw2.base&&rankNow()>gw2.base.rank?' (+'+(rankNow()-gw2.base.rank)+')':''):gw2.key?'...':'needs the API key','#ffd166']};
+ for(const k of want){let a,v,c;if(mine[k]){const [t,f,col]=mine[k],x=f();a=t;v=typeof x==='number'?num_(x):x;c=col}else if(k.startsWith('a:')){const d=(gw.defs||[]).find(d=>d.id===+k.slice(2)),g=d&&progress(d);a=d?d.name:'Achievement';v=!gw2.key?'needs the API key':g?g.now.toLocaleString()+' / '+g.next.toLocaleString()+(g.done?' (done)':'')+(g.plus?'  +'+g.plus.toLocaleString():''):'...';c='#ffd166'}else continue;
+  const x=el('span',a+' ');x.style.color=c;x.append(el('b',v));x.dataset.tip=tip;out.push(x)}return out}
+function stripMenu(x,y){const L=cur(),now=stripOf(),K=Object.keys(STRIP),put=l=>{L.strip=l;save();render()},again=()=>stripMenu(x,y),
+  flip=k=>{if(!now.includes(k)&&now.length>2){toast('Three at most. Take one out first.');return}put(now.includes(k)?now.filter(a=>a!==k):[...now,k]);again()},item=k=>({t:STRIP[k][0],on:now.includes(k),stay:1,two:1,go:()=>flip(k)}),
+  line=l=>l.map(k=>k==='ach'?(killAch()?'a:'+killAch().id:''):k).filter(Boolean),ach=[...new Set([...(gw2.track||[]).map(i=>'a:'+i),...now.filter(k=>k.startsWith('a:'))])].map(k=>[k,(gw.defs||[]).find(d=>d.id===+k.slice(2))]).filter(([,d])=>d);
+ ctx(x,y,'Line on top, in this tab',[{head:'Ready-made'},...Object.entries(LINES).map(([t,l])=>({t,two:1,on:JSON.stringify(line(l))===JSON.stringify(now),stay:1,go:()=>{if(l.includes('ach')&&!gw2.key){keyFirst();return}put(line(l));again()}})),
+  ...[['For each team',1],['For your squad',2],['For you',3]].flatMap(([t,g])=>[{head:t},...K.filter(k=>STRIP[k][1]===g).map(item)]),{head:'From the game, with your API key'},{...item('rank'),go:()=>gw2.key?flip('rank'):keyFirst()},...ach.map(([k,d])=>({t:d.name,on:now.includes(k),stay:1,two:1,go:()=>flip(k)})),{t:'Track an achievement...',go:achBox},'-',{t:'Nothing, only the players',two:1,on:!now.length,go:()=>put([])},{t:'Back to damage',two:1,go:()=>{delete L.strip;save();render()}}])}
+// ---- achievements: the useful WvW ones ready to pick, and a search for every other one
+const progress=d=>{if(!gw.ach)return null;const g=gw.ach.get(d.id)||{},done=!!(g.done&&!g.repeated),now=done?goal(d):g.current||0;return{now,next:d.tiers.find(t=>t>now)||goal(d),done,plus:gained(d)}};
+// the game's own words tell which is which, so no number or name is assumed. Of a series, the first one that is not done
+const firstOpen=l=>l.sort((a,b)=>goal(a)-goal(b)||a.id-b.id).find(d=>!(progress(d)||{}).done)||l[l.length-1],killAch=()=>gw.defs?firstOpen(avengers()):null;
+const GOALS={'My WvW kills':null,'Camps taken':/capture[\d,.\s]*(supply )?camps/i,'Towers taken':/capture[\d,.\s]*towers/i,'Keeps taken':/capture[\d,.\s]*keeps/i,'Castles taken':/capture[\d,.\s]*(stonemist )?castles?/i,'Caravans escorted':/escort[\d,.\s]*(supply )?caravans/i};
+const readyAch=()=>Object.entries(GOALS).map(([t,re])=>{const l=re?(gw.defs||[]).filter(d=>re.test(d.need||'')&&!/weekly|daily|emblem/i.test(d.name)&&goal(d)>=500):[],d=re?(l.length?l.sort((a,b)=>goal(b)-goal(a))[0]:null):killAch();return d&&[t,d]}).filter(Boolean);
+function keyFirst(){const old=$('keypanel');if(old)old.remove();const x=el('div'),go=el('button','Add my API key','main'),no=el('button','Not now');x.id='keypanel';x.className='problem';x.setAttribute('role','dialog');x.setAttribute('aria-label','API key needed');no.onclick=()=>x.remove();go.onclick=()=>{x.remove();keyPanel()};
+ x.append(el('b','This needs your game API key'),el('p','Your achievements and WvW rank are in your game account. A key lets the meter read them. It cannot change anything, and it stays on this PC.'),el('p','You make it on the official ArenaNet page. The next window shows which boxes to tick.'),go,no);document.body.append(x);go.focus()}
+function achBox(){if(!gw2.key){keyFirst();return}const old=$('keypanel');if(old)old.remove();const x=el('div'),find=el('input'),fast=el('div',undefined,'achfast'),list=el('div',undefined,'achlist'),no=el('button','Close');x.id='keypanel';x.className='problem achbox';x.setAttribute('role','dialog');x.setAttribute('aria-label','Track an achievement');find.type='text';find.placeholder='Search, for example: tower';find.setAttribute('aria-label','Search an achievement');no.onclick=()=>x.remove();
+ const inWin=d=>(gw2.track||[]).includes(d.id)&&shown('track'),onTop=d=>stripOf().includes('a:'+d.id);
+ const win=d=>{const on=inWin(d);gw2.track=on?gw2.track.filter(i=>i!==d.id):[...new Set([...(gw2.track||[]),d.id])];keepApi();const c=cur().blocks.track;if(!on&&c.hidden){Object.assign(c,freeSpot(c),{hidden:false,closed:false});save();build()}render();draw()},
+  top=d=>{const k='a:'+d.id,now=stripOf();if(!now.includes(k)&&now.length>2){toast('The top line holds three at most. Right-click it to take one out.');return}cur().strip=now.includes(k)?now.filter(a=>a!==k):[...now,k];save();render();draw()};
+ const row=(d,name)=>{const r=el('div',undefined,'achrow'),t=el('div'),g=progress(d),bar=el('i'),mk=(txt,on,f)=>{const b=el('button',(on?'\u2713 ':'+ ')+txt,on?'on':'');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',txt+': '+d.name);b.onclick=()=>f(d);return b};bar.style.width=g&&g.next?Math.min(100,100*g.now/g.next)+'%':'0';t.append(el('b',name||d.name),el('small',(name?d.name+' \u00b7 ':'')+(g?g.now.toLocaleString()+' / '+g.next.toLocaleString()+(g.done?' (done)':''):'...')),bar);r.append(t,mk('Window',inWin(d),win),mk('Top line',onTop(d),top));return r};
+ const draw=()=>{const y=list.scrollTop,w=find.value.trim().toLowerCase(),R=w?[]:readyAch(),had=new Set(R.map(([,d])=>d.id)),rest=(gw.defs||[]).filter(d=>!had.has(d.id)&&(!w||(d.name+' '+(d.need||'')).toLowerCase().includes(w)));
+  fast.replaceChildren(...(R.length?[el('h4','Ready to track'),...R.map(([t,d])=>row(d,t))]:[]));list.replaceChildren(...(!gw.defs?[el('p',gw.error||'Loading the list from the game...')]:[el('h4',w?rest.length+' found':'All WvW achievements'),...rest.slice(0,w?60:200).map(d=>row(d))]));list.scrollTop=y};
+ find.oninput=draw;x.append(el('b','Track an achievement'),el('p','Window shows it with a bar in this tab. Top line shows it next to the player count. The game API can be a few minutes behind.'),find,fast,list,no);document.body.append(x);draw();find.focus();
+ if(!gw.defs||!gw.ach){const t=setInterval(()=>{if(!x.isConnected){clearInterval(t);return}if(gw.defs&&gw.ach){clearInterval(t);draw()}else if(gw.error)draw()},700)}}
+// ---- a new add-on file: what it is and what to do, here, instead of only a web page
+function addonSteps(){const old=$('keypanel');if(old)old.remove();const x=el('div'),l=el('ol'),li=(...n)=>{const i=el('li');i.append(...n);l.append(i)},btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b},no=el('button','Later'),name='arcdps_secondscreen.dll',has=data&&+String(data.v||'').split('b')[1]>=7&&!offline;x.id='keypanel';x.className='addhelp';x.setAttribute('role','dialog');x.setAttribute('aria-label','Update the add-on');no.onclick=()=>x.remove();
+ li(btn('Download the file',()=>window.open('https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterBrowser.zip','_blank','noopener'),'main'),' It is a small zip.');
+ li(...(has?[btn('Open my game folder',async()=>{let ok=false;try{ok=(await(await fetch('/addons/folder',{method:'POST',headers:{'X-Meter':'1'}})).text())==='ok'}catch(e){}if(!ok)toast('It could not be opened. Look for the folder that holds Gw2-64.exe.')}),' Keep it open.']:['Open your game folder, the one that holds Gw2-64.exe. Usually C:\\Program Files\\Guild Wars 2. On Steam: right-click the game > Manage > Browse local files.']));
+ li('Close the game completely.');li('Right-click the zip, choose Extract All, and copy '+name+' into the game folder. Windows asks if you want to replace the old one: say yes.');li('Start the game. This button goes away by itself.');
+ x.append(el('b','Update the add-on'),el('p','The meter has two parts: this page, which you update with one click, and a small file in your game folder that reads the fight. That file has a new version'+(data&&data.v&&found&&found.addon?' (you have '+data.v.replace('b',' beta ')+', the new one is '+found.addon.replace('b',' beta ')+')':'')+'. It changes rarely, and takes about two minutes.'),l,el('p','Until then everything else keeps working. Only new parts that need it, like Damage taken, stay empty.'),no);document.body.append(x);x.querySelector('button').focus()}
 $('strip').addEventListener('contextmenu',e=>{if(remote||e.target.closest('button'))return;e.preventDefault();stripMenu(e.clientX,e.clientY)});
 // ---- a contour around the windows. Off until somebody ticks it
 const CONTOURS={helion:'Helion frame',metal:'Metal edge',corner:'Corners',light:'Running light',glow:'Soft glow',twin:'Twin lights',ember:'Ember',pulse:'Heartbeat',studs:'Studs',engraved:'Engraved'},ctStyle=()=>Object.hasOwn(CONTOURS,ui.ctStyle)?ui.ctStyle:'helion',ctCol=()=>ui.ctCol&&Object.hasOwn(TITLES,ui.ctCol)?ui.ctCol:'';
