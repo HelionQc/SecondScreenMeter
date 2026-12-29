@@ -1,7 +1,7 @@
 SECOND SCREEN METER - OFFICIAL FILE FINGERPRINTS (SHA-256)
 Closed beta test, December 28, 2026
 
-THE ZIP YOU RECEIVED
+THE ZIP YOU DOWNLOADED
 
 SecondScreenMeterApp.zip
   57221f50096e5804d8090b8009fbedcadd7f7e82058f90c2d3790c035dbe6f2b
@@ -22,4 +22,5 @@ HOW TO CHECK A FILE (always compare with the code under the same file name)
 2. Click the address bar at the top, type  powershell  and press Enter.
 3. Type this and press Enter:  Get-FileHash .\SecondScreenMeter.exe
 4. The long code must be the same as above (capital letters do not matter).
-If it is different, do not run the file. You may have an older package: ask Helion for the newest one.
+If it is different, do not run the file. You may have an older package. The newest one is always here:
+https://helionqc.github.io/SecondScreenMeter/#install

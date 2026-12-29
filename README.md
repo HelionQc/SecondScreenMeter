@@ -10,7 +10,7 @@
 
 ## Status
 
-Closed test. The public download opens with version 2.0, so there is no file to download here yet. Testers: Helion sends you SecondScreenMeterApp.zip directly on Discord.
+Beta test version. **[Download SecondScreenMeterApp.zip](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterApp.zip)** (Windows 10 or 11, 1.1 MB). It works, but you may find problems.
 
 ## What it does
 
@@ -29,7 +29,7 @@ Closed test. The public download opens with version 2.0, so there is no file to 
 | --- | --- |
 | ![Raid report](img/report.webp) | ![Neon Pulse theme](img/app-neon.webp) |
 
-## Install (from version 2.0)
+## Install
 
 You need Windows 10 or 11 and [ArcDPS](https://www.deltaconnected.com/arcdps/) already working in the game. For healing numbers, also install [ArcDPS Healing Stats](https://github.com/Krappa322/arcdps_healing_stats).
 
