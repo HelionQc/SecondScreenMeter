@@ -1,10 +1,13 @@
 {
- "version": "2.0-beta.28",
- "sha256": "f2c5f12a62bc8c6950c53501a90ac6b86e09a5f25315010b9b6f9e21ffbc90aa",
- "addon": "1.6b10",
- "addonSha256": "b3582df8d14f48633fa4034e858cc24fc56918e37843e766d78fb4d1f142ed9d",
+ "version": "2.0-beta.29",
+ "sha256": "7e62af7370be6a72f12aa497e83baa23866f20d037fbba1353373a3f8b233189",
+ "addon": "1.6b11",
+ "addonSha256": "f61d7b89dc01033fe36792a83dec82f8075a1d210010fa91104dd0964a40e563",
  "notes": [
-  "The add-on file updates with one click too, even while you play",
-  "Fixed: with an old fight open, the meter could say that your add-on was old"
+  "Every fight says where it was: Stonemist, a keep, a tower or a camp, and the map (new add-on file)",
+  "Won or lost can be corrected: open a saved fight and click WON or LOST",
+  "Fight lists show squad and pugs, and Discord shows the time on tag in %",
+  "Raid reports: clearer fight list",
+  "Bigger scroll bars"
  ]
 }
