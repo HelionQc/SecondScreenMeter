@@ -1,14 +1,14 @@
 {
- "version": "2.0-beta.36",
- "sha256": "d8ba1aacc1623601e5d45bd271dbe89b699306c2020e5681e04fc3ee1ff2c152",
+ "version": "2.0-beta.37",
+ "sha256": "c7b18fd0bd4f4d8c3b4d884cef969d2eda708218b9ad9bd0b46aab062d9d2b96",
  "addon": "1.6b13",
- "addonSha256": "664cc80afe0f9e68d9ef01464977e87f41a860ac8dc34a33da3761015bbbd4fb",
+ "addonSha256": "50da791c723a8dde5509746e24b1af3dd3ff2adba52d6fdb15e4b05020e48a3e",
  "notes": [
-  "Mouse pointer: better angle, new shape, and a matching pointer for typing",
-  "The yellow Update button is also at the top of the left menu"
+  "Check for updates is now in the left menu, above the Guide",
+  "New option in Settings: install updates automatically (off by default)"
  ],
  "notes_fr": [
-  "Pointeur de souris : meilleur angle, nouvelle forme, et un pointeur assorti pour \u00e9crire",
-  "Le bouton de mise \u00e0 jour est aussi en haut du menu de gauche"
+  "Le bouton \u00ab Mises \u00e0 jour \u00bb est maintenant dans le menu de gauche",
+  "Nouvelle option dans R\u00e9glages : installer les mises \u00e0 jour automatiquement (d\u00e9sactiv\u00e9e par d\u00e9faut)"
  ]
 }
