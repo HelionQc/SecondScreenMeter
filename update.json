@@ -1,14 +1,16 @@
 {
- "version": "2.0-beta.37",
- "sha256": "c7b18fd0bd4f4d8c3b4d884cef969d2eda708218b9ad9bd0b46aab062d9d2b96",
- "addon": "1.6b13",
- "addonSha256": "50da791c723a8dde5509746e24b1af3dd3ff2adba52d6fdb15e4b05020e48a3e",
+ "version": "2.0-beta.38",
+ "sha256": "beb58e5eb8650040ba67bc23b0a2b93b77802a1f466e8de899ec201b2e91bf53",
+ "addon": "1.6b14",
+ "addonSha256": "8f5b67622f492371458816ce2f224af9dbf440b2ff9b7f97b2a23679991b55f6",
  "notes": [
-  "Check for updates is now in the left menu, above the Guide",
-  "New option in Settings: install updates automatically (off by default)"
+  "Live damage and healing refresh about ten times a second in a fight",
+  "Live down contribution, healing and barrier are much closer to the log",
+  "New add-on file 1.6 beta 14: restart the game once"
  ],
  "notes_fr": [
-  "Le bouton \u00ab Mises \u00e0 jour \u00bb est maintenant dans le menu de gauche",
-  "Nouvelle option dans R\u00e9glages : installer les mises \u00e0 jour automatiquement (d\u00e9sactiv\u00e9e par d\u00e9faut)"
+  "D\u00e9g\u00e2ts et soins en direct : environ dix rafra\u00eechissements par seconde",
+  "Contribution aux mises \u00e0 terre et soins en direct bien plus justes",
+  "Nouveau fichier d\u2019add-on 1.6 b\u00eata 14 : red\u00e9marrez le jeu une fois"
  ]
 }

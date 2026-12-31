@@ -18,7 +18,7 @@
 
 Beta test version. It works, but you may find problems. There are two downloads for Windows 10 or 11, and you only need one:
 
-- **[Browser version](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterBrowser.zip)** (recommended, 0.7 MB): only the add-on file, no app. The meter opens in Edge or Chrome.
+- **[Browser version](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterBrowser.zip)** (recommended, 0.8 MB): only the add-on file, no app. The meter opens in Edge or Chrome.
 - **[Windows app](https://helionqc.github.io/SecondScreenMeter/download/SecondScreenMeterApp.zip)** (1.3 MB): the app and the same add-on file. It has see-through overlays.
 
 ## What it does
