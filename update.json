@@ -1,12 +1,14 @@
 {
- "version": "2.0-beta.35",
- "sha256": "458e647451e58c1396f29b25794f81c8acd4d6d6e4a97a04c7e4df1ec3d92767",
+ "version": "2.0-beta.36",
+ "sha256": "d8ba1aacc1623601e5d45bd271dbe89b699306c2020e5681e04fc3ee1ff2c152",
  "addon": "1.6b13",
- "addonSha256": "1269c15e49b60db078316e43887407a574df8ee81366b2d6b0678f18bc7eb13d",
+ "addonSha256": "664cc80afe0f9e68d9ef01464977e87f41a860ac8dc34a33da3761015bbbd4fb",
  "notes": [
-  "New mouse pointer: a fantasy blade in the colour of your theme (Look > Mouse pointer)"
+  "Mouse pointer: better angle, new shape, and a matching pointer for typing",
+  "The yellow Update button is also at the top of the left menu"
  ],
  "notes_fr": [
-  "Nouveau pointeur de souris : une lame fantastique \u00e0 la couleur de votre th\u00e8me (Apparence > Pointeur de souris)"
+  "Pointeur de souris : meilleur angle, nouvelle forme, et un pointeur assorti pour \u00e9crire",
+  "Le bouton de mise \u00e0 jour est aussi en haut du menu de gauche"
  ]
 }
