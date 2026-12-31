@@ -1,16 +1,12 @@
 {
- "version": "2.0-beta.33",
- "sha256": "dc6004a33fc1b8ddd0cf44f61764ed75f229e21a1e7403fb6bd430aefed8138d",
- "addon": "1.6b12",
- "addonSha256": "b423073700ca23047cd70af0a453cfd85317ec70811a912f8b7d7eb0cbbb8a12",
+ "version": "2.0-beta.34",
+ "sha256": "9da1b6468de6f97638e3ecf074f00f8853e973c9818fbc3827875541f7851e82",
+ "addon": "1.6b13",
+ "addonSha256": "575b8f68829f44be1f08b9e275565f3cc00d51ae04eed2742ac95797682eeab4",
  "notes": [
-  "Title bar: two keeps face each other, or day and night like in the game",
-  "Six painted backgrounds, next to your own image",
-  "Look and Settings without scrolling"
+  "Fixed: the game could crash when closing (new add-on file 1.6 beta 13, restart the game once)"
  ],
  "notes_fr": [
-  "Barre de titre : deux forts face \u00e0 face, ou jour et nuit comme dans le jeu",
-  "Six fonds peints, \u00e0 c\u00f4t\u00e9 de votre propre image",
-  "Apparence et R\u00e9glages sans d\u00e9filer"
+  "Corrig\u00e9 : le jeu pouvait planter \u00e0 la fermeture (nouveau fichier d\u2019add-on 1.6 b\u00eata 13)"
  ]
 }
