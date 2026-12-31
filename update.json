@@ -1,12 +1,12 @@
 {
- "version": "2.0-beta.34",
- "sha256": "9da1b6468de6f97638e3ecf074f00f8853e973c9818fbc3827875541f7851e82",
+ "version": "2.0-beta.35",
+ "sha256": "458e647451e58c1396f29b25794f81c8acd4d6d6e4a97a04c7e4df1ec3d92767",
  "addon": "1.6b13",
- "addonSha256": "575b8f68829f44be1f08b9e275565f3cc00d51ae04eed2742ac95797682eeab4",
+ "addonSha256": "1269c15e49b60db078316e43887407a574df8ee81366b2d6b0678f18bc7eb13d",
  "notes": [
-  "Fixed: the game could crash when closing (new add-on file 1.6 beta 13, restart the game once)"
+  "New mouse pointer: a fantasy blade in the colour of your theme (Look > Mouse pointer)"
  ],
  "notes_fr": [
-  "Corrig\u00e9 : le jeu pouvait planter \u00e0 la fermeture (nouveau fichier d\u2019add-on 1.6 b\u00eata 13)"
+  "Nouveau pointeur de souris : une lame fantastique \u00e0 la couleur de votre th\u00e8me (Apparence > Pointeur de souris)"
  ]
 }
