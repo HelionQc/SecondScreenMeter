@@ -1,16 +1,14 @@
 {
- "version": "2.0-beta.42",
- "sha256": "71305f201028e44c84952ce47a0787ec59b99fc93c75f562ce5211ca0a979e25",
+ "version": "2.0-beta.43",
+ "sha256": "e7632a78d4b2ead92db0ce764d1d730a7edbef8c237a0a38ca2b4d6fb251ec7d",
  "addon": "1.6b15",
- "addonSha256": "0553d80ffd847298f871ba93ba288f27a3d6f3132ef371eda3711aedacd55f1f",
+ "addonSha256": "d1361b94a992294d6ef8e1984d774d99f6b5d7ae3c5c72ee162a993819cdbf15",
  "notes": [
-  "Your smartphone connects with a code: scan it with the camera, tap the link, done",
-  "Smartphone and API key have their own buttons in the left menu",
-  "The smartphone view tells you how to keep it on your home screen"
+  "Fixed: coloured bars, crowns and sorting when the PC or smartphone is set to French or another region",
+  "The Guide has a Show me the code button, and the website shows each step in pictures"
  ],
  "notes_fr": [
-  "Smartphone a son propre bouton : pointez votre appareil photo sur le code, touchez le lien, c'est fait",
-  "La vue smartphone vous dit comment la garder sur votre \u00e9cran d'accueil",
-  "Guide smartphone bien plus court"
+  "Corrig\u00e9 : barres de couleur, couronnes et tri, quand le PC ou le smartphone est r\u00e9gl\u00e9 en fran\u00e7ais ou dans une autre r\u00e9gion",
+  "Le Guide a un bouton \u00ab Montrez-moi le code \u00bb, et le site montre chaque \u00e9tape en images"
  ]
 }
