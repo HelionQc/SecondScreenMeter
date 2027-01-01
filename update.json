@@ -1,16 +1,14 @@
 {
- "version": "2.0-beta.39",
- "sha256": "ccdd0ecfd12540b351b076a9ec7d9cdfca511f8aa99f7feadf4f30c4fcb126ce",
+ "version": "2.0-beta.40",
+ "sha256": "6218eeefd3aa647ee6edad053a1cac2bc6882dafa8524bd6960bbeeacad41c86",
  "addon": "1.6b14",
- "addonSha256": "afe45746f0aac5635d7d2739cc926abddfbb57fdbf28c7001b6e4ff8baedadf4",
+ "addonSha256": "616f9b1eff491ccf543f99a72e6249e198d7fa8288d69eb61ec09fa2554f4adb",
  "notes": [
-  "\"My DPS\" is now \"My Damage\": the numbers you choose, and the graph of your fight",
-  "Optional, Go live: a link to look at your current fight, also good for GeForce NOW",
-  "People who watch can have their own view, and their own line with their API key"
+  "New \"Fight report\": your fights, raid reports and Discord in one place",
+  "The left menu is in two clear groups, without the empty space"
  ],
  "notes_fr": [
-  "\u00ab Mon DPS \u00bb devient \u00ab Mes d\u00e9g\u00e2ts \u00bb, avec les chiffres que vous choisissez et le graphique de votre combat",
-  "En direct (facultatif) : un lien pour regarder votre combat en cours, m\u00eame depuis GeForce NOW",
-  "Les spectateurs peuvent avoir leur propre vue, et leur propre ligne avec leur cl\u00e9 API"
+  "Nouveau \u00ab Rapport de combat \u00bb : vos combats, les rapports de raid et Discord au m\u00eame endroit",
+  "Menu de gauche en deux groupes clairs, sans espace vide"
  ]
 }
