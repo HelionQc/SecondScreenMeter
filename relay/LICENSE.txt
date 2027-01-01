@@ -1,0 +1,6 @@
+Second Screen Meter relay, (c) 2026 Helion. All rights reserved.
+
+You may put your own copy of this relay on your own Cloudflare account, free of charge, to use the live link
+of the Second Screen Meter. You may not sell it or publish changed versions.
+
+It comes as it is, without any warranty.

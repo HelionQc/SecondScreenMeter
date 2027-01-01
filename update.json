@@ -1,16 +1,16 @@
 {
- "version": "2.0-beta.38",
- "sha256": "beb58e5eb8650040ba67bc23b0a2b93b77802a1f466e8de899ec201b2e91bf53",
+ "version": "2.0-beta.39",
+ "sha256": "ccdd0ecfd12540b351b076a9ec7d9cdfca511f8aa99f7feadf4f30c4fcb126ce",
  "addon": "1.6b14",
- "addonSha256": "8f5b67622f492371458816ce2f224af9dbf440b2ff9b7f97b2a23679991b55f6",
+ "addonSha256": "afe45746f0aac5635d7d2739cc926abddfbb57fdbf28c7001b6e4ff8baedadf4",
  "notes": [
-  "Live damage and healing refresh about ten times a second in a fight",
-  "Live down contribution, healing and barrier are much closer to the log",
-  "New add-on file 1.6 beta 14: restart the game once"
+  "\"My DPS\" is now \"My Damage\": the numbers you choose, and the graph of your fight",
+  "Optional, Go live: a link to look at your current fight, also good for GeForce NOW",
+  "People who watch can have their own view, and their own line with their API key"
  ],
  "notes_fr": [
-  "D\u00e9g\u00e2ts et soins en direct : environ dix rafra\u00eechissements par seconde",
-  "Contribution aux mises \u00e0 terre et soins en direct bien plus justes",
-  "Nouveau fichier d\u2019add-on 1.6 b\u00eata 14 : red\u00e9marrez le jeu une fois"
+  "\u00ab Mon DPS \u00bb devient \u00ab Mes d\u00e9g\u00e2ts \u00bb, avec les chiffres que vous choisissez et le graphique de votre combat",
+  "En direct (facultatif) : un lien pour regarder votre combat en cours, m\u00eame depuis GeForce NOW",
+  "Les spectateurs peuvent avoir leur propre vue, et leur propre ligne avec leur cl\u00e9 API"
  ]
 }

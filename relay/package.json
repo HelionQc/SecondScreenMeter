@@ -1,0 +1,10 @@
+{
+  "name": "second-screen-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Passes a live fight from the Second Screen Meter to the people who have the link",
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": { "bindings": { "LIVE": { "description": "Leave this as it is. It lets your relay remember when a link ends." } } }
+}
