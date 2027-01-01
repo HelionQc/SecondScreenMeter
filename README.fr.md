@@ -37,6 +37,8 @@ Version de test bêta. Elle marche, mais vous pouvez trouver des problèmes. Il 
 
 ![Fenêtres des spikes de dégâts](img/fr/spikes.webp)
 
+Chaque étape, avec la clé API, le smartphone, les rapports de raid, le direct et la musique : **[lire le Guide](https://helionqc.github.io/SecondScreenMeter/guide.fr.html)**
+
 ## Installer
 
 Il vous faut Windows 10 ou 11 et [ArcDPS](https://www.deltaconnected.com/arcdps/) qui marche déjà dans le jeu. Pour les chiffres de soins, installez aussi [ArcDPS Healing Stats](https://github.com/Krappa322/arcdps_healing_stats).

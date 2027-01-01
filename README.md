@@ -41,6 +41,8 @@ Beta test version. It works, but you may find problems. There are two downloads 
 | --- | --- |
 | ![Raid report](img/report.webp) | ![Neon Pulse theme](img/app-neon.webp) |
 
+Every step, with API key, smartphone, raid reports, Go live and music: **[read the Guide](https://helionqc.github.io/SecondScreenMeter/guide.html)**
+
 ## Install
 
 You need Windows 10 or 11 and [ArcDPS](https://www.deltaconnected.com/arcdps/) already working in the game. For healing numbers, also install [ArcDPS Healing Stats](https://github.com/Krappa322/arcdps_healing_stats).
