@@ -24,7 +24,7 @@ Version de test bêta. Elle marche, mais vous pouvez trouver des problèmes. Il 
 ## Ce qu'il fait
 
 - **Navigateur ou appli** : le compteur s'ouvre dans Edge ou Chrome sur `localhost:8317`, ou dans une appli Windows, avec des mises à jour en un clic
-- **Vue smartphone et tablette** sur votre Wi-Fi, en lecture seule, avec vos onglets du PC
+- **Vue smartphone et tablette** sur votre Wi-Fi : scannez un code avec l'appareil photo, touchez le lien, c'est fait. En lecture seule, avec vos onglets du PC
 - **En direct** (facultatif) : un lien pour regarder votre combat en cours, par exemple pour un ami sur GeForce NOW
 - **Fenêtres en direct** pour les dégâts, la contribution aux mises à terre, les soins, la barrière, les avantages, les purifications, les suppressions d'avantages, le contrôle, les interruptions, les dégâts évités, les équipes et plus
 - **Spikes de dégâts** : les plus gros moments de chaque joueur, de l'escouade et de vous-même, avec des graphiques

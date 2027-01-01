@@ -1,16 +1,16 @@
 {
- "version": "2.0-beta.41",
- "sha256": "1ca7c0c8d63291bfc78ff6ffc7dbd639f8ce59f36591103363755e5519867821",
+ "version": "2.0-beta.42",
+ "sha256": "71305f201028e44c84952ce47a0787ec59b99fc93c75f562ce5211ca0a979e25",
  "addon": "1.6b15",
- "addonSha256": "a6c5ea24543ab473dc59b3f5dccf452147ddb19ff0bbded17c9cf8821fbaa0cc",
+ "addonSha256": "0553d80ffd847298f871ba93ba288f27a3d6f3132ef371eda3711aedacd55f1f",
  "notes": [
-  "New and optional: a Music window with the song, the cover, play, shuffle and repeat. Spotify, YouTube Music and more, no account",
-  "Your music stays private: no sound is sent, and it is never in a live link",
-  "Start the game again once after the update: the add-on file is new"
+  "Your smartphone connects with a code: scan it with the camera, tap the link, done",
+  "Smartphone and API key have their own buttons in the left menu",
+  "The smartphone view tells you how to keep it on your home screen"
  ],
  "notes_fr": [
-  "Nouvelle fen\u00eatre Musique (facultative) : la chanson, la pochette, lecture, al\u00e9atoire et r\u00e9p\u00e9ter. Spotify, YouTube Music et d'autres, sans compte",
-  "Votre musique reste priv\u00e9e : aucun son envoy\u00e9, jamais montr\u00e9e dans un lien en direct",
-  "Relancez le jeu une fois apr\u00e8s la mise \u00e0 jour : l'add-on change"
+  "Smartphone a son propre bouton : pointez votre appareil photo sur le code, touchez le lien, c'est fait",
+  "La vue smartphone vous dit comment la garder sur votre \u00e9cran d'accueil",
+  "Guide smartphone bien plus court"
  ]
 }
