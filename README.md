@@ -24,7 +24,7 @@ Beta test version. It works, but you may find problems. There are two downloads 
 ## What it does
 
 - **Browser or app**: the meter opens in Edge or Chrome at `localhost:8317`, or in a Windows app, both with one-click updates
-- **Smartphone and tablet view** on your home Wi-Fi: scan a code with the camera, tap the link, done. View only, with your tabs from the PC
+- **Smartphone and tablet view** on your home Wi-Fi: the meter on your PC shows a code, scan it with the camera, tap the link, done. View only, with your tabs from the PC
 - **Go live** (optional): a link for people to look at your current fight, for example a friend on GeForce NOW
 - **Live windows** for damage, down contribution, healing, barrier, boons, cleanses, strips, crowd control, interrupts, damage avoided, teams and more
 - **Spike damage**: the biggest moments of each player, the squad and yourself, with graphs
