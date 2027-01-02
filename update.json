@@ -1,14 +1,14 @@
 {
- "version": "2.0-beta.43",
- "sha256": "e7632a78d4b2ead92db0ce764d1d730a7edbef8c237a0a38ca2b4d6fb251ec7d",
+ "version": "2.0-beta.44",
+ "sha256": "24af4e7f1cb8b0d5f17786350dda40e9597452fe1565bc31ce0d0ac1b0dca818",
  "addon": "1.6b15",
- "addonSha256": "d1361b94a992294d6ef8e1984d774d99f6b5d7ae3c5c72ee162a993819cdbf15",
+ "addonSha256": "f01b9422d22b57a0f9fd64322ed318a8e77adb6ddf155eeef65e4394159f0553",
  "notes": [
-  "Fixed: coloured bars, crowns and sorting when the PC or smartphone is set to French or another region",
-  "The Guide has a Show me the code button, and the website shows each step in pictures"
+  "The smartphone code box says that the code works only at home, and that Go live shows your fight to a friend",
+  "Clearer smartphone steps on the website"
  ],
  "notes_fr": [
-  "Corrig\u00e9 : barres de couleur, couronnes et tri, quand le PC ou le smartphone est r\u00e9gl\u00e9 en fran\u00e7ais ou dans une autre r\u00e9gion",
-  "Le Guide a un bouton \u00ab Montrez-moi le code \u00bb, et le site montre chaque \u00e9tape en images"
+  "Smartphone : la bo\u00eete du code dit qu'il marche seulement chez vous, et qu'En direct sert \u00e0 montrer votre combat \u00e0 un ami",
+  "Sur le site, les \u00e9tapes pour le smartphone sont plus claires"
  ]
 }
